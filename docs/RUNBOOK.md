@@ -103,6 +103,35 @@ by parent folder and `config.json`, so run `tools/plot_results.py` on one arm's 
 A task that Slurm requeues after a node failure starts again from step 0 in a **new** run directory
 (the log is appended to); the unfinished directory stays and must be left out of the aggregation.
 
+### GAP-33 round (one sensor for every method, attention agent, resumable tasks)
+
+Plan: [plans/GAP-33_shared_sensor_attention_agent.md](plans/GAP-33_shared_sensor_attention_agent.md). 21 tasks in
+[`tools/hpc/matrix_gap33.txt`](../tools/hpc/matrix_gap33.txt), configs in `configs/gap33/`: VDN, IQL and QMIX on
+the 8-slot observation of the aircraft inside 20 NM, the attention agent with a VDN sum, and the attention
+agent with the GAT mixer (the proposed method). Seeds 1, 2, 3 only (D-034).
+
+```bash
+tools/hpc/submit_gap33.sh Nov28                          # all 21 tasks and the watchdog, from the dedicated clone
+SUFFIX=VDN TASKS=2 tools/hpc/submit_gap33.sh Nov28       # one task again, into the same folder
+python -m algorithms.gnn_qmix.train --resume-dir <run>   # continue an interrupted run by hand
+```
+
+**A task can be run again safely** (GAP-26). With `RUNS_DIR` set, `run_task.sh` keeps
+`$RUNS_DIR/task_<id>.run_dir` and `task_<id>.done`: a run with `final.pt` is not trained again, a run with a
+complete resume save (`checkpoints/resume.pt` + `resume_buffer_n<k>.npz`, written every `resume_every` steps)
+continues from it, a run with neither is moved to `$RUNS_DIR/_abandoned/` and started fresh, and an evaluation
+whose output file exists is skipped. A resumed run starts new episodes, so it is not bit-identical to an
+uninterrupted one; `resume_log.json` in the run directory lists every resume. The resume files are deleted
+when the task is done.
+
+**Watchdog.** `submit_gap33.sh` also starts `tools/hpc/watch_gap33.sh` as a small Slurm job. Every 10 minutes
+it resubmits a task whose job has ended without a `.done` marker (at most 3 times, twice the memory after
+OUT_OF_MEMORY), cancels and resubmits a task whose log has not changed for 120 minutes, and writes what it did
+to `<TAG>_GAP33_WATCH.log`; `NEEDS ATTENTION task <id>` there means it gave up on that task. When all tasks
+are done it writes `<TAG>_GAP33_FINAL_REPORT.md`. State files are in `<TAG>_GAP33_watch/`.
+The joint folders skip the second (rule-chosen checkpoint) evaluation (`EVAL_BEST=0`); run it later with
+`tools/select_checkpoint.py` and `evaluate --checkpoint … --out eval_zero_shot_best.csv` if it is wanted.
+
 ## 5. Watch a run
 
 ```bash
