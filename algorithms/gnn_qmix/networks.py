@@ -187,18 +187,96 @@ def k_nearest_observation(obs: torch.Tensor, k: int) -> torch.Tensor:
     return torch.cat([obs, pad.flatten(-2)], dim=-1)
 
 
+def sensor_blocks(obs: torch.Tensor, k: int, r_detect_norm: float) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    """What an agent may see: its own features and the other aircraft inside the sensor radius (GAP-33, D-034).
+
+    obs: (..., N_OWN + N_PER_OTHER * (n - 1)), others sorted nearest first. Returns
+    own (..., N_OWN), others (..., K, N_PER_OTHER) and in_range (..., K) bool.
+    k > 0: K = k, the k nearest; with fewer than k other aircraft the missing blocks are zeros with
+    distance PAD_DISTANCE (as in `k_nearest_observation`). k = 0: K = n - 1, all of them.
+    Every block beyond `r_detect_norm` is replaced by that missing-neighbor block. The blocks are
+    sorted by distance, so the in-range blocks are a prefix.
+    """
+    own = obs[..., :N_OWN]
+    others = obs[..., N_OWN:].reshape(*obs.shape[:-1], -1, N_PER_OTHER)
+    if k > 0:
+        have = others.shape[-2]
+        if have >= k:
+            others = others[..., :k, :]
+        else:
+            pad = obs.new_zeros(*obs.shape[:-1], k - have, N_PER_OTHER)
+            pad[..., DIST_INDEX] = PAD_DISTANCE
+            others = torch.cat([others, pad], dim=-2)
+    in_range = others[..., DIST_INDEX] <= r_detect_norm
+    missing = torch.zeros_like(others)
+    missing[..., DIST_INDEX] = PAD_DISTANCE
+    return own, torch.where(in_range.unsqueeze(-1), others, missing), in_range
+
+
+class AttentionAgent(nn.Module):
+    """Shared per-agent utility network: one attention layer over the aircraft inside the sensor radius (GAP-34).
+
+    forward(obs) -> (q, h): q (B, n_actions), h (B, embed_dim). Same contract as `GCNAgent`.
+    The graph is a star centred on the observing aircraft: every aircraft inside the radius is joined
+    to it, none of them to each other, and there is one attention layer (GATv2 form: the score depends
+    on the observer and on the neighbor). The node set is whatever is in range, from none to all n - 1;
+    the tensor is padded to the fleet size only for batching and masked entries get exactly zero weight.
+    The own features are never averaged with the neighbors. No layer has an n-sized dimension.
+    """
+
+    def __init__(self, n_actions: int, embed_dim: int = 64, heads: int = 4, r_detect_norm: float = 0.74,
+                 obs_airspeed_div: float = 1.0):
+        super().__init__()
+        assert embed_dim % heads == 0, "embed_dim must be divisible by the number of heads"
+        self.heads, self.d = heads, embed_dim // heads
+        self.r_detect_norm = r_detect_norm
+        self.obs_airspeed_div = obs_airspeed_div
+        self.self_embed = nn.Linear(N_OWN, embed_dim)
+        self.nb_embed = nn.Linear(N_PER_OTHER, embed_dim)
+        self.w_q = nn.Linear(embed_dim, embed_dim, bias=False)
+        self.w_k = nn.Linear(embed_dim, embed_dim, bias=False)
+        self.w_v = nn.Linear(embed_dim, embed_dim, bias=False)
+        self.a = nn.Parameter(torch.empty(heads, self.d))
+        nn.init.xavier_uniform_(self.a)
+        self.out = nn.Linear(2 * embed_dim, embed_dim)
+        self.q_head = nn.Sequential(nn.Linear(embed_dim, embed_dim), nn.ReLU(), nn.Linear(embed_dim, n_actions))
+
+    def forward(self, obs: torch.Tensor, avail_action: torch.Tensor | None = None):
+        own, others, in_range = sensor_blocks(scale_obs_airspeed(obs, self.obs_airspeed_div), 0, self.r_detect_norm)
+        b, k = others.shape[0], others.shape[1]
+        x_s = F.relu(self.self_embed(own))                                   # (B, d)
+        x_j = F.relu(self.nb_embed(others))                                  # (B, K, d)
+        query = self.w_q(x_s).view(b, 1, self.heads, self.d)
+        key = self.w_k(x_j).view(b, k, self.heads, self.d)
+        e = (F.leaky_relu(query + key, 0.2) * self.a).sum(-1)                # (B, K, H)
+        mask = in_range.unsqueeze(-1)
+        alpha = torch.softmax(e.masked_fill(~mask, -1e9), dim=1) * mask      # zero weight outside the radius
+        value = self.w_v(x_j).view(b, k, self.heads, self.d)
+        c = (alpha.unsqueeze(-1) * value).sum(dim=1).reshape(b, self.heads * self.d)  # zeros when nobody is in range
+        h = F.relu(self.out(torch.cat([x_s, c], dim=-1)))
+        q = self.q_head(h)
+        if avail_action is not None:
+            q = q.masked_fill(~avail_action, -1e8)
+        return q, h
+
+
 class MLPAgent(nn.Module):
     """CleanMARL utility network on the flat observation.
 
     k_nearest = 0: reads the whole observation (width depends on n, so the network is tied to n).
     k_nearest > 0: reads the fixed k-nearest observation and runs at any fleet size.
+    obs_radius (needs k_nearest > 0): the k slots hold only aircraft inside the sensor radius, through
+    `sensor_blocks`, the rule every sensor-limited agent shares (GAP-33).
     """
 
     def __init__(self, obs_dim: int, n_actions: int, hidden_dim: int = 64, num_layers: int = 1, k_nearest: int = 0,
-                 obs_airspeed_div: float = 1.0):
+                 obs_airspeed_div: float = 1.0, obs_radius: bool = False, r_detect_norm: float = 0.74):
         super().__init__()
+        if obs_radius and k_nearest <= 0:
+            raise ValueError("obs_radius needs k_nearest > 0")
         self.k_nearest = k_nearest
         self.obs_airspeed_div = obs_airspeed_div
+        self.obs_radius, self.r_detect_norm = obs_radius, r_detect_norm
         if k_nearest > 0:
             obs_dim = N_OWN + N_PER_OTHER * k_nearest
         layers = [nn.Linear(obs_dim, hidden_dim), nn.ReLU()]
@@ -209,7 +287,10 @@ class MLPAgent(nn.Module):
 
     def forward(self, obs: torch.Tensor, avail_action: torch.Tensor | None = None):
         obs = scale_obs_airspeed(obs, self.obs_airspeed_div)
-        if self.k_nearest > 0:
+        if self.obs_radius:
+            own, others, _ = sensor_blocks(obs, self.k_nearest, self.r_detect_norm)
+            obs = torch.cat([own, others.flatten(-2)], dim=-1)
+        elif self.k_nearest > 0:
             obs = k_nearest_observation(obs, self.k_nearest)
         h = self.body(obs)
         q = self.q_head(h)

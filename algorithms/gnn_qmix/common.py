@@ -19,7 +19,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from algorithms.gnn_qmix.networks import GATMixer, GCNAgent, MLPAgent, QMixer, VDNMixer
+from algorithms.gnn_qmix.networks import AttentionAgent, GATMixer, GCNAgent, MLPAgent, QMixer, VDNMixer
 from marl.metrics import EPISODE_METRICS, NM_TO_M
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -36,7 +36,7 @@ class Args:
     algo: str = "gnn_qmix"
     """gnn_qmix (GCN agent + GAT mixer) or a fixed-n baseline: qmix, vdn, iql"""
     agent_net: str = "auto"
-    """auto (gcn for gnn_qmix, mlp for baselines), gcn, or mlp. gcn + vdn/iql is an ablation"""
+    """auto (gcn for gnn_qmix, mlp for baselines), gcn, mlp, or attn (attention over the aircraft in range, GAP-34)"""
     env_name: str = "sector_cr"
     """sector_cr or merge"""
     train_n: tuple[int, ...] = (3, 6, 9)
@@ -59,6 +59,8 @@ class Args:
     """In the density airspace the sector area is the original area times n / density_ref_n"""
     r_detect_nm: float = 20.0
     """Sensor radius: who is in an agent's observation graph (Q-10)"""
+    obs_radius: bool = False
+    """MLP agents: the k-nearest slots hold only aircraft inside the sensor radius (GAP-33). Needs baseline_k_nearest > 0"""
     pos_scale_m: float = 50_000.0
     vel_scale_mps: float = 150.0
     # Networks
@@ -124,8 +126,10 @@ class Args:
     def validate(self) -> None:
         if self.algo not in ALGOS:
             raise ValueError(f"algo must be one of {ALGOS}")
-        if self.agent_kind() not in ("gcn", "mlp"):
-            raise ValueError("agent_net must be auto, gcn or mlp")
+        if self.agent_kind() not in ("gcn", "mlp", "attn"):
+            raise ValueError("agent_net must be auto, gcn, mlp or attn")
+        if self.obs_radius and self.baseline_k_nearest <= 0:
+            raise ValueError("obs_radius needs baseline_k_nearest > 0")
         if self.airspace not in AIRSPACES:
             raise ValueError(f"airspace must be one of {AIRSPACES}")
         if not self.is_n_agnostic() and len(self.train_n) != 1:
@@ -142,7 +146,7 @@ class Args:
 
     def agent_runs_at_any_n(self) -> bool:
         """Decentralized execution at an unseen fleet size needs only the agent network."""
-        return self.agent_kind() == "gcn" or self.baseline_k_nearest > 0
+        return self.agent_kind() in ("gcn", "attn") or self.baseline_k_nearest > 0
 
     def is_n_agnostic(self) -> bool:
         """Can be TRAINED on several fleet sizes at once (the QMIX mixer cannot)."""
@@ -215,9 +219,12 @@ def build_networks(args: Args, obs_dim: int, state_dim: int, n_agents: int, n_ac
     """Returns (agent, mixer). mixer is None for IQL. obs_dim/state_dim/n_agents matter only for fixed-n networks."""
     if args.agent_kind() == "gcn":
         agent = GCNAgent(n_actions, args.embed_dim, args.gcn_layers, args.r_detect_norm(), args.obs_airspeed_div)
+    elif args.agent_kind() == "attn":
+        agent = AttentionAgent(n_actions, args.embed_dim, args.gat_heads, args.r_detect_norm(), args.obs_airspeed_div)
     else:
         agent = MLPAgent(obs_dim, n_actions, args.hidden_dim, k_nearest=args.baseline_k_nearest,
-                         obs_airspeed_div=args.obs_airspeed_div)
+                         obs_airspeed_div=args.obs_airspeed_div, obs_radius=args.obs_radius,
+                         r_detect_norm=args.r_detect_norm())
     if args.algo == "gnn_qmix":
         if args.state_mode != "entities":
             raise ValueError("the GAT mixer needs state_mode='entities'")
