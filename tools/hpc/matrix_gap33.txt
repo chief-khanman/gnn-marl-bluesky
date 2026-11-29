@@ -1,0 +1,30 @@
+# GAP-33 run matrix (docs/plans/GAP-33_shared_sensor_attention_agent.md §4.2). Same format as matrix.txt:
+#   <config file> <train-n, comma separated> <seed>
+# Line number (ignoring comment lines) = Slurm array task id. Use with MATRIX=tools/hpc/matrix_gap33.txt.
+# Seeds are 1, 2, 3 for every method and nothing else (D-034). 2,000,000 steps per training fleet size (D-030).
+# tasks 1-3, VDN baseline
+configs/gap33/vdn_k8r.json 3,6,9 1
+configs/gap33/vdn_k8r.json 3,6,9 2
+configs/gap33/vdn_k8r.json 3,6,9 3
+# tasks 4-6, IQL baseline
+configs/gap33/iql_k8r.json 3,6,9 1
+configs/gap33/iql_k8r.json 3,6,9 2
+configs/gap33/iql_k8r.json 3,6,9 3
+# tasks 7-15, QMIX baseline at n = 3, 6, 9
+configs/gap33/qmix_k8r.json 3 1
+configs/gap33/qmix_k8r.json 3 2
+configs/gap33/qmix_k8r.json 3 3
+configs/gap33/qmix_k8r.json 6 1
+configs/gap33/qmix_k8r.json 6 2
+configs/gap33/qmix_k8r.json 6 3
+configs/gap33/qmix_k8r.json 9 1
+configs/gap33/qmix_k8r.json 9 2
+configs/gap33/qmix_k8r.json 9 3
+# tasks 16-18, attention agent + VDN sum
+configs/gap33/attn_vdn.json 3,6,9 1
+configs/gap33/attn_vdn.json 3,6,9 2
+configs/gap33/attn_vdn.json 3,6,9 3
+# tasks 19-21, attention agent + GAT mixer (proposed method)
+configs/gap33/attn_qmix.json 3,6,9 1
+configs/gap33/attn_qmix.json 3,6,9 2
+configs/gap33/attn_qmix.json 3,6,9 3

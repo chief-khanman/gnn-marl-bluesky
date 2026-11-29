@@ -24,6 +24,10 @@ the header comment. Command-line flags override the file. How to launch: `docs/R
 | `gap31/gnn_qmix_stab_detach_norm.json` | G05.4, GAP-32 | arm C: arm B plus LayerNorm in the GAT mixer (not in the paper's mixer equation) |
 | `gap31/vdn_stab.json`, `gap31/iql_stab.json`, `gap31/qmix_stab.json` | G03.1, G06.4, GAP-31 | baselines with the shared stabilizers |
 | `gap31/ablation_vdn_gcn_stab.json` | G06.7, GAP-31 | ablation with the shared stabilizers |
+| `gap33/vdn_k8r.json`, `gap33/iql_k8r.json`, `gap33/qmix_k8r.json` | G03.1, G06.4, GAP-33 | baselines on the shared sensor observation: all aircraft inside 20 NM, at most the 8 nearest (D-034, D-035); stabilizers of `gap31/` |
+| `gap33/attn_vdn.json` | G06.7, GAP-34 | attention agent (all aircraft inside 20 NM) with a VDN sum |
+| `gap33/attn_qmix.json` | G05.3, G05.4, GAP-33, GAP-34 | proposed method: attention agent + GAT mixer with detached embeddings |
 
 All configs: 2 000 000 steps per training fleet size (D-030), 6 NM minimum spawn separation (D-028).
 The `gap31/` configs are the rerun of `docs/plans/GAP-31_training_stability.md`; their matrix is `tools/hpc/matrix_gap31.txt`.
+The `gap33/` configs are the round of `docs/plans/GAP-33_shared_sensor_attention_agent.md` (matrix `tools/hpc/matrix_gap33.txt`); each is a `gap31/` config plus the listed change and `resume_every`.
