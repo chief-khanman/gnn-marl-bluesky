@@ -617,3 +617,50 @@ touched, then `State:` (branch, last commit, running jobs) and `Next:` (concrete
   three tasks of the 2026-11-27 rerun were still running at the time of the summary.
   Next: the Nova session pulls `main`, implements §3, runs §5.1–5.2 (kill test included) and launches §4.3
   the same evening. Authors answer Q-19 and GAP-35 before the results section is written.
+- **2026-11-28 (2)** · Aadit-Farhan Khan with Claude Code (Claude Fable 5.2) · nova · branch `feat/GAP-33-shared-sensor-attention`, merged to `main` ·
+  Executed `docs/plans/GAP-33_shared_sensor_attention_agent.md`. Status of the 2026-11-27 rerun first: 29 of 30
+  tasks COMPLETED; task 7 (GNN-QMIX arm B, seed 1) was still training at the time of this entry; its clone
+  `/work/flemingc/akhan1/gnn_marl_gap31` was not touched.
+  Code: `612f000` `sensor_blocks`, `Args.obs_radius`, `AttentionAgent` (`agent_net = "attn"`), GAP-33 and
+  GAP-34 in one commit because both live in the same two files; `6cd1d5d` resume (`algorithms/gnn_qmix/resume.py`,
+  `Args.resume_every`, `train --resume-dir`, atomic `evaluate.py` output); `b705227` `configs/gap33/` (5) and
+  `tools/hpc/matrix_gap33.txt` (21 tasks); `113f985` re-runnable `run_task.sh`, `watch_gap33.sh`,
+  `submit_gap33.sh`, `gap33_tasks.sh`, runbook section.
+  **Stabilizers intact (§5.1 items 1–2):** the 63 earlier tests pass unchanged; `td_loss` and every parameter
+  gradient are bit-identical to `a01c148` for the 8 files of `configs/gap31/` at n = 3, 6, 9 (24 cases); smoke
+  tasks 1 and 22 of `matrix_gap31.txt` print the same training and evaluation lines as the `a01c148` smoke.
+  Deviations from the plan: (1) the plan's smoke flags set `eval_every` 750 while the configs carry
+  `resume_every` 40000, which `validate()` rejects, so the smoke runs add `--resume-every 750`; (2) one commit
+  for changes A and B; (3) `tools/plot_results.py` needed no `STYLE` entry (it falls back to a default);
+  (4) the author's "read the plan and execute" was taken as the one commit confirmation of §5.1.
+  Tests: T0 pass (before and after each change); T1 pass (`algorithms/tests` 94; 49 before); T2 pass
+  (`random_rollout`; `pytest` 108 passed, 63 before, in both clones). Smoke §5.2 from the dedicated clone, tasks
+  1, 4, 7, 16, 19 (jobs `17887227`–`17887231`): two `wrote …` lines each, step checkpoints, diagnostic rows,
+  `status = ok` at n = 10, 20, 50 for every task including QMIX, `plot_results.py` ran, `repo_dirty: false`.
+  **Kill test passed** (jobs `17886237`, `17886239`, watchdog `17886240`, 1-minute interval): QMIX task 7
+  cancelled after its save at step 3000 and attention task 19 after its save at step 1500; the watchdog
+  resubmitted both within a minute and they resumed (`resume_log.json`: one entry each, steps 3000 and 1500);
+  task 19 was cancelled again during its zero-shot evaluation and the third job skipped training. Each task
+  ended with its `.done` marker, one run directory, no duplicated `(step, split, n_agents, metric)` row and
+  evaluation steps 0, 750, …, 3750, 4000 without a gap. The QMIX cancellation came at step 3000, not before it.
+  Launched 20:23 CST from the dedicated clone `/work/flemingc/akhan1/gnn_marl_gap33` @ `113f985`, results in
+  `/work/flemingc/akhan1/gnn_marl_experiments/Nov28_GAP33_<suffix>/`: VDN tasks 1–3 job `17888074`, IQL 4–6
+  `17888076`, QMIX 7–15 `17888077`, ATT-VDN 16–18 `17888078`, ATT-QMIX 19–21 `17888079`, watchdog `17888080`.
+  Joint tasks 4 CPUs / 8 GB / 40 h, QMIX 2 CPUs / 4 GB / 24 h. All 21 started fresh with seeds 1, 2, 3, the
+  planned settings in `config.json` and `repo_dirty: false`. Parameter counts printed at start: VDN and IQL
+  8 975; QMIX 17 488 (n = 3), 33 808 (n = 6), 58 192 (n = 9); attention + VDN 26 511; attention + GAT mixer 54 064.
+  **Measured** in the first 14 minutes (not results), steps/s per fleet size: VDN 31–32, IQL 28–31, QMIX
+  56–116, ATT-VDN 21–22, ATT-QMIX 17.5–20. Projected end of training: QMIX 01:10–06:20 on Nov 29, VDN and IQL
+  13:45–16:30 on Nov 29, ATT-VDN 21:40–23:15 on Nov 29, ATT-QMIX 00:30–04:10 on Nov 30; add about 2 h for the
+  zero-shot evaluation of a joint run, and about 4 h for QMIX, which now evaluates at all six sizes twice
+  (estimates from the earlier rounds). The slowest ATT-QMIX run needs about 34 h against the 40 h limit; a
+  timeout would be resubmitted by the watchdog and resume.
+  Restarts so far: none.
+  IDs: GAP-33, GAP-34, GAP-26, GAP-35, GAP-29, GAP-31, D-033, D-034, D-035, D-030, Q-17, Q-19, Q-20, G05.1,
+  G05.2, G05.3, G05.4, G03.1, G06.3, G06.4, G06.7, S-05, S-10, S-14, S-21.
+  State: `main` = `113f985` plus this entry (see `git log`). Running on Nova: `17888074`, `17888076`–`17888080`
+  into `Nov28_GAP33_*`; `17804443_7` (2026-11-27 arm B seed 1) into `Nov27_GAP31_GNNQMIX-B`.
+  Next: read `Nov28_GAP33_WATCH.log` when looking at the jobs; a `NEEDS ATTENTION` task is fixed and resubmitted
+  without editing the dedicated clone, and every restart goes into the work log. When
+  `Nov28_GAP33_FINAL_REPORT.md` exists: `plot_results.py` per folder, the §5.3 tables (safety and return with
+  equal weight, both airspaces, QMIX rows as in D-035), the drift windows and H4–H7. Authors answer Q-19 and GAP-35.
