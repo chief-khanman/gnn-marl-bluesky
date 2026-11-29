@@ -27,7 +27,7 @@ ALGOS = ("gnn_qmix", "qmix", "vdn", "iql")
 AIRSPACES = ("fixed", "density")
 GOAL_ID = {"gnn_qmix": "G05.3", "qmix": "G03.1", "vdn": "G03.1", "iql": "G03.1"}
 # Fields that do not change what a run computes; left out of config_sha.
-NON_SEMANTIC = ("device", "runs_dir", "machine", "num_eval_envs", "log_every", "checkpoint_every", "log_diagnostics")
+NON_SEMANTIC = ("device", "runs_dir", "machine", "num_eval_envs", "log_every", "checkpoint_every", "log_diagnostics", "resume_every")
 
 
 @dataclass
@@ -115,6 +115,8 @@ class Args:
     log_every: int = 2_000
     checkpoint_every: int = 0
     """> 0: also keep checkpoints/step_<step>.pt at every evaluation whose step is a multiple of this (GAP-31)"""
+    resume_every: int = 0
+    """> 0: after the evaluation at every multiple of this step, save what is needed to continue the run (GAP-26)"""
     log_diagnostics: bool = False
     """Write lr, grad_norm, q_taken_mean, q_tot_mean, td_target_mean and the mixer gain at every log interval (GAP-31)"""
     device: str = "cpu"
@@ -138,6 +140,8 @@ class Args:
             raise ValueError("mixer_airspeed_div, mixer_detach_h and mixer_norm are options of the GAT mixer (algo gnn_qmix)")
         if self.checkpoint_every < 0 or (self.checkpoint_every and self.checkpoint_every % self.eval_every):
             raise ValueError("checkpoint_every must be 0 or a multiple of eval_every")
+        if self.resume_every < 0 or (self.resume_every and self.resume_every % self.eval_every):
+            raise ValueError("resume_every must be 0 or a multiple of eval_every")
 
     def agent_kind(self) -> str:
         if self.agent_net == "auto":
@@ -294,10 +298,11 @@ class MetricsCsv:
 
     FIELDS = ("step", "split", "n_agents", "metric", "value", "n_episodes")
 
-    def __init__(self, path: Path):
-        self._file = open(path, "w", newline="")
+    def __init__(self, path: Path, append: bool = False):
+        self._file = open(path, "a" if append else "w", newline="")
         self._writer = csv.writer(self._file)
-        self._writer.writerow(self.FIELDS)
+        if not append:
+            self._writer.writerow(self.FIELDS)
 
     def write(self, step: int, split: str, n_agents: int, values: dict[str, float], n_episodes: int = 0) -> None:
         for metric, value in values.items():

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -55,7 +56,8 @@ def main(ev: EvalArgs) -> Path:
     head = [meta["run_id"], method_name(args), args.agent_kind(), args.env_name, train_n, args.seed]
 
     out_path = run_dir / ev.out
-    with open(out_path, "w", newline="") as f:
+    tmp_path = run_dir / (ev.out + ".tmp")  # renamed at the end: an existing output file is always a finished evaluation
+    with open(tmp_path, "w", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(["run_id", "algo", "agent_net", "env", "train_n", "seed", "airspace", "eval_n", "status",
                          "episode", *EPISODE_METRICS])
@@ -81,6 +83,7 @@ def main(ev: EvalArgs) -> Path:
             print(f"airspace={airspace} eval_n={n}: episodes={len(episodes)} los_rate={mean['los_rate']:.4f} "
                   f"conflict_free={mean['conflict_free']:.2f} return/agent={mean['ep_return_per_agent']:.2f}",
                   flush=True)
+    os.replace(tmp_path, out_path)
     print(f"wrote {out_path}", flush=True)
     return out_path
 

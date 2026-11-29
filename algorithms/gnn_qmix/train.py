@@ -35,11 +35,13 @@ from algorithms.gnn_qmix.common import (
     MetricsCsv,
     args_from_dict,
     build_networks,
+    config_sha,
     create_run_dir,
     evaluate_policy,
     make_vec_env,
     mean_metrics,
 )
+from algorithms.gnn_qmix.resume import append_resume_log, load_resume_state, save_resume_state, truncate_metrics
 
 
 class TransitionBuffer:
@@ -142,25 +144,44 @@ def soft_update(target, source, polyak: float) -> None:
             tp.mul_(1.0 - polyak).add_(polyak * p)
 
 
-def parse_args(argv: list[str] | None = None) -> Args:
+def parse_cli(argv: list[str] | None = None) -> tuple[Args, Path | None]:
+    """(settings, run directory to continue or None).
+
+    --resume-dir <run_dir> takes every setting from that directory's config.json. Other flags may
+    change only fields that do not alter what the run computes (NON_SEMANTIC); anything else is refused.
+    """
     pre = argparse.ArgumentParser(add_help=False)
     pre.add_argument("--config", default=None)
+    pre.add_argument("--resume-dir", default=None)
     known, rest = pre.parse_known_args(argv)
     default = Args()
-    if known.config:
+    resume_dir = Path(known.resume_dir) if known.resume_dir else None
+    if resume_dir is not None:
+        if known.config:
+            raise ValueError("--resume-dir takes its settings from the run directory: do not pass --config")
+        meta = json.loads((resume_dir / "config.json").read_text())
+        default = args_from_dict(meta["args"])
+    elif known.config:
         default = args_from_dict(json.loads(Path(known.config).read_text()))
     args = tyro.cli(Args, default=default, args=rest)
     args.validate()
-    return args
+    if resume_dir is not None and config_sha(args) != meta["config_sha"]:
+        raise ValueError(f"--resume-dir {resume_dir}: the settings differ from the run's config.json "
+                         f"(config_sha {config_sha(args)[:12]} != {meta['config_sha'][:12]}); a run can only be continued unchanged")
+    return args, resume_dir
+
+
+def parse_args(argv: list[str] | None = None) -> Args:
+    return parse_cli(argv)[0]
 
 
 def main(argv: list[str] | None = None) -> Path:
-    args = parse_args(argv)
+    args, resume_dir = parse_cli(argv)
     random.seed(args.seed)
     np.random.seed(args.seed)
     torch.manual_seed(args.seed)
     device = torch.device(args.device)
-    run_dir = create_run_dir(args)
+    run_dir = resume_dir if resume_dir is not None else create_run_dir(args)
     print(f"run_dir: {run_dir}", flush=True)
 
     sizes = list(args.train_n)
@@ -181,7 +202,18 @@ def main(argv: list[str] | None = None) -> Path:
     buffers = {n: TransitionBuffer(args.buffer_size, n, train_envs[n].get_obs_size(), train_envs[n].get_state_size())
                for n in sizes}
 
-    csv_log = MetricsCsv(run_dir / "metrics.csv")
+    run_sha = config_sha(args)
+    counters = None
+    if resume_dir is not None:  # restores networks, targets, optimizer, buffers and the learner's random state
+        counters = load_resume_state(run_dir, agent=agent, mixer=mixer, target_agent=target_agent,
+                                     target_mixer=target_mixer, optimizer=optimizer, buffers=buffers,
+                                     config_sha=run_sha)
+        kept = truncate_metrics(run_dir / "metrics.csv", counters["step"])
+        meta = json.loads((run_dir / "config.json").read_text())
+        count = append_resume_log(run_dir, counters["step"], meta.get("repo_commit", ""))
+        print(f"resumed at step {counters['step']} (resume {count}); kept {kept} metrics rows", flush=True)
+
+    csv_log = MetricsCsv(run_dir / "metrics.csv", append=resume_dir is not None)
     writer = SummaryWriter(str(run_dir / "tb"))
     n_params = sum(p.numel() for p in params)
     print(f"algo={args.algo} agent={args.agent_kind()} train_n={sizes} parameters={n_params}", flush=True)
@@ -203,14 +235,17 @@ def main(argv: list[str] | None = None) -> Path:
         if args.checkpoint_every > 0 and step % args.checkpoint_every == 0:
             save(f"step_{step:07d}.pt", step)
 
+    step, next_eval, next_log, next_train = 0, 0, args.log_every, args.learning_starts
+    if counters is not None:
+        step, next_eval, next_log, next_train = (counters[k] for k in ("step", "next_eval", "next_log", "next_train"))
     obs, state = {}, {}
     for i, n in enumerate(sizes):
-        o, _ = train_envs[n].reset(seed=args.seed + 10_000 * i)
+        # after a resume: new scenarios, not a replay of the first ones (step is 0 in a fresh run)
+        o, _ = train_envs[n].reset(seed=args.seed + 10_000 * i + step)
         obs[n], state[n] = o[0], train_envs[n].get_state()[0]
     finished = {n: [] for n in sizes}
     losses: list[float] = []
     grad_norms: list[float] = []
-    step, next_eval, next_log, next_train = 0, 0, args.log_every, args.learning_starts
     t_start = t_log = time.time()
     steps_at_log = 0
 
@@ -218,6 +253,11 @@ def main(argv: list[str] | None = None) -> Path:
         if step >= next_eval:
             run_eval(step)
             next_eval += args.eval_every
+            if args.resume_every > 0 and step > 0 and step % args.resume_every == 0:
+                save_resume_state(run_dir, counters={"step": step, "next_eval": next_eval, "next_log": next_log,
+                                                     "next_train": next_train},
+                                  agent=agent, mixer=mixer, target_agent=target_agent, target_mixer=target_mixer,
+                                  optimizer=optimizer, buffers=buffers, config_sha=run_sha)
         epsilon = max(args.end_e, args.start_e + (args.end_e - args.start_e) * step / max(args.exploration_steps, 1))
         for n in sizes:
             with torch.no_grad():
