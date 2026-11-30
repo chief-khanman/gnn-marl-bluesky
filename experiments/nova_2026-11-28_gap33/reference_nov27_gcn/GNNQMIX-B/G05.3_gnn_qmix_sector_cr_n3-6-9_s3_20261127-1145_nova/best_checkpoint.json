@@ -1,0 +1,8 @@
+{
+  "checkpoint": "step_1680000.pt",
+  "step": 1680000,
+  "score": -1.7086813333333333,
+  "window": 5,
+  "min_step": 100000,
+  "rule": "centred mean of training-size eval return"
+}

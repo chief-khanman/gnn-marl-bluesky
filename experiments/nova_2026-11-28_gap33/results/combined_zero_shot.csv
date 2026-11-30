@@ -1,0 +1,757 @@
+method,folder,train_n,airspace,eval_n,metric,mean,std,seeds,seed1,seed2,seed3
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,3,ep_return_per_agent,-0.569165,0.0757653,3,-0.607285,-0.48191,-0.618299
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,3,conflict_free,0.996667,0.0057735,3,0.99,1,1
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,3,los_rate,0.000161031,0.000278913,3,0.000483092,0,0
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,3,los_events_per_agent,0.00222222,0.003849,3,0.00666667,0,0
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,3,min_sep_nm,13.1667,0.222446,3,13.0916,12.9915,13.417
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,3,mean_abs_drift_deg,3.10545,0.480963,3,2.80047,2.85599,3.65989
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,3,ep_length,96.06,0.578619,3,95.64,95.82,96.72
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,6,ep_return_per_agent,-0.99946,0.210291,3,-0.843485,-0.916277,-1.23862
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,6,conflict_free,0.93,0.01,3,0.92,0.93,0.94
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,6,los_rate,0.000339584,9.87351e-05,3,0.000275786,0.000289654,0.000453312
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,6,los_events_per_agent,0.0127778,0.00254587,3,0.0133334,0.015,0.01
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,6,min_sep_nm,6.16875,0.290123,3,5.89701,6.13493,6.4743
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,6,mean_abs_drift_deg,4.28882,0.697956,3,3.78165,3.99999,5.08483
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,6,ep_length,106.9,1.66442,3,105.17,107.04,108.49
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,9,ep_return_per_agent,-1.24363,0.0946824,3,-1.14367,-1.25527,-1.33196
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,9,conflict_free,0.856667,0.0057735,3,0.85,0.86,0.86
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,9,los_rate,0.000248634,5.52559e-05,3,0.000293296,0.000265764,0.000186841
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,9,los_events_per_agent,0.0214815,0.00462592,3,0.0266666,0.02,0.0177778
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,9,min_sep_nm,5.5179,0.193728,3,5.35407,5.4679,5.73173
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,9,mean_abs_drift_deg,4.92344,0.650418,3,4.34653,4.79544,5.62833
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,9,ep_length,116.977,1.17547,3,116.09,116.53,118.31
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,10,ep_return_per_agent,-1.36888,0.157122,3,-1.28206,-1.27432,-1.55025
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,10,conflict_free,0.75,0.06245,3,0.68,0.77,0.8
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,10,los_rate,0.000295113,4.46277e-05,3,0.000324753,0.000243786,0.0003168
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,10,los_events_per_agent,0.0306667,0.00814453,3,0.04,0.027,0.025
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,10,min_sep_nm,5.22134,0.148681,3,5.05394,5.27208,5.33802
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,10,mean_abs_drift_deg,5.10979,0.635163,3,4.59512,4.91461,5.81963
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,10,ep_length,117.173,1.26144,3,115.79,117.47,118.26
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,20,ep_return_per_agent,-3.20632,0.0487033,3,-3.15417,-3.25063,-3.21416
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,20,conflict_free,0.14,0.0360555,3,0.1,0.17,0.15
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,20,los_rate,0.000572189,4.04898e-05,3,0.000614417,0.000568454,0.000533697
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,20,los_events_per_agent,0.122,0.0176706,3,0.142,0.1085,0.1155
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,20,min_sep_nm,4.25574,0.044924,3,4.291,4.20516,4.27106
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,20,mean_abs_drift_deg,7.12731,0.293519,3,6.79257,7.24867,7.34069
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,20,ep_length,137.347,2.99535,3,133.9,138.82,139.32
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,50,ep_return_per_agent,-14.5282,0.491364,3,-15.0252,-14.5166,-14.0426
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,50,conflict_free,0,0,3,0,0,0
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,50,los_rate,0.00151636,7.01432e-05,3,0.00158325,0.00152247,0.00144336
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,50,los_events_per_agent,0.777,0.076566,3,0.8654,0.734,0.7316
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,50,min_sep_nm,2.0163,0.113229,3,2.04716,2.1109,1.89084
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,50,mean_abs_drift_deg,13.1118,0.23596,3,13.279,12.8419,13.2144
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,fixed,50,ep_length,149.463,0.341516,3,149.09,149.54,149.76
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,3,ep_return_per_agent,-0.456248,0.059914,3,-0.50449,-0.389183,-0.475072
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,3,conflict_free,0.976667,0.0057735,3,0.97,0.98,0.98
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,3,los_rate,0.000575506,0.000409474,3,0.00104813,0.000350878,0.000327506
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,3,los_events_per_agent,0.00888888,0.003849,3,0.0133333,0.00666666,0.00666666
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,3,min_sep_nm,8.96485,0.160994,3,8.84143,8.90616,9.14695
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,3,mean_abs_drift_deg,3.77605,0.491386,3,3.51053,3.47454,4.34307
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,3,ep_length,55.29,0.269072,3,54.99,55.51,55.37
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,6,ep_return_per_agent,-1.02519,0.104375,3,-0.906758,-1.06506,-1.10375
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,6,conflict_free,0.86,0.01,3,0.87,0.85,0.86
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,6,los_rate,0.000654348,0.000108394,3,0.000546606,0.000763383,0.000653056
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,6,los_events_per_agent,0.0238889,0.00254588,3,0.0216667,0.0266667,0.0233334
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,6,min_sep_nm,5.80491,0.241639,3,5.56543,5.80066,6.04865
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,6,mean_abs_drift_deg,4.90715,0.553466,3,4.54919,4.62763,5.54463
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,6,ep_length,86.79,1.23012,3,85.37,87.47,87.53
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,9,ep_return_per_agent,-1.24363,0.0946824,3,-1.14367,-1.25527,-1.33196
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,9,conflict_free,0.856667,0.0057735,3,0.85,0.86,0.86
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,9,los_rate,0.000248634,5.52559e-05,3,0.000293296,0.000265764,0.000186841
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,9,los_events_per_agent,0.0214815,0.00462592,3,0.0266666,0.02,0.0177778
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,9,min_sep_nm,5.5179,0.193728,3,5.35407,5.4679,5.73173
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,9,mean_abs_drift_deg,4.92344,0.650418,3,4.34653,4.79544,5.62833
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,9,ep_length,116.977,1.17547,3,116.09,116.53,118.31
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,10,ep_return_per_agent,-1.29091,0.107107,3,-1.31808,-1.17283,-1.38181
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,10,conflict_free,0.8,0.115326,3,0.67,0.89,0.84
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,10,los_rate,0.000199523,0.000105754,3,0.000319222,0.000118742,0.000160605
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,10,los_events_per_agent,0.0233333,0.0140119,3,0.039,0.012,0.019
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,10,min_sep_nm,5.31178,0.206097,3,5.08156,5.3747,5.47909
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,10,mean_abs_drift_deg,4.88759,0.528469,3,4.47066,4.71017,5.48194
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,10,ep_length,123.937,1.95786,3,121.7,125.34,124.77
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,20,ep_return_per_agent,-2.00124,0.112974,3,-2.06469,-1.8708,-2.06822
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,20,conflict_free,0.463333,0.117189,3,0.33,0.51,0.55
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,20,los_rate,0.000164568,3.65287e-05,3,0.000206337,0.000138596,0.000148772
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,20,los_events_per_agent,0.0425,0.0165756,3,0.0615,0.031,0.035
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,20,min_sep_nm,4.76256,0.0422308,3,4.7546,4.72488,4.80821
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,20,mean_abs_drift_deg,5.85313,0.370082,3,5.64115,5.63779,6.28046
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,20,ep_length,149.99,0.01,3,149.99,149.98,150
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,50,ep_return_per_agent,-2.44713,0.109164,3,-2.50818,-2.3211,-2.51212
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,50,conflict_free,0.0966667,0.0493288,3,0.04,0.13,0.12
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,50,los_rate,9.34966e-05,2.36043e-05,3,0.000120218,8.47891e-05,7.5483e-05
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,50,los_events_per_agent,0.0688,0.026,3,0.0988,0.0548,0.0528
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,50,min_sep_nm,4.32368,0.107042,3,4.21206,4.42546,4.33351
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,50,mean_abs_drift_deg,6.72245,0.667799,3,6.20543,6.48552,7.47642
+ATT-QMIX (proposed),run_data/ATT-QMIX,3-6-9,density,50,ep_length,150,0,3,150,150,150
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,3,ep_return_per_agent,-0.679412,0.262594,3,-0.982524,-0.53477,-0.520941
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,3,conflict_free,0.996667,0.0057735,3,0.99,1,1
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,3,los_rate,0.000422223,0.000731312,3,0.00126667,0,0
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,3,los_events_per_agent,0.00111111,0.0019245,3,0.00333333,0,0
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,3,min_sep_nm,13.228,0.14298,3,13.0649,13.2874,13.3318
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,3,mean_abs_drift_deg,3.1356,0.09547,3,3.24581,3.0782,3.08279
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,3,ep_length,98.9133,2.1168,3,99.93,100.33,96.48
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,6,ep_return_per_agent,-1.04487,0.09927,3,-0.97657,-1.15874,-0.999287
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,6,conflict_free,0.923333,0.0057735,3,0.93,0.92,0.92
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,6,los_rate,0.000386264,7.36852e-05,3,0.000346214,0.000471301,0.000341278
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,6,los_events_per_agent,0.0144445,0.0019245,3,0.0133334,0.0166667,0.0133334
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,6,min_sep_nm,6.07932,0.200949,3,5.85048,6.22701,6.16045
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,6,mean_abs_drift_deg,4.40631,0.222653,3,4.15948,4.59202,4.46742
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,6,ep_length,108.447,3.36054,3,107.81,112.08,105.45
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,9,ep_return_per_agent,-1.49315,0.182721,3,-1.69689,-1.3438,-1.43877
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,9,conflict_free,0.813333,0.0208167,3,0.82,0.83,0.79
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,9,los_rate,0.000377891,0.000123056,3,0.000519725,0.000299553,0.000314394
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,9,los_events_per_agent,0.0251852,0.00169725,3,0.0255555,0.0233333,0.0266666
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,9,min_sep_nm,5.34582,0.0709769,3,5.26388,5.38809,5.38549
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,9,mean_abs_drift_deg,5.46,0.404074,3,5.3449,5.12596,5.90913
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,9,ep_length,118.75,3.23755,3,121.16,120.02,115.07
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,10,ep_return_per_agent,-1.51024,0.0078995,3,-1.50435,-1.50716,-1.51922
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,10,conflict_free,0.73,0.0264575,3,0.76,0.71,0.72
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,10,los_rate,0.000306136,2.5566e-05,3,0.000280221,0.000306848,0.000331338
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,10,los_events_per_agent,0.032,0.003,3,0.029,0.032,0.035
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,10,min_sep_nm,5.07467,0.0363939,3,5.03266,5.09654,5.09481
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,10,mean_abs_drift_deg,5.69122,0.116171,3,5.68086,5.58057,5.81222
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,10,ep_length,118.327,2.74194,3,118.94,120.71,115.33
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,20,ep_return_per_agent,-3.88071,0.168226,3,-3.797,-4.07437,-3.77077
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,20,conflict_free,0.08,0,3,0.08,0.08,0.08
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,20,los_rate,0.000715684,9.46872e-05,3,0.000638047,0.000821174,0.000687831
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,20,los_events_per_agent,0.153167,0.0127115,3,0.1385,0.16,0.161
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,20,min_sep_nm,4.10916,0.100416,3,4.21476,4.01488,4.09784
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,20,mean_abs_drift_deg,8.51019,0.198116,3,8.54764,8.29602,8.68691
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,20,ep_length,136.047,3.43649,3,139.89,134.98,133.27
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,50,ep_return_per_agent,-16.7273,0.72749,3,-16.3072,-17.5673,-16.3073
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,50,conflict_free,0,0,3,0,0,0
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,50,los_rate,0.00170734,0.000129269,3,0.00161707,0.00185543,0.00164953
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,50,los_events_per_agent,0.835267,0.0736468,3,0.7504,0.8824,0.873
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,50,min_sep_nm,1.60669,0.497596,3,2.15889,1.19307,1.46813
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,50,mean_abs_drift_deg,16.3678,0.735081,3,16.8983,15.5287,16.6764
+ATT-VDN,run_data/ATT-VDN,3-6-9,fixed,50,ep_length,148.983,0.879905,3,149.97,148.7,148.28
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,3,ep_return_per_agent,-0.471113,0.0769425,3,-0.391073,-0.54453,-0.477737
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,3,conflict_free,0.97,0.01,3,0.98,0.97,0.96
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,3,los_rate,0.000719243,0.000301941,3,0.000400697,0.000755777,0.00100125
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,3,los_events_per_agent,0.0122222,0.00509175,3,0.00666666,0.0133333,0.0166667
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,3,min_sep_nm,8.93179,0.118486,3,8.79501,9.00269,8.99767
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,3,mean_abs_drift_deg,3.71793,0.358283,3,3.34809,4.06342,3.74228
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,3,ep_length,56.5267,2.23467,3,57.44,58.16,53.98
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,6,ep_return_per_agent,-1.1687,0.0588062,3,-1.2366,-1.13561,-1.1339
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,6,conflict_free,0.85,0.0556776,3,0.9,0.86,0.79
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,6,los_rate,0.000795458,0.000111637,3,0.000815131,0.000675292,0.000895951
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,6,los_events_per_agent,0.0283334,0.00881918,3,0.0216667,0.025,0.0383334
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,6,min_sep_nm,5.65834,0.121169,3,5.54074,5.78279,5.65149
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,6,mean_abs_drift_deg,5.14634,0.0656283,3,5.07543,5.15865,5.20494
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,6,ep_length,87.81,2.69446,3,88.46,90.12,84.85
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,9,ep_return_per_agent,-1.49315,0.182721,3,-1.69689,-1.3438,-1.43877
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,9,conflict_free,0.813333,0.0208167,3,0.82,0.83,0.79
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,9,los_rate,0.000377891,0.000123056,3,0.000519725,0.000299553,0.000314394
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,9,los_events_per_agent,0.0251852,0.00169725,3,0.0255555,0.0233333,0.0266666
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,9,min_sep_nm,5.34582,0.0709769,3,5.26388,5.38809,5.38549
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,9,mean_abs_drift_deg,5.46,0.404074,3,5.3449,5.12596,5.90913
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,9,ep_length,118.75,3.23755,3,121.16,120.02,115.07
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,10,ep_return_per_agent,-1.61013,0.15038,3,-1.70593,-1.4368,-1.68765
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,10,conflict_free,0.77,0.052915,3,0.81,0.79,0.71
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,10,los_rate,0.000343174,0.000101986,3,0.000402402,0.000225411,0.000401708
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,10,los_events_per_agent,0.0293333,0.00585947,3,0.027,0.025,0.036
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,10,min_sep_nm,5.09838,0.0737146,3,5.01811,5.16303,5.114
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,10,mean_abs_drift_deg,5.50849,0.264433,3,5.49736,5.2498,5.77831
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,10,ep_length,124.36,3.42171,3,124.75,127.57,120.76
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,20,ep_return_per_agent,-2.36338,0.0962975,3,-2.27296,-2.46464,-2.35255
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,20,conflict_free,0.386667,0.0057735,3,0.39,0.39,0.38
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,20,los_rate,0.000232164,2.87834e-05,3,0.000220702,0.000264912,0.000210877
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,20,los_events_per_agent,0.0528333,0.00160728,3,0.0535,0.051,0.054
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,20,min_sep_nm,4.57812,0.0911524,3,4.66928,4.48698,4.5781
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,20,mean_abs_drift_deg,6.50008,0.207154,3,6.27947,6.53034,6.69045
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,20,ep_length,150,0,3,150,150,150
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,50,ep_return_per_agent,-2.96043,0.152975,3,-2.79073,-3.00284,-3.08773
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,50,conflict_free,0.0366667,0.0057735,3,0.03,0.04,0.04
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,50,los_rate,0.000129161,1.51691e-05,3,0.000114667,0.000144925,0.000127891
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,50,los_events_per_agent,0.0858667,0.0103273,3,0.0766,0.084,0.097
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,50,min_sep_nm,3.95315,0.201776,3,4.14027,3.73937,3.9798
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,50,mean_abs_drift_deg,7.68182,0.452394,3,7.44053,7.40123,8.20371
+ATT-VDN,run_data/ATT-VDN,3-6-9,density,50,ep_length,150,0,3,150,150,150
+VDN-k8,run_data/VDN,3-6-9,fixed,3,ep_return_per_agent,-1.04587,0.235965,3,-0.774905,-1.15664,-1.20608
+VDN-k8,run_data/VDN,3-6-9,fixed,3,conflict_free,0.996667,0.0057735,3,1,1,0.99
+VDN-k8,run_data/VDN,3-6-9,fixed,3,los_rate,7.4074e-06,1.283e-05,3,0,0,2.22222e-05
+VDN-k8,run_data/VDN,3-6-9,fixed,3,los_events_per_agent,0.00111111,0.0019245,3,0,0,0.00333333
+VDN-k8,run_data/VDN,3-6-9,fixed,3,min_sep_nm,13.2942,0.103105,3,13.4109,13.2565,13.2153
+VDN-k8,run_data/VDN,3-6-9,fixed,3,mean_abs_drift_deg,5.2286,0.656262,3,4.54842,5.27939,5.85799
+VDN-k8,run_data/VDN,3-6-9,fixed,3,ep_length,111.463,14.0625,3,97.25,125.37,111.77
+VDN-k8,run_data/VDN,3-6-9,fixed,6,ep_return_per_agent,-1.95323,0.309548,3,-1.64332,-1.95393,-2.26242
+VDN-k8,run_data/VDN,3-6-9,fixed,6,conflict_free,0.92,0.052915,3,0.94,0.86,0.96
+VDN-k8,run_data/VDN,3-6-9,fixed,6,los_rate,0.000266086,0.00020092,3,0.000197372,0.000492348,0.000108537
+VDN-k8,run_data/VDN,3-6-9,fixed,6,los_events_per_agent,0.015,0.0116667,3,0.01,0.0283334,0.00666668
+VDN-k8,run_data/VDN,3-6-9,fixed,6,min_sep_nm,6.36455,0.395829,3,6.49122,5.92089,6.68154
+VDN-k8,run_data/VDN,3-6-9,fixed,6,mean_abs_drift_deg,7.54554,1.31177,3,7.32008,6.36111,8.95543
+VDN-k8,run_data/VDN,3-6-9,fixed,6,ep_length,134.143,14.0784,3,118.22,144.94,139.27
+VDN-k8,run_data/VDN,3-6-9,fixed,9,ep_return_per_agent,-2.85067,0.382989,3,-2.60352,-2.65664,-3.29184
+VDN-k8,run_data/VDN,3-6-9,fixed,9,conflict_free,0.746667,0.061101,3,0.76,0.68,0.8
+VDN-k8,run_data/VDN,3-6-9,fixed,9,los_rate,0.000467783,0.000160502,3,0.000357051,0.000651852,0.000394444
+VDN-k8,run_data/VDN,3-6-9,fixed,9,los_events_per_agent,0.0377777,0.0145297,3,0.0311111,0.0544444,0.0277778
+VDN-k8,run_data/VDN,3-6-9,fixed,9,min_sep_nm,5.39821,0.138618,3,5.48552,5.23838,5.47074
+VDN-k8,run_data/VDN,3-6-9,fixed,9,mean_abs_drift_deg,9.11879,1.83674,3,9.37825,7.16611,10.812
+VDN-k8,run_data/VDN,3-6-9,fixed,9,ep_length,144.25,9.0558,3,133.8,149.8,149.15
+VDN-k8,run_data/VDN,3-6-9,fixed,10,ep_return_per_agent,-3.34525,0.150838,3,-3.1719,-3.41728,-3.44656
+VDN-k8,run_data/VDN,3-6-9,fixed,10,conflict_free,0.626667,0.0832666,3,0.6,0.56,0.72
+VDN-k8,run_data/VDN,3-6-9,fixed,10,los_rate,0.000667847,0.000262367,3,0.000627245,0.000948148,0.000428148
+VDN-k8,run_data/VDN,3-6-9,fixed,10,los_events_per_agent,0.0563333,0.0215019,3,0.051,0.08,0.038
+VDN-k8,run_data/VDN,3-6-9,fixed,10,min_sep_nm,4.93491,0.138864,3,4.884,4.82869,5.09205
+VDN-k8,run_data/VDN,3-6-9,fixed,10,mean_abs_drift_deg,9.77442,1.45264,3,10.1705,8.16483,10.9879
+VDN-k8,run_data/VDN,3-6-9,fixed,10,ep_length,145.06,8.08373,3,135.73,149.97,149.48
+VDN-k8,run_data/VDN,3-6-9,fixed,20,ep_return_per_agent,-15.9871,2.74201,3,-14.831,-14.0126,-19.1179
+VDN-k8,run_data/VDN,3-6-9,fixed,20,conflict_free,0.00666667,0.011547,3,0,0,0.02
+VDN-k8,run_data/VDN,3-6-9,fixed,20,los_rate,0.00361294,0.000595403,3,0.0031332,0.00342632,0.0042793
+VDN-k8,run_data/VDN,3-6-9,fixed,20,los_events_per_agent,0.375333,0.0427502,3,0.3355,0.4205,0.37
+VDN-k8,run_data/VDN,3-6-9,fixed,20,min_sep_nm,1.55774,0.162045,3,1.74479,1.45984,1.4686
+VDN-k8,run_data/VDN,3-6-9,fixed,20,mean_abs_drift_deg,21.7424,5.15679,3,22.5632,16.2245,26.4396
+VDN-k8,run_data/VDN,3-6-9,fixed,20,ep_length,149.913,0.150111,3,149.74,150,150
+VDN-k8,run_data/VDN,3-6-9,fixed,50,ep_return_per_agent,-84.1989,12.0778,3,-85.1095,-71.6916,-95.7957
+VDN-k8,run_data/VDN,3-6-9,fixed,50,conflict_free,0,0,3,0,0,0
+VDN-k8,run_data/VDN,3-6-9,fixed,50,los_rate,0.00973591,0.00124333,3,0.00981491,0.00845497,0.0109379
+VDN-k8,run_data/VDN,3-6-9,fixed,50,los_events_per_agent,1.94127,0.0357661,3,1.9724,1.9492,1.9022
+VDN-k8,run_data/VDN,3-6-9,fixed,50,min_sep_nm,0.1396,0.00995567,3,0.150015,0.130178,0.138608
+VDN-k8,run_data/VDN,3-6-9,fixed,50,mean_abs_drift_deg,48.2812,11.2351,3,49.5412,36.4693,58.8332
+VDN-k8,run_data/VDN,3-6-9,fixed,50,ep_length,150,0,3,150,150,150
+VDN-k8,run_data/VDN,3-6-9,density,3,ep_return_per_agent,-1.2188,0.337837,3,-0.844171,-1.3119,-1.50032
+VDN-k8,run_data/VDN,3-6-9,density,3,conflict_free,0.95,0.02,3,0.97,0.93,0.95
+VDN-k8,run_data/VDN,3-6-9,density,3,los_rate,0.00131076,0.000287258,3,0.00101298,0.00158619,0.00133312
+VDN-k8,run_data/VDN,3-6-9,density,3,los_events_per_agent,0.0188889,0.0083887,3,0.00999999,0.0266667,0.02
+VDN-k8,run_data/VDN,3-6-9,density,3,min_sep_nm,8.87871,0.192359,3,9.07395,8.68937,8.87282
+VDN-k8,run_data/VDN,3-6-9,density,3,mean_abs_drift_deg,7.00319,1.37419,3,6.8156,5.73242,8.46154
+VDN-k8,run_data/VDN,3-6-9,density,3,ep_length,80.5333,20.7721,3,58.31,99.46,83.83
+VDN-k8,run_data/VDN,3-6-9,density,6,ep_return_per_agent,-2.47588,0.348718,3,-2.09365,-2.55733,-2.77667
+VDN-k8,run_data/VDN,3-6-9,density,6,conflict_free,0.81,0.0458258,3,0.85,0.76,0.82
+VDN-k8,run_data/VDN,3-6-9,density,6,los_rate,0.00107783,0.000202415,3,0.000977761,0.00131079,0.000944947
+VDN-k8,run_data/VDN,3-6-9,density,6,los_events_per_agent,0.0372223,0.0129458,3,0.0266667,0.0516667,0.0333334
+VDN-k8,run_data/VDN,3-6-9,density,6,min_sep_nm,5.82662,0.195036,3,5.97642,5.60609,5.89736
+VDN-k8,run_data/VDN,3-6-9,density,6,mean_abs_drift_deg,8.46457,1.38125,3,8.89826,6.91852,9.57693
+VDN-k8,run_data/VDN,3-6-9,density,6,ep_length,124.4,20.5785,3,101.18,140.38,131.64
+VDN-k8,run_data/VDN,3-6-9,density,9,ep_return_per_agent,-2.85067,0.382989,3,-2.60352,-2.65664,-3.29184
+VDN-k8,run_data/VDN,3-6-9,density,9,conflict_free,0.746667,0.061101,3,0.76,0.68,0.8
+VDN-k8,run_data/VDN,3-6-9,density,9,los_rate,0.000467783,0.000160502,3,0.000357051,0.000651852,0.000394444
+VDN-k8,run_data/VDN,3-6-9,density,9,los_events_per_agent,0.0377777,0.0145297,3,0.0311111,0.0544444,0.0277778
+VDN-k8,run_data/VDN,3-6-9,density,9,min_sep_nm,5.39821,0.138618,3,5.48552,5.23838,5.47074
+VDN-k8,run_data/VDN,3-6-9,density,9,mean_abs_drift_deg,9.11879,1.83674,3,9.37825,7.16611,10.812
+VDN-k8,run_data/VDN,3-6-9,density,9,ep_length,144.25,9.0558,3,133.8,149.8,149.15
+VDN-k8,run_data/VDN,3-6-9,density,10,ep_return_per_agent,-3.07619,0.237284,3,-2.85854,-3.04087,-3.32915
+VDN-k8,run_data/VDN,3-6-9,density,10,conflict_free,0.71,0.0754983,3,0.72,0.63,0.78
+VDN-k8,run_data/VDN,3-6-9,density,10,los_rate,0.000507093,0.000184615,3,0.000424983,0.000718519,0.000377778
+VDN-k8,run_data/VDN,3-6-9,density,10,los_events_per_agent,0.0436667,0.0174738,3,0.039,0.063,0.029
+VDN-k8,run_data/VDN,3-6-9,density,10,min_sep_nm,5.16098,0.186571,3,5.15779,4.97602,5.34912
+VDN-k8,run_data/VDN,3-6-9,density,10,mean_abs_drift_deg,9.38472,1.43615,3,9.45915,7.9128,10.7822
+VDN-k8,run_data/VDN,3-6-9,density,10,ep_length,146.473,5.83228,3,139.74,149.95,149.73
+VDN-k8,run_data/VDN,3-6-9,density,20,ep_return_per_agent,-4.48284,0.635719,3,-4.4709,-3.85317,-5.12444
+VDN-k8,run_data/VDN,3-6-9,density,20,conflict_free,0.346667,0.061101,3,0.36,0.28,0.4
+VDN-k8,run_data/VDN,3-6-9,density,20,los_rate,0.000467368,4.07924e-05,3,0.000420351,0.000488421,0.000493333
+VDN-k8,run_data/VDN,3-6-9,density,20,los_events_per_agent,0.0716667,0.00781558,3,0.0705,0.08,0.0645
+VDN-k8,run_data/VDN,3-6-9,density,20,min_sep_nm,4.19482,0.0963447,3,4.26083,4.08426,4.23937
+VDN-k8,run_data/VDN,3-6-9,density,20,mean_abs_drift_deg,12.0353,2.43493,3,12.5016,9.40097,14.2034
+VDN-k8,run_data/VDN,3-6-9,density,20,ep_length,150,0,3,150,150,150
+VDN-k8,run_data/VDN,3-6-9,density,50,ep_return_per_agent,-6.92383,0.674824,3,-7.44338,-6.16112,-7.16699
+VDN-k8,run_data/VDN,3-6-9,density,50,conflict_free,0.03,0.034641,3,0.01,0.01,0.07
+VDN-k8,run_data/VDN,3-6-9,density,50,los_rate,0.000387628,3.46373e-05,3,0.000389823,0.000421116,0.000351946
+VDN-k8,run_data/VDN,3-6-9,density,50,los_events_per_agent,0.1354,0.0244041,3,0.138,0.1584,0.1098
+VDN-k8,run_data/VDN,3-6-9,density,50,min_sep_nm,2.48263,0.192362,3,2.40836,2.33846,2.70105
+VDN-k8,run_data/VDN,3-6-9,density,50,mean_abs_drift_deg,15.5644,3.33721,3,17.4873,11.711,17.495
+VDN-k8,run_data/VDN,3-6-9,density,50,ep_length,150,0,3,150,150,150
+IQL-k8,run_data/IQL,3-6-9,fixed,3,ep_return_per_agent,-1.09935,0.0646941,3,-1.17174,-1.0791,-1.0472
+IQL-k8,run_data/IQL,3-6-9,fixed,3,conflict_free,0.993333,0.0057735,3,0.99,1,0.99
+IQL-k8,run_data/IQL,3-6-9,fixed,3,los_rate,5.18518e-05,5.59246e-05,3,0.000111111,0,4.44444e-05
+IQL-k8,run_data/IQL,3-6-9,fixed,3,los_events_per_agent,0.00222222,0.0019245,3,0.00333333,0,0.00333333
+IQL-k8,run_data/IQL,3-6-9,fixed,3,min_sep_nm,13.3163,0.0764286,3,13.3939,13.2411,13.314
+IQL-k8,run_data/IQL,3-6-9,fixed,3,mean_abs_drift_deg,4.36153,0.191842,3,4.52083,4.4152,4.14857
+IQL-k8,run_data/IQL,3-6-9,fixed,3,ep_length,140.767,3.69311,3,143.67,136.61,142.02
+IQL-k8,run_data/IQL,3-6-9,fixed,6,ep_return_per_agent,-1.95605,0.116868,3,-2.0617,-1.97593,-1.83052
+IQL-k8,run_data/IQL,3-6-9,fixed,6,conflict_free,0.866667,0.0351188,3,0.87,0.9,0.83
+IQL-k8,run_data/IQL,3-6-9,fixed,6,los_rate,0.000390587,6.56127e-05,3,0.000451159,0.000320889,0.000399714
+IQL-k8,run_data/IQL,3-6-9,fixed,6,los_events_per_agent,0.0233334,0.00600926,3,0.025,0.0166667,0.0283334
+IQL-k8,run_data/IQL,3-6-9,fixed,6,min_sep_nm,6.09936,0.0235522,3,6.10885,6.1167,6.07255
+IQL-k8,run_data/IQL,3-6-9,fixed,6,mean_abs_drift_deg,6.42917,0.449326,3,6.62524,6.74715,5.91513
+IQL-k8,run_data/IQL,3-6-9,fixed,6,ep_length,148,0.755447,3,148.74,147.23,148.03
+IQL-k8,run_data/IQL,3-6-9,fixed,9,ep_return_per_agent,-2.62069,0.0633622,3,-2.57638,-2.69326,-2.59242
+IQL-k8,run_data/IQL,3-6-9,fixed,9,conflict_free,0.713333,0.0378594,3,0.73,0.74,0.67
+IQL-k8,run_data/IQL,3-6-9,fixed,9,los_rate,0.000460645,4.27813e-05,3,0.000420371,0.000456009,0.000505556
+IQL-k8,run_data/IQL,3-6-9,fixed,9,los_events_per_agent,0.0429629,0.00631804,3,0.0377777,0.0411111,0.05
+IQL-k8,run_data/IQL,3-6-9,fixed,9,min_sep_nm,5.30173,0.0660834,3,5.3202,5.3566,5.22837
+IQL-k8,run_data/IQL,3-6-9,fixed,9,mean_abs_drift_deg,7.91741,0.296515,3,7.91775,8.21375,7.62072
+IQL-k8,run_data/IQL,3-6-9,fixed,9,ep_length,149.683,0.225019,3,149.91,149.68,149.46
+IQL-k8,run_data/IQL,3-6-9,fixed,10,ep_return_per_agent,-3.23319,0.189225,3,-3.01559,-3.35913,-3.32485
+IQL-k8,run_data/IQL,3-6-9,fixed,10,conflict_free,0.576667,0.0152753,3,0.59,0.58,0.56
+IQL-k8,run_data/IQL,3-6-9,fixed,10,los_rate,0.0008,0.00016531,3,0.000631111,0.000807408,0.000961481
+IQL-k8,run_data/IQL,3-6-9,fixed,10,los_events_per_agent,0.0656667,0.0061101,3,0.059,0.067,0.071
+IQL-k8,run_data/IQL,3-6-9,fixed,10,min_sep_nm,4.80112,0.0920261,3,4.8949,4.79752,4.71095
+IQL-k8,run_data/IQL,3-6-9,fixed,10,mean_abs_drift_deg,8.22659,0.460886,3,8.26431,8.66745,7.748
+IQL-k8,run_data/IQL,3-6-9,fixed,10,ep_length,149.95,0.0866025,3,150,150,149.85
+IQL-k8,run_data/IQL,3-6-9,fixed,20,ep_return_per_agent,-15.6262,1.54239,3,-14.6607,-14.8128,-17.405
+IQL-k8,run_data/IQL,3-6-9,fixed,20,conflict_free,0,0,3,0,0,0
+IQL-k8,run_data/IQL,3-6-9,fixed,20,los_rate,0.00385938,0.000408559,3,0.00366561,0.00358376,0.00432877
+IQL-k8,run_data/IQL,3-6-9,fixed,20,los_events_per_agent,0.418167,0.0544204,3,0.3875,0.386,0.481
+IQL-k8,run_data/IQL,3-6-9,fixed,20,min_sep_nm,1.51145,0.213373,3,1.64152,1.62763,1.2652
+IQL-k8,run_data/IQL,3-6-9,fixed,20,mean_abs_drift_deg,17.6812,1.63352,3,16.0951,17.5901,19.3583
+IQL-k8,run_data/IQL,3-6-9,fixed,20,ep_length,149.987,0.023094,3,150,149.96,150
+IQL-k8,run_data/IQL,3-6-9,fixed,50,ep_return_per_agent,-91.5094,7.02828,3,-83.5704,-96.937,-94.0209
+IQL-k8,run_data/IQL,3-6-9,fixed,50,conflict_free,0,0,3,0,0,0
+IQL-k8,run_data/IQL,3-6-9,fixed,50,los_rate,0.0107618,0.000659124,3,0.0101681,0.011471,0.0106462
+IQL-k8,run_data/IQL,3-6-9,fixed,50,los_events_per_agent,1.9762,0.245276,3,1.8616,1.8092,2.2578
+IQL-k8,run_data/IQL,3-6-9,fixed,50,min_sep_nm,0.123702,0.00928269,3,0.118624,0.118067,0.134416
+IQL-k8,run_data/IQL,3-6-9,fixed,50,mean_abs_drift_deg,47.4046,13.2659,3,33.7481,48.2237,60.2421
+IQL-k8,run_data/IQL,3-6-9,fixed,50,ep_length,150,0,3,150,150,150
+IQL-k8,run_data/IQL,3-6-9,density,3,ep_return_per_agent,-1.18708,0.188268,3,-1.29913,-1.29239,-0.96972
+IQL-k8,run_data/IQL,3-6-9,density,3,conflict_free,0.943333,0.0057735,3,0.94,0.94,0.95
+IQL-k8,run_data/IQL,3-6-9,density,3,los_rate,0.00100456,0.000262744,3,0.000773913,0.00129057,0.000949183
+IQL-k8,run_data/IQL,3-6-9,density,3,los_events_per_agent,0.02,0.00333334,3,0.02,0.0233333,0.0166666
+IQL-k8,run_data/IQL,3-6-9,density,3,min_sep_nm,8.96104,0.0247693,3,8.96764,8.93364,8.98184
+IQL-k8,run_data/IQL,3-6-9,density,3,mean_abs_drift_deg,5.19026,0.623748,3,5.71278,5.3583,4.49971
+IQL-k8,run_data/IQL,3-6-9,density,3,ep_length,109.35,2.42118,3,111.95,108.94,107.16
+IQL-k8,run_data/IQL,3-6-9,density,6,ep_return_per_agent,-2.4451,0.253664,3,-2.60308,-2.5797,-2.1525
+IQL-k8,run_data/IQL,3-6-9,density,6,conflict_free,0.763333,0.0152753,3,0.75,0.76,0.78
+IQL-k8,run_data/IQL,3-6-9,density,6,los_rate,0.000989806,0.000183894,3,0.00108823,0.00110354,0.000777648
+IQL-k8,run_data/IQL,3-6-9,density,6,los_events_per_agent,0.0472223,0.00419435,3,0.0466667,0.0516667,0.0433334
+IQL-k8,run_data/IQL,3-6-9,density,6,min_sep_nm,5.64777,0.0389142,3,5.60814,5.64926,5.68592
+IQL-k8,run_data/IQL,3-6-9,density,6,mean_abs_drift_deg,7.03733,0.63302,3,7.16063,7.59962,6.35173
+IQL-k8,run_data/IQL,3-6-9,density,6,ep_length,143.833,2.05254,3,145.36,141.5,144.64
+IQL-k8,run_data/IQL,3-6-9,density,9,ep_return_per_agent,-2.62069,0.0633622,3,-2.57638,-2.69326,-2.59242
+IQL-k8,run_data/IQL,3-6-9,density,9,conflict_free,0.713333,0.0378594,3,0.73,0.74,0.67
+IQL-k8,run_data/IQL,3-6-9,density,9,los_rate,0.000460645,4.27813e-05,3,0.000420371,0.000456009,0.000505556
+IQL-k8,run_data/IQL,3-6-9,density,9,los_events_per_agent,0.0429629,0.00631804,3,0.0377777,0.0411111,0.05
+IQL-k8,run_data/IQL,3-6-9,density,9,min_sep_nm,5.30173,0.0660834,3,5.3202,5.3566,5.22837
+IQL-k8,run_data/IQL,3-6-9,density,9,mean_abs_drift_deg,7.91741,0.296515,3,7.91775,8.21375,7.62072
+IQL-k8,run_data/IQL,3-6-9,density,9,ep_length,149.683,0.225019,3,149.91,149.68,149.46
+IQL-k8,run_data/IQL,3-6-9,density,10,ep_return_per_agent,-2.68713,0.074848,3,-2.62033,-2.76802,-2.67303
+IQL-k8,run_data/IQL,3-6-9,density,10,conflict_free,0.68,0.0608276,3,0.71,0.72,0.61
+IQL-k8,run_data/IQL,3-6-9,density,10,los_rate,0.000476049,8.34948e-05,3,0.000398518,0.000465185,0.000564445
+IQL-k8,run_data/IQL,3-6-9,density,10,los_events_per_agent,0.0443333,0.00550757,3,0.039,0.044,0.05
+IQL-k8,run_data/IQL,3-6-9,density,10,min_sep_nm,5.03813,0.133553,3,5.07485,5.14949,4.89006
+IQL-k8,run_data/IQL,3-6-9,density,10,mean_abs_drift_deg,7.80926,0.454922,3,7.9539,8.17427,7.2996
+IQL-k8,run_data/IQL,3-6-9,density,10,ep_length,150,0,3,150,150,150
+IQL-k8,run_data/IQL,3-6-9,density,20,ep_return_per_agent,-4.12394,0.158503,3,-3.9997,-4.30245,-4.06967
+IQL-k8,run_data/IQL,3-6-9,density,20,conflict_free,0.206667,0.0351188,3,0.24,0.21,0.17
+IQL-k8,run_data/IQL,3-6-9,density,20,los_rate,0.000539883,4.65231e-05,3,0.000486316,0.000570175,0.000563158
+IQL-k8,run_data/IQL,3-6-9,density,20,los_events_per_agent,0.094,0.00278388,3,0.091,0.0945,0.0965
+IQL-k8,run_data/IQL,3-6-9,density,20,min_sep_nm,3.97042,0.209713,3,4.21129,3.82837,3.8716
+IQL-k8,run_data/IQL,3-6-9,density,20,mean_abs_drift_deg,9.87502,0.417131,3,9.98362,10.2271,9.41433
+IQL-k8,run_data/IQL,3-6-9,density,20,ep_length,150,0,3,150,150,150
+IQL-k8,run_data/IQL,3-6-9,density,50,ep_return_per_agent,-5.99021,0.477259,3,-5.46709,-6.10167,-6.40188
+IQL-k8,run_data/IQL,3-6-9,density,50,conflict_free,0.00666667,0.011547,3,0,0.02,0
+IQL-k8,run_data/IQL,3-6-9,density,50,los_rate,0.000386993,6.32278e-05,3,0.000322939,0.00038868,0.000449361
+IQL-k8,run_data/IQL,3-6-9,density,50,los_events_per_agent,0.1528,0.015301,3,0.1376,0.1526,0.1682
+IQL-k8,run_data/IQL,3-6-9,density,50,min_sep_nm,2.44207,0.365633,3,2.8418,2.35986,2.12453
+IQL-k8,run_data/IQL,3-6-9,density,50,mean_abs_drift_deg,12.0161,0.327864,3,11.8162,12.3945,11.8376
+IQL-k8,run_data/IQL,3-6-9,density,50,ep_length,150,0,3,150,150,150
+QMIX-k8,run_data/QMIX,3,fixed,3,ep_return_per_agent,-1.02814,0.126666,3,-1.16487,-1.00475,-0.914804
+QMIX-k8,run_data/QMIX,3,fixed,3,conflict_free,0.976667,0.0057735,3,0.98,0.98,0.97
+QMIX-k8,run_data/QMIX,3,fixed,3,los_rate,0.00119251,0.000851873,3,0.000886339,0.000536039,0.00215515
+QMIX-k8,run_data/QMIX,3,fixed,3,los_events_per_agent,0.00777777,0.0019245,3,0.00666666,0.00666666,0.00999999
+QMIX-k8,run_data/QMIX,3,fixed,3,min_sep_nm,12.9986,0.123472,3,12.8565,13.06,13.0794
+QMIX-k8,run_data/QMIX,3,fixed,3,mean_abs_drift_deg,4.79175,0.942367,3,5.54334,5.09743,3.7345
+QMIX-k8,run_data/QMIX,3,fixed,3,ep_length,100.457,6.78661,3,107.87,98.95,94.55
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,6,ep_return_per_agent,-7.00402,0.39847,3,-6.96963,-6.62386,-7.41857
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,6,conflict_free,0.62,0.0916515,3,0.6,0.72,0.54
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,6,los_rate,0.00560457,0.000687297,3,0.00525382,0.00516342,0.00639647
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,6,los_events_per_agent,0.120556,0.0375031,3,0.12,0.0833334,0.158333
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,6,min_sep_nm,5.2925,0.25735,3,5.14236,5.58966,5.14549
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,6,mean_abs_drift_deg,13.9573,0.346268,3,13.5688,14.0699,14.2333
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,6,ep_length,121.613,6.00044,3,128.5,118.83,117.51
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,9,ep_return_per_agent,-17.1351,5.59998,3,-13.9526,-13.8516,-23.6012
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,9,conflict_free,0.243333,0.0929157,3,0.32,0.27,0.14
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,9,los_rate,0.00872669,0.00392122,3,0.00631162,0.00661737,0.0132511
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,9,los_events_per_agent,0.294074,0.128281,3,0.253333,0.191111,0.437778
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,9,min_sep_nm,3.073,0.656018,3,3.43948,3.46388,2.31562
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,9,mean_abs_drift_deg,26.3492,3.26304,3,24.8204,24.1312,30.0959
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,9,ep_length,142.94,4.08694,3,145.55,138.23,145.04
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,10,ep_return_per_agent,-21.2178,4.21081,3,-18.1306,-19.5083,-26.0145
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,10,conflict_free,0.13,0.08,3,0.13,0.21,0.05
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,10,los_rate,0.00944894,0.00280625,3,0.00734667,0.00836458,0.0126356
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,10,los_events_per_agent,0.360333,0.109861,3,0.327,0.271,0.483
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,10,min_sep_nm,2.36106,0.507227,3,2.41051,2.84175,1.83092
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,10,mean_abs_drift_deg,33.0726,2.58254,3,31.5432,31.6203,36.0543
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,10,ep_length,147.373,1.43336,3,148.5,147.86,145.76
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,20,ep_return_per_agent,-61.2511,5.95929,3,-56.1375,-59.8203,-67.7956
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,20,conflict_free,0,0,3,0,0,0
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,20,los_rate,0.015672,0.00181639,3,0.013846,0.0156916,0.0174786
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,20,los_events_per_agent,1.18767,0.2762,3,1.0215,1.035,1.5065
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,20,min_sep_nm,0.33895,0.0922706,3,0.440097,0.317375,0.259379
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,20,mean_abs_drift_deg,63.3532,5.51288,3,63.6996,57.6752,68.6846
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,20,ep_length,150,0,3,150,150,150
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,50,ep_return_per_agent,-122.294,13.6498,3,-130.425,-106.535,-129.921
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,50,conflict_free,0,0,3,0,0,0
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,50,los_rate,0.0142615,0.00136828,3,0.0151695,0.0126877,0.0149272
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,50,los_events_per_agent,3.01247,0.766343,3,2.793,2.3798,3.8646
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,50,min_sep_nm,0.0975303,0.00533046,3,0.102656,0.0979178,0.0920166
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,50,mean_abs_drift_deg,66.7374,14.079,3,72.302,50.7265,77.1837
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,fixed,50,ep_length,150,0,3,150,150,150
+QMIX-k8,run_data/QMIX,3,density,3,ep_return_per_agent,-1.32351,0.268991,3,-1.53278,-1.0201,-1.41765
+QMIX-k8,run_data/QMIX,3,density,3,conflict_free,0.913333,0.0208167,3,0.92,0.93,0.89
+QMIX-k8,run_data/QMIX,3,density,3,los_rate,0.00518289,0.0026857,3,0.00393676,0.00334662,0.0082653
+QMIX-k8,run_data/QMIX,3,density,3,los_events_per_agent,0.03,0.00666666,3,0.03,0.0233333,0.0366666
+QMIX-k8,run_data/QMIX,3,density,3,min_sep_nm,8.86035,0.0548562,3,8.90141,8.8816,8.79805
+QMIX-k8,run_data/QMIX,3,density,3,mean_abs_drift_deg,6.53461,0.993349,3,7.20359,7.00702,5.39322
+QMIX-k8,run_data/QMIX,3,density,3,ep_length,59.4,5.65499,3,65.83,57.17,55.2
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,6,ep_return_per_agent,-11.7514,2.70754,3,-10.6203,-9.79285,-14.8411
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,6,conflict_free,0.43,0.12,3,0.43,0.55,0.31
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,6,los_rate,0.0105029,0.00336046,3,0.00931849,0.00789497,0.0142952
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,6,los_events_per_agent,0.208333,0.0825126,3,0.185,0.14,0.3
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,6,min_sep_nm,4.20005,0.490007,3,4.23683,4.67063,3.69269
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,6,mean_abs_drift_deg,20.0549,2.64146,3,18.3238,18.7456,23.0952
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,6,ep_length,118.227,5.08708,3,124.1,115.21,115.37
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,9,ep_return_per_agent,-17.1351,5.59998,3,-13.9526,-13.8516,-23.6012
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,9,conflict_free,0.243333,0.0929157,3,0.32,0.27,0.14
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,9,los_rate,0.00872669,0.00392122,3,0.00631162,0.00661737,0.0132511
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,9,los_events_per_agent,0.294074,0.128281,3,0.253333,0.191111,0.437778
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,9,min_sep_nm,3.073,0.656018,3,3.43948,3.46388,2.31562
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,9,mean_abs_drift_deg,26.3492,3.26304,3,24.8204,24.1312,30.0959
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,9,ep_length,142.94,4.08694,3,145.55,138.23,145.04
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,10,ep_return_per_agent,-19.1626,5.05933,3,-17.3009,-15.2978,-24.889
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,10,conflict_free,0.16,0.0984886,3,0.13,0.27,0.08
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,10,los_rate,0.00847833,0.00308845,3,0.00727109,0.00617585,0.011988
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,10,los_events_per_agent,0.334,0.135709,3,0.291,0.225,0.486
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,10,min_sep_nm,2.39188,0.657342,3,2.2985,3.09092,1.78622
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,10,mean_abs_drift_deg,29.9033,3.60068,3,28.8158,26.9717,33.9224
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,10,ep_length,147.447,1.21509,3,148.67,147.43,146.24
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,20,ep_return_per_agent,-30.3021,4.61287,3,-25.6537,-30.3739,-34.8786
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,20,conflict_free,0.0133333,0.011547,3,0.02,0.02,0
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,20,los_rate,0.00664947,0.0013727,3,0.00521965,0.00677193,0.00795684
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,20,los_events_per_agent,0.529,0.142253,3,0.455,0.439,0.693
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,20,min_sep_nm,0.83503,0.257705,3,1.06418,0.884866,0.556046
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,20,mean_abs_drift_deg,43.358,2.8699,3,41.168,42.2991,46.6069
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,20,ep_length,150,0,3,150,150,150
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,50,ep_return_per_agent,-37.3277,5.82214,3,-31.7031,-36.951,-43.3291
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,50,conflict_free,0,0,3,0,0,0
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,50,los_rate,0.00318734,0.000679766,3,0.00248403,0.00323717,0.00384082
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,50,los_events_per_agent,0.6508,0.183276,3,0.5292,0.5616,0.8616
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,50,min_sep_nm,0.282154,0.0498643,3,0.338992,0.261707,0.245764
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,50,mean_abs_drift_deg,53.0971,4.00178,3,51.3579,50.2592,57.6742
+"QMIX-k8 [model n=3, appendix]",run_data/QMIX,3,density,50,ep_length,150,0,3,150,150,150
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,3,ep_return_per_agent,-1.12608,0.0942061,3,-1.02497,-1.21138,-1.14191
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,3,conflict_free,0.97,0.01,3,0.98,0.97,0.96
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,3,los_rate,0.000860984,0.000491383,3,0.000409598,0.000788943,0.00138441
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,3,los_events_per_agent,0.0122222,0.0019245,3,0.01,0.0133333,0.0133333
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,3,min_sep_nm,13.1763,0.110082,3,13.1274,13.3023,13.0991
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,3,mean_abs_drift_deg,5.68371,0.303441,3,5.62879,6.01086,5.41148
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,3,ep_length,98.4033,5.30591,3,94.83,104.5,95.88
+QMIX-k8,run_data/QMIX,6,fixed,6,ep_return_per_agent,-2.41669,0.0963598,3,-2.46709,-2.30559,-2.4774
+QMIX-k8,run_data/QMIX,6,fixed,6,conflict_free,0.753333,0.0152753,3,0.77,0.74,0.75
+QMIX-k8,run_data/QMIX,6,fixed,6,los_rate,0.00142397,0.000240963,3,0.00151649,0.00115046,0.00160496
+QMIX-k8,run_data/QMIX,6,fixed,6,los_events_per_agent,0.0516667,0.00166667,3,0.0516667,0.0533334,0.0500001
+QMIX-k8,run_data/QMIX,6,fixed,6,min_sep_nm,5.812,0.0823098,3,5.7418,5.79162,5.90259
+QMIX-k8,run_data/QMIX,6,fixed,6,mean_abs_drift_deg,7.84572,0.126667,3,7.99027,7.79279,7.7541
+QMIX-k8,run_data/QMIX,6,fixed,6,ep_length,113.453,5.93984,3,107.2,119.02,114.14
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,9,ep_return_per_agent,-4.59306,0.828137,3,-4.8948,-5.22801,-3.65636
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,9,conflict_free,0.473333,0.0493288,3,0.45,0.44,0.53
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,9,los_rate,0.00227197,0.000603422,3,0.0024545,0.00276305,0.00159835
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,9,los_events_per_agent,0.11037,0.0149209,3,0.121111,0.116667,0.0933333
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,9,min_sep_nm,4.60681,0.152024,3,4.56493,4.48011,4.77538
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,9,mean_abs_drift_deg,10.2732,1.02465,3,10.8161,10.9121,9.09131
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,9,ep_length,125.923,4.43641,3,121.09,129.81,126.87
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,10,ep_return_per_agent,-5.3739,0.617124,3,-5.67075,-5.7865,-4.66445
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,10,conflict_free,0.29,0.0173205,3,0.28,0.28,0.31
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,10,los_rate,0.00250373,0.000361255,3,0.00286959,0.00249433,0.00214727
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,10,los_events_per_agent,0.143667,0.0100167,3,0.154,0.143,0.134
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,10,min_sep_nm,3.95499,0.121177,3,3.81638,4.00771,4.04087
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,10,mean_abs_drift_deg,11.1037,0.536007,3,11.3011,11.513,10.497
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,10,ep_length,126.36,4.74026,3,122.37,131.6,125.11
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,20,ep_return_per_agent,-28.9969,6.59067,3,-36.3165,-23.5332,-27.1409
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,20,conflict_free,0,0,3,0,0,0
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,20,los_rate,0.00802777,0.00205945,3,0.0103036,0.00629247,0.00748728
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,20,los_events_per_agent,0.676833,0.122231,3,0.8175,0.5965,0.6165
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,20,min_sep_nm,0.688877,0.235484,3,0.483918,0.946104,0.63661
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,20,mean_abs_drift_deg,24.8487,4.58419,3,30.1204,21.7988,22.6269
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,20,ep_length,148.21,1.50123,3,146.48,148.98,149.17
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,50,ep_return_per_agent,-96.3904,15.0813,3,-106.7,-79.0812,-103.39
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,50,conflict_free,0,0,3,0,0,0
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,50,los_rate,0.0115899,0.0017259,3,0.0127428,0.00960571,0.0124213
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,50,los_events_per_agent,2.06213,0.110508,3,2.0162,2.1882,1.982
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,50,min_sep_nm,0.111239,0.00954625,3,0.11166,0.120567,0.101489
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,50,mean_abs_drift_deg,43.953,10.6239,3,53.2794,32.3883,46.1915
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,fixed,50,ep_length,149.59,0.710141,3,148.77,150,150
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,3,ep_return_per_agent,-1.08249,0.275029,3,-0.809233,-1.35926,-1.07899
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,3,conflict_free,0.93,0.03,3,0.96,0.9,0.93
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,3,los_rate,0.00335752,0.00237125,3,0.000976853,0.00571924,0.00337648
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,3,los_events_per_agent,0.0255555,0.0117063,3,0.0133333,0.0366666,0.0266667
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,3,min_sep_nm,8.91399,0.0226317,3,8.89128,8.91415,8.93654
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,3,mean_abs_drift_deg,7.03069,0.232046,3,7.18745,6.76412,7.1405
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,3,ep_length,58.95,4.72202,3,55.05,64.2,57.6
+QMIX-k8,run_data/QMIX,6,density,6,ep_return_per_agent,-3.20919,0.136588,3,-3.25783,-3.3148,-3.05494
+QMIX-k8,run_data/QMIX,6,density,6,conflict_free,0.636667,0.0305505,3,0.67,0.63,0.61
+QMIX-k8,run_data/QMIX,6,density,6,los_rate,0.00358019,0.000249654,3,0.00386843,0.00343203,0.00344011
+QMIX-k8,run_data/QMIX,6,density,6,los_events_per_agent,0.0861112,0.00693889,3,0.0916667,0.0783334,0.0883334
+QMIX-k8,run_data/QMIX,6,density,6,min_sep_nm,5.23254,0.0237636,3,5.2576,5.21033,5.22968
+QMIX-k8,run_data/QMIX,6,density,6,mean_abs_drift_deg,9.5307,0.366632,3,9.38172,9.94837,9.26201
+QMIX-k8,run_data/QMIX,6,density,6,ep_length,93.0833,5.77253,3,87.91,99.31,92.03
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,9,ep_return_per_agent,-4.59306,0.828137,3,-4.8948,-5.22801,-3.65636
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,9,conflict_free,0.473333,0.0493288,3,0.45,0.44,0.53
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,9,los_rate,0.00227197,0.000603422,3,0.0024545,0.00276305,0.00159835
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,9,los_events_per_agent,0.11037,0.0149209,3,0.121111,0.116667,0.0933333
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,9,min_sep_nm,4.60681,0.152024,3,4.56493,4.48011,4.77538
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,9,mean_abs_drift_deg,10.2732,1.02465,3,10.8161,10.9121,9.09131
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,9,ep_length,125.923,4.43641,3,121.09,129.81,126.87
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,10,ep_return_per_agent,-4.70228,0.608853,3,-5.35552,-4.60072,-4.15059
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,10,conflict_free,0.363333,0.0057735,3,0.37,0.36,0.36
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,10,los_rate,0.00201699,0.000428288,3,0.00250104,0.00186272,0.00168721
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,10,los_events_per_agent,0.121667,0.00950438,3,0.131,0.122,0.112
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,10,min_sep_nm,4.13571,0.121752,3,4.10053,4.27118,4.03543
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,10,mean_abs_drift_deg,9.89033,0.762341,3,10.7403,9.66361,9.26707
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,10,ep_length,130.757,3.8593,3,126.72,134.41,131.14
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,20,ep_return_per_agent,-9.66511,1.14508,3,-10.8084,-9.66874,-8.51822
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,20,conflict_free,0.0433333,0.0305505,3,0.01,0.07,0.05
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,20,los_rate,0.00213275,0.000294,3,0.00245474,0.00206491,0.0018786
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,20,los_events_per_agent,0.244167,0.0280639,3,0.276,0.223,0.2335
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,20,min_sep_nm,2.09883,0.135781,3,1.97757,2.24553,2.07338
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,20,mean_abs_drift_deg,13.7005,1.39887,3,14.5622,14.4528,12.0864
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,20,ep_length,150,0,3,150,150,150
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,50,ep_return_per_agent,-17.1119,2.27583,3,-19.5918,-16.6251,-15.1189
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,50,conflict_free,0,0,3,0,0,0
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,50,los_rate,0.00164697,0.000235393,3,0.00190922,0.00157769,0.00145399
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,50,los_events_per_agent,0.4438,0.0492394,3,0.5006,0.4176,0.4132
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,50,min_sep_nm,0.616018,0.0143594,3,0.632454,0.605903,0.609699
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,50,mean_abs_drift_deg,19.1243,2.15345,3,21.2338,19.2099,16.9294
+"QMIX-k8 [model n=6, appendix]",run_data/QMIX,6,density,50,ep_length,150,0,3,150,150,150
+"QMIX-k8 [model n=9, appendix]",run_data/QMIX,9,fixed,3,ep_return_per_agent,-1.05031,0.190792,3,-0.830908,-1.14276,-1.17727
+"QMIX-k8 [model n=9, appendix]",run_data/QMIX,9,fixed,3,conflict_free,0.98,0.0173205,3,0.99,0.99,0.96
+"QMIX-k8 [model n=9, appendix]",run_data/QMIX,9,fixed,3,los_rate,0.00057613,0.000698775,3,0.000287356,6.80272e-05,0.00137301
+"QMIX-k8 [model n=9, appendix]",run_data/QMIX,9,fixed,3,los_events_per_agent,0.00666666,0.0057735,3,0.00333333,0.00333333,0.0133333
+"QMIX-k8 [model n=9, appendix]",run_data/QMIX,9,fixed,3,min_sep_nm,13.3047,0.0737118,3,13.2404,13.2885,13.3851
+"QMIX-k8 [model n=9, appendix]",run_data/QMIX,9,fixed,3,mean_abs_drift_deg,5.44134,1.05755,3,4.22585,6.15088,5.94729
+"QMIX-k8 [model n=9, appendix]",run_data/QMIX,9,fixed,3,ep_length,99.3633,3.50848,3,100.34,102.28,95.47
+"QMIX-k8 [model n=9, appendix]",run_data/QMIX,9,fixed,6,ep_return_per_agent,-2.274,0.222097,3,-2.08682,-2.21577,-2.51942
+"QMIX-k8 [model n=9, appendix]",run_data/QMIX,9,fixed,6,conflict_free,0.77,0.03,3,0.74,0.8,0.77
+"QMIX-k8 [model n=9, appendix]",run_data/QMIX,9,fixed,6,los_rate,0.00116525,0.000458241,3,0.00103156,0.000788716,0.00167546
+"QMIX-k8 [model n=9, appendix]",run_data/QMIX,9,fixed,6,los_events_per_agent,0.0427778,0.00855266,3,0.0500001,0.0333334,0.045
+"QMIX-k8 [model n=9, appendix]",run_data/QMIX,9,fixed,6,min_sep_nm,5.97595,0.0467982,3,5.9431,6.02953,5.95521
+"QMIX-k8 [model n=9, appendix]",run_data/QMIX,9,fixed,6,mean_abs_drift_deg,7.90691,1.28203,3,6.47264,8.30666,8.94144
+"QMIX-k8 [model n=9, appendix]",run_data/QMIX,9,fixed,6,ep_length,117.977,8.47862,3,125.95,118.91,109.07
+QMIX-k8,run_data/QMIX,9,fixed,9,ep_return_per_agent,-3.20343,0.423416,3,-2.81857,-3.13473,-3.657
+QMIX-k8,run_data/QMIX,9,fixed,9,conflict_free,0.633333,0.0503322,3,0.64,0.68,0.58
+QMIX-k8,run_data/QMIX,9,fixed,9,los_rate,0.00100345,0.000391514,3,0.000788656,0.000766339,0.00145534
+QMIX-k8,run_data/QMIX,9,fixed,9,los_events_per_agent,0.0637036,0.01124,3,0.0577777,0.0566666,0.0766666
+QMIX-k8,run_data/QMIX,9,fixed,9,min_sep_nm,5.17778,0.185331,3,5.11535,5.38626,5.03173
+QMIX-k8,run_data/QMIX,9,fixed,9,mean_abs_drift_deg,9.56026,1.2006,3,8.36143,9.55671,10.7626
+QMIX-k8,run_data/QMIX,9,fixed,9,ep_length,130.77,9.74925,3,136.75,136.04,119.52
+QMIX-k8,run_data/QMIX,9,fixed,10,ep_return_per_agent,-3.8531,0.429211,3,-3.59029,-3.62061,-4.3484
+QMIX-k8,run_data/QMIX,9,fixed,10,conflict_free,0.493333,0.0503322,3,0.5,0.54,0.44
+QMIX-k8,run_data/QMIX,9,fixed,10,los_rate,0.00125908,0.000468302,3,0.00107155,0.000913599,0.00179208
+QMIX-k8,run_data/QMIX,9,fixed,10,los_events_per_agent,0.0856667,0.0160416,3,0.087,0.069,0.101
+QMIX-k8,run_data/QMIX,9,fixed,10,min_sep_nm,4.52736,0.304567,3,4.64673,4.75417,4.18119
+QMIX-k8,run_data/QMIX,9,fixed,10,mean_abs_drift_deg,10.1975,1.27268,3,8.81447,10.4587,11.3193
+QMIX-k8,run_data/QMIX,9,fixed,10,ep_length,132.523,10.8782,3,142.03,134.88,120.66
+QMIX-k8,run_data/QMIX,9,fixed,20,ep_return_per_agent,-20.0618,0.801549,3,-19.4736,-19.737,-20.9748
+QMIX-k8,run_data/QMIX,9,fixed,20,conflict_free,0,0,3,0,0,0
+QMIX-k8,run_data/QMIX,9,fixed,20,los_rate,0.00510263,0.000199657,3,0.00507293,0.00491948,0.00531547
+QMIX-k8,run_data/QMIX,9,fixed,20,los_events_per_agent,0.500833,0.067545,3,0.5145,0.4275,0.5605
+QMIX-k8,run_data/QMIX,9,fixed,20,min_sep_nm,1.11546,0.305447,3,1.1615,1.39527,0.789607
+QMIX-k8,run_data/QMIX,9,fixed,20,mean_abs_drift_deg,21.5749,2.28067,3,19.1707,21.8465,23.7077
+QMIX-k8,run_data/QMIX,9,fixed,20,ep_length,148.543,2.41912,3,149.95,149.93,145.75
+QMIX-k8,run_data/QMIX,9,fixed,50,ep_return_per_agent,-98.8273,1.49784,3,-100.525,-98.2643,-97.6926
+QMIX-k8,run_data/QMIX,9,fixed,50,conflict_free,0,0,3,0,0,0
+QMIX-k8,run_data/QMIX,9,fixed,50,los_rate,0.0117268,0.000314638,3,0.0117385,0.0120354,0.0114064
+QMIX-k8,run_data/QMIX,9,fixed,50,los_events_per_agent,2.19293,0.296852,3,2.2268,1.8806,2.4714
+QMIX-k8,run_data/QMIX,9,fixed,50,min_sep_nm,0.107832,0.00477988,3,0.110385,0.110792,0.102317
+QMIX-k8,run_data/QMIX,9,fixed,50,mean_abs_drift_deg,48.2649,9.39629,3,54.4215,37.4496,52.9237
+QMIX-k8,run_data/QMIX,9,fixed,50,ep_length,150,0,3,150,150,150
+"QMIX-k8 [model n=9, appendix]",run_data/QMIX,9,density,3,ep_return_per_agent,-1.01788,0.0866351,3,-0.918608,-1.0568,-1.07822
+"QMIX-k8 [model n=9, appendix]",run_data/QMIX,9,density,3,conflict_free,0.95,0.02,3,0.95,0.97,0.93
+"QMIX-k8 [model n=9, appendix]",run_data/QMIX,9,density,3,los_rate,0.00220367,0.0006567,3,0.00180211,0.00184739,0.00296151
+"QMIX-k8 [model n=9, appendix]",run_data/QMIX,9,density,3,los_events_per_agent,0.0177778,0.00509174,3,0.0166666,0.0133333,0.0233333
+"QMIX-k8 [model n=9, appendix]",run_data/QMIX,9,density,3,min_sep_nm,8.99795,0.0315081,3,9.03351,8.9868,8.97353
+"QMIX-k8 [model n=9, appendix]",run_data/QMIX,9,density,3,mean_abs_drift_deg,6.78825,0.984128,3,5.72651,7.66989,6.96836
+"QMIX-k8 [model n=9, appendix]",run_data/QMIX,9,density,3,ep_length,60.8,4.68029,3,65.06,61.55,55.79
+"QMIX-k8 [model n=9, appendix]",run_data/QMIX,9,density,6,ep_return_per_agent,-2.45215,0.160677,3,-2.48143,-2.27884,-2.59617
+"QMIX-k8 [model n=9, appendix]",run_data/QMIX,9,density,6,conflict_free,0.71,0.0608276,3,0.67,0.78,0.68
+"QMIX-k8 [model n=9, appendix]",run_data/QMIX,9,density,6,los_rate,0.00190399,0.000430314,3,0.00195292,0.0014513,0.00230774
+"QMIX-k8 [model n=9, appendix]",run_data/QMIX,9,density,6,los_events_per_agent,0.0561112,0.0145615,3,0.0683334,0.0400001,0.0600001
+"QMIX-k8 [model n=9, appendix]",run_data/QMIX,9,density,6,min_sep_nm,5.57582,0.148383,3,5.4497,5.73932,5.53844
+"QMIX-k8 [model n=9, appendix]",run_data/QMIX,9,density,6,mean_abs_drift_deg,8.90017,1.5263,3,7.34207,8.9659,10.3925
+"QMIX-k8 [model n=9, appendix]",run_data/QMIX,9,density,6,ep_length,99.2567,10.0452,3,109.11,99.63,89.03
+QMIX-k8,run_data/QMIX,9,density,9,ep_return_per_agent,-3.20343,0.423416,3,-2.81857,-3.13473,-3.657
+QMIX-k8,run_data/QMIX,9,density,9,conflict_free,0.633333,0.0503322,3,0.64,0.68,0.58
+QMIX-k8,run_data/QMIX,9,density,9,los_rate,0.00100345,0.000391514,3,0.000788656,0.000766339,0.00145534
+QMIX-k8,run_data/QMIX,9,density,9,los_events_per_agent,0.0637036,0.01124,3,0.0577777,0.0566666,0.0766666
+QMIX-k8,run_data/QMIX,9,density,9,min_sep_nm,5.17778,0.185331,3,5.11535,5.38626,5.03173
+QMIX-k8,run_data/QMIX,9,density,9,mean_abs_drift_deg,9.56026,1.2006,3,8.36143,9.55671,10.7626
+QMIX-k8,run_data/QMIX,9,density,9,ep_length,130.77,9.74925,3,136.75,136.04,119.52
+QMIX-k8,run_data/QMIX,9,density,10,ep_return_per_agent,-3.45819,0.441184,3,-3.07068,-3.36555,-3.93833
+QMIX-k8,run_data/QMIX,9,density,10,conflict_free,0.52,0.06,3,0.58,0.52,0.46
+QMIX-k8,run_data/QMIX,9,density,10,los_rate,0.000954027,0.000306992,3,0.000800991,0.000753635,0.00130746
+QMIX-k8,run_data/QMIX,9,density,10,los_events_per_agent,0.0746667,0.0172143,3,0.069,0.061,0.094
+QMIX-k8,run_data/QMIX,9,density,10,min_sep_nm,4.71801,0.246006,3,4.86584,4.85416,4.43403
+QMIX-k8,run_data/QMIX,9,density,10,mean_abs_drift_deg,9.72295,1.42378,3,8.16556,10.0455,10.9578
+QMIX-k8,run_data/QMIX,9,density,10,ep_length,135.31,8.31739,3,142.58,137.11,126.24
+QMIX-k8,run_data/QMIX,9,density,20,ep_return_per_agent,-6.50862,1.58148,3,-5.43209,-5.76942,-8.32434
+QMIX-k8,run_data/QMIX,9,density,20,conflict_free,0.11,0.0264575,3,0.12,0.13,0.08
+QMIX-k8,run_data/QMIX,9,density,20,los_rate,0.00113871,0.000446202,3,0.000931228,0.000834035,0.00165088
+QMIX-k8,run_data/QMIX,9,density,20,los_events_per_agent,0.156167,0.0478992,3,0.1455,0.1145,0.2085
+QMIX-k8,run_data/QMIX,9,density,20,min_sep_nm,3.1899,0.430231,3,3.16317,3.63288,2.77366
+QMIX-k8,run_data/QMIX,9,density,20,mean_abs_drift_deg,12.4648,1.66248,3,10.6115,12.9581,13.8249
+QMIX-k8,run_data/QMIX,9,density,20,ep_length,150,0,3,150,150,150
+QMIX-k8,run_data/QMIX,9,density,50,ep_return_per_agent,-10.3352,0.920667,3,-9.74465,-9.86483,-11.396
+QMIX-k8,run_data/QMIX,9,density,50,conflict_free,0,0,3,0,0,0
+QMIX-k8,run_data/QMIX,9,density,50,los_rate,0.00083015,9.63339e-05,3,0.000821279,0.000738558,0.000930612
+QMIX-k8,run_data/QMIX,9,density,50,los_events_per_agent,0.275467,0.060923,3,0.2774,0.2136,0.3354
+QMIX-k8,run_data/QMIX,9,density,50,min_sep_nm,1.23352,0.329179,3,1.1195,1.60455,0.976502
+QMIX-k8,run_data/QMIX,9,density,50,mean_abs_drift_deg,16.171,1.75263,3,14.1645,16.9459,17.4026
+QMIX-k8,run_data/QMIX,9,density,50,ep_length,150,0,3,150,150,150
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,3,ep_return_per_agent,-0.906176,0.0723721,3,-0.940529,-0.823025,-0.954973
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,3,conflict_free,0.993333,0.0057735,3,0.99,0.99,1
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,3,los_rate,0.00011933,0.000135522,3,9.13242e-05,0.000266667,0
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,3,los_events_per_agent,0.00222222,0.0019245,3,0.00333333,0.00333333,0
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,3,min_sep_nm,13.5678,0.150328,3,13.4835,13.4786,13.7414
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,3,mean_abs_drift_deg,4.80098,0.568395,3,5.12693,4.14466,5.13135
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,3,ep_length,101.563,3.45263,3,101.06,98.39,105.24
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,6,ep_return_per_agent,-1.96537,0.164948,3,-2.11227,-1.78693,-1.99692
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,6,conflict_free,0.886667,0.0550757,3,0.83,0.89,0.94
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,6,los_rate,0.000663329,0.00023228,3,0.000754496,0.000836196,0.000399295
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,6,los_events_per_agent,0.0188889,0.0091793,3,0.0283334,0.0183334,0.01
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,6,min_sep_nm,6.62557,0.142175,3,6.4626,6.7242,6.6899
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,6,mean_abs_drift_deg,7.55824,0.653015,3,8.18564,6.88232,7.60676
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,6,ep_length,119.03,9.38333,3,117.21,110.69,129.19
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,9,ep_return_per_agent,-2.88847,0.466589,3,-3.38632,-2.46118,-2.81792
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,9,conflict_free,0.76,0.087178,3,0.66,0.82,0.8
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,9,los_rate,0.000648205,0.000336728,3,0.00102954,0.000523278,0.000391795
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,9,los_events_per_agent,0.0344444,0.0134715,3,0.05,0.0266666,0.0266666
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,9,min_sep_nm,5.64609,0.235468,3,5.38131,5.72495,5.832
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,9,mean_abs_drift_deg,9.41478,0.909726,3,10.3839,8.57919,9.28125
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,9,ep_length,133.453,9.514,3,129.14,126.86,144.36
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,10,ep_return_per_agent,-3.17171,0.518438,3,-3.7028,-2.66692,-3.1454
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,10,conflict_free,0.67,0.0953939,3,0.56,0.72,0.73
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,10,los_rate,0.000648343,0.00032005,3,0.00100886,0.00053845,0.000397717
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,10,los_events_per_agent,0.0433333,0.0172143,3,0.063,0.036,0.031
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,10,min_sep_nm,5.16587,0.194668,3,4.94562,5.31487,5.23713
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,10,mean_abs_drift_deg,10.0868,1.05715,3,11.1095,8.99825,10.1528
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,10,ep_length,135.593,9.95034,3,130.73,129.01,147.04
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,20,ep_return_per_agent,-7.59326,0.977058,3,-8.58181,-6.62812,-7.56986
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,20,conflict_free,0.0733333,0.0305505,3,0.04,0.1,0.08
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,20,los_rate,0.00107421,0.000349901,3,0.00147148,0.000811849,0.000939298
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,20,los_events_per_agent,0.143333,0.0465358,3,0.1965,0.1235,0.11
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,20,min_sep_nm,2.95406,0.518051,3,2.35804,3.20794,3.2962
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,20,mean_abs_drift_deg,17.4819,1.09299,3,17.1963,16.5601,18.6894
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,20,ep_length,148.937,1.2772,3,147.52,149.29,150
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,50,ep_return_per_agent,-31.8139,4.29524,3,-29.0156,-29.6669,-36.7594
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,50,conflict_free,0,0,3,0,0,0
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,50,los_rate,0.00294794,0.000442176,3,0.00287429,0.00254721,0.00342231
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,50,los_events_per_agent,0.7174,0.120068,3,0.848,0.6924,0.6118
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,50,min_sep_nm,0.422415,0.0567575,3,0.356933,0.4575,0.452811
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,50,mean_abs_drift_deg,38.7572,7.57209,3,30.1359,41.8064,44.3293
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,fixed,50,ep_length,150,0,3,150,150,150
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,3,ep_return_per_agent,-0.933776,0.108404,3,-1.02713,-0.814883,-0.959314
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,3,conflict_free,0.96,0.01,3,0.95,0.96,0.97
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,3,los_rate,0.00200002,0.00143827,3,0.00220016,0.00332773,0.000472167
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,3,los_events_per_agent,0.0133333,0.00333333,3,0.0166666,0.0133333,0.00999999
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,3,min_sep_nm,9.30977,0.0843289,3,9.23019,9.30096,9.39816
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,3,mean_abs_drift_deg,6.95668,0.738515,3,7.75962,6.30647,6.80395
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,3,ep_length,61.6033,8.08464,3,57.87,56.06,70.88
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,6,ep_return_per_agent,-2.17781,0.238753,3,-2.346,-1.90454,-2.28289
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,6,conflict_free,0.82,0.0458258,3,0.77,0.83,0.86
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,6,los_rate,0.00102563,0.000397875,3,0.00145571,0.000950505,0.000670671
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,6,los_events_per_agent,0.0316667,0.00881918,3,0.0416667,0.0283334,0.025
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,6,min_sep_nm,6.12493,0.181615,3,5.91614,6.21229,6.24635
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,6,mean_abs_drift_deg,9.10855,0.563124,3,9.73777,8.65191,8.93597
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,6,ep_length,104.193,13.2339,3,99.78,93.73,119.07
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,9,ep_return_per_agent,-2.88847,0.466589,3,-3.38632,-2.46118,-2.81792
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,9,conflict_free,0.76,0.087178,3,0.66,0.82,0.8
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,9,los_rate,0.000648205,0.000336728,3,0.00102954,0.000523278,0.000391795
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,9,los_events_per_agent,0.0344444,0.0134715,3,0.05,0.0266666,0.0266666
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,9,min_sep_nm,5.64609,0.235468,3,5.38131,5.72495,5.832
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,9,mean_abs_drift_deg,9.41478,0.909726,3,10.3839,8.57919,9.28125
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,9,ep_length,133.453,9.514,3,129.14,126.86,144.36
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,10,ep_return_per_agent,-2.92848,0.431269,3,-3.29456,-2.45307,-3.03783
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,10,conflict_free,0.7,0.0866025,3,0.6,0.75,0.75
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,10,los_rate,0.000514197,0.000159718,3,0.000698612,0.000420137,0.000423843
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,10,los_events_per_agent,0.0373333,0.012741,3,0.052,0.031,0.029
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,10,min_sep_nm,5.28073,0.244206,3,5.00323,5.46286,5.3761
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,10,mean_abs_drift_deg,9.55191,1.13369,3,10.644,8.38079,9.63092
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,10,ep_length,138.067,7.62318,3,134.3,133.06,146.84
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,20,ep_return_per_agent,-4.16973,0.716145,3,-4.99564,-3.72111,-3.79245
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,20,conflict_free,0.37,0.16,3,0.21,0.37,0.53
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,20,los_rate,0.000380468,0.000182291,3,0.000585965,0.000317193,0.000238245
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,20,los_events_per_agent,0.0561667,0.0279031,3,0.0875,0.047,0.034
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,20,min_sep_nm,4.20989,0.521984,3,3.65919,4.27309,4.6974
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,20,mean_abs_drift_deg,11.7854,0.975642,3,12.703,10.7606,11.8925
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,20,ep_length,150,0,3,150,150,150
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,50,ep_return_per_agent,-5.31781,0.712218,3,-6.1401,-4.8956,-4.91771
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,50,conflict_free,0.0633333,0.070946,3,0,0.05,0.14
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,50,los_rate,0.000200635,7.87168e-05,3,0.000290122,0.000169687,0.000142095
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,50,los_events_per_agent,0.0794667,0.0368463,3,0.12,0.0704,0.048
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,50,min_sep_nm,3.09995,0.719735,3,2.31018,3.27076,3.71892
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,50,mean_abs_drift_deg,14.6797,0.693441,3,15.3083,13.9359,14.795
+GCN+GAT mixer (Nov27 arm B),reference_nov27_gcn/GNNQMIX-B,3-6-9,density,50,ep_length,150,0,3,150,150,150
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,3,ep_return_per_agent,-1.11067,0.243106,3,-1.30975,-1.18251,-0.839735
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,3,conflict_free,0.986667,0.0152753,3,0.99,0.97,1
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,3,los_rate,0.000283802,0.000428099,3,7.5188e-05,0.000776219,0
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,3,los_events_per_agent,0.00444444,0.00509175,3,0.00333333,0.00999999,0
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,3,min_sep_nm,13.4595,0.0725392,3,13.5432,13.4187,13.4165
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,3,mean_abs_drift_deg,5.04149,0.516275,3,5.58208,4.55357,4.98882
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,3,ep_length,114.327,18.3317,3,131.77,115.99,95.22
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,6,ep_return_per_agent,-2.23989,0.541264,3,-2.8648,-1.93612,-1.91874
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,6,conflict_free,0.856667,0.0665833,3,0.78,0.89,0.9
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,6,los_rate,0.000692698,0.000332633,3,0.0010746,0.000466255,0.000537243
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,6,los_events_per_agent,0.025,0.0116667,3,0.0383334,0.02,0.0166667
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,6,min_sep_nm,6.46864,0.140374,3,6.3681,6.4088,6.62902
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,6,mean_abs_drift_deg,7.5381,0.866335,3,8.12843,6.54353,7.94235
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,6,ep_length,132.893,17.0125,3,146.25,138.69,113.74
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,9,ep_return_per_agent,-3.03193,0.488425,3,-3.58406,-2.65624,-2.8555
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,9,conflict_free,0.753333,0.0832666,3,0.66,0.78,0.82
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,9,los_rate,0.000585617,0.000247169,3,0.000870846,0.000434291,0.000451714
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,9,los_events_per_agent,0.0348148,0.0123894,3,0.0488888,0.03,0.0255555
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,9,min_sep_nm,5.47483,0.234568,3,5.21628,5.53419,5.67401
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,9,mean_abs_drift_deg,9.35556,0.959335,3,9.75723,8.26068,10.0488
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,9,ep_length,142.507,10.1298,3,148.94,147.75,130.83
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,10,ep_return_per_agent,-3.69499,0.146624,3,-3.85565,-3.5684,-3.66093
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,10,conflict_free,0.6,0.0519615,3,0.57,0.57,0.66
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,10,los_rate,0.000811558,7.16182e-05,3,0.000771852,0.000894234,0.000768587
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,10,los_events_per_agent,0.0526667,0.00450925,3,0.057,0.053,0.048
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,10,min_sep_nm,4.91433,0.152243,3,4.83257,4.82043,5.08998
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,10,mean_abs_drift_deg,10.3783,1.10777,3,10.7607,9.12998,11.2442
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,10,ep_length,144.49,8.4681,3,149.72,149.03,134.72
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,20,ep_return_per_agent,-9.08076,0.758259,3,-9.43306,-8.21044,-9.59878
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,20,conflict_free,0.05,0.01,3,0.04,0.06,0.05
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,20,los_rate,0.00137598,0.000219469,3,0.00161614,0.00132596,0.00118584
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,20,los_events_per_agent,0.167333,0.0353883,3,0.207,0.156,0.139
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,20,min_sep_nm,2.59425,0.454809,3,2.0855,2.73578,2.96146
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,20,mean_abs_drift_deg,19.7379,3.6395,3,18.438,16.9268,23.8489
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,20,ep_length,149.793,0.357957,3,150,150,149.38
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,50,ep_return_per_agent,-42.5781,3.5791,3,-43.1479,-38.7483,-45.8381
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,50,conflict_free,0,0,3,0,0,0
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,50,los_rate,0.00404486,0.000176353,3,0.00424169,0.00390122,0.00399167
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,50,los_events_per_agent,0.892,0.210648,3,1.1352,0.774,0.7668
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,50,min_sep_nm,0.35896,0.129991,3,0.209544,0.446068,0.421269
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,50,mean_abs_drift_deg,49.0771,12.609,3,45.7278,38.4808,63.0226
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,fixed,50,ep_length,150,0,3,150,150,150
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,3,ep_return_per_agent,-1.22087,0.350814,3,-1.62398,-1.05388,-0.984746
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,3,conflict_free,0.956667,0.0251661,3,0.93,0.96,0.98
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,3,los_rate,0.00136126,0.000928994,3,0.00242875,0.000919111,0.00073593
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,3,los_events_per_agent,0.0144444,0.0083887,3,0.0233333,0.0133333,0.00666666
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,3,min_sep_nm,9.25916,0.0202714,3,9.25008,9.24502,9.28238
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,3,mean_abs_drift_deg,7.3588,0.840419,3,7.6306,6.41612,8.02968
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,3,ep_length,77,16.5147,3,90.04,82.53,58.43
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,6,ep_return_per_agent,-2.47368,0.386608,3,-2.82599,-2.53495,-2.06009
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,6,conflict_free,0.803333,0.0351188,3,0.77,0.8,0.84
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,6,los_rate,0.00120088,5.73527e-05,3,0.00121212,0.00125178,0.00113874
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,6,los_events_per_agent,0.0344445,0.00693889,3,0.0400001,0.0366667,0.0266667
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,6,min_sep_nm,5.96209,0.0495607,3,5.93702,5.93007,6.01917
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,6,mean_abs_drift_deg,8.62727,0.529327,3,8.69154,8.06874,9.12153
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,6,ep_length,120.147,22.04,3,137.57,127.5,95.37
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,9,ep_return_per_agent,-3.03193,0.488425,3,-3.58406,-2.65624,-2.8555
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,9,conflict_free,0.753333,0.0832666,3,0.66,0.78,0.82
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,9,los_rate,0.000585617,0.000247169,3,0.000870846,0.000434291,0.000451714
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,9,los_events_per_agent,0.0348148,0.0123894,3,0.0488888,0.03,0.0255555
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,9,min_sep_nm,5.47483,0.234568,3,5.21628,5.53419,5.67401
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,9,mean_abs_drift_deg,9.35556,0.959335,3,9.75723,8.26068,10.0488
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,9,ep_length,142.507,10.1298,3,148.94,147.75,130.83
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,10,ep_return_per_agent,-3.55137,0.357423,3,-3.9439,-3.2447,-3.46552
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,10,conflict_free,0.62,0.06,3,0.56,0.62,0.68
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,10,los_rate,0.000815082,0.000144113,3,0.00097926,0.000756508,0.00070948
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,10,los_events_per_agent,0.0483333,0.0102144,3,0.06,0.044,0.041
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,10,min_sep_nm,4.90958,0.146603,3,4.79331,4.86116,5.07427
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,10,mean_abs_drift_deg,9.71671,1.00022,3,10.0321,8.5968,10.5212
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,10,ep_length,145.35,6.78596,3,149.69,148.83,137.53
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,20,ep_return_per_agent,-4.51905,0.383567,3,-4.73732,-4.07616,-4.74367
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,20,conflict_free,0.29,0.06245,3,0.24,0.27,0.36
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,20,los_rate,0.000422456,5.11019e-05,3,0.000476842,0.000415088,0.000375438
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,20,los_events_per_agent,0.059,0.0119059,3,0.0725,0.0545,0.05
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,20,min_sep_nm,4.12193,0.274053,3,3.80656,4.25704,4.30219
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,20,mean_abs_drift_deg,12.6626,1.50528,3,12.9042,11.0511,14.0324
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,20,ep_length,150,0,3,150,150,150
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,50,ep_return_per_agent,-5.89677,0.649819,3,-6.11318,-5.16635,-6.41076
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,50,conflict_free,0.04,0.0264575,3,0.01,0.06,0.05
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,50,los_rate,0.000229751,4.73207e-05,3,0.000281524,0.000218993,0.000188735
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,50,los_events_per_agent,0.0808,0.015242,3,0.0984,0.072,0.072
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,50,min_sep_nm,2.73706,0.49592,3,2.1645,3.03165,3.01503
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,50,mean_abs_drift_deg,16.0738,2.85352,3,15.4469,13.5858,19.1886
+GCN+VDN (Nov27),reference_nov27_gcn/ABL-VDN-GCN,3-6-9,density,50,ep_length,150,0,3,150,150,150

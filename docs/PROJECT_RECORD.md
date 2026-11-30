@@ -664,3 +664,40 @@ touched, then `State:` (branch, last commit, running jobs) and `Next:` (concrete
   without editing the dedicated clone, and every restart goes into the work log. When
   `Nov28_GAP33_FINAL_REPORT.md` exists: `plot_results.py` per folder, the §5.3 tables (safety and return with
   equal weight, both airspaces, QMIX rows as in D-035), the drift windows and H4–H7. Authors answer Q-19 and GAP-35.
+- **2026-11-30** · Aadit-Farhan Khan with Claude Code (Claude Fable 5.2) · nova · branch `main` ·
+  The GAP-33 round finished: all 21 tasks COMPLETED at 2 000 000 steps per size, last one 06:36 CST on Nov 30;
+  no restart, no resume, no abandoned directory (`Nov28_GAP33_WATCH.log`, `Nov28_GAP33_FINAL_REPORT.md`). The
+  2026-11-27 arm B seed 1 also completed (21:18 on Nov 28), so that set is 30 of 30. Peak memory 5.5–6.0 GB for
+  joint runs (8 GB requested), 1.5–2.9 GB for QMIX.
+  Compiled per plan §5.3–5.4 into `/work/flemingc/akhan1/gnn_marl_experiments/Nov28_GAP33_RESULTS/`:
+  `tools/plot_results.py` output per folder (and for the two 2026-11-27 GCN reference folders),
+  `combined_zero_shot.csv` (per-seed and mean ± sd, QMIX rows split as in D-035), `drift_windows.csv`, and the
+  script `compile_tables.py` that wrote them.
+  **Measured** (final checkpoint, seeds 1, 2, 3, 100 episodes each, fixed airspace; return per agent |
+  conflict-free | LoS rate): n = 9: ATT-QMIX -1.24 ± 0.09 | 0.86 ± 0.01 | 0.0002; ATT-VDN -1.49 ± 0.18 | 0.81 ±
+  0.02 | 0.0004; VDN-k8 -2.85 ± 0.38 | 0.75 ± 0.06 | 0.0005; IQL-k8 -2.62 ± 0.06 | 0.71 ± 0.04 | 0.0005; QMIX-k8
+  -3.20 ± 0.42 | 0.63 ± 0.05 | 0.0010. n = 20: ATT-QMIX -3.21 ± 0.05 | 0.14 ± 0.04 | 0.0006; ATT-VDN -3.88 ±
+  0.17 | 0.08 | 0.0007; VDN-k8 -15.99 ± 2.74 | 0.01 | 0.0036; IQL-k8 -15.63 ± 1.54 | 0.00 | 0.0039; QMIX-k8 (n = 9
+  model) -20.06 ± 0.80 | 0.00 | 0.0051. n = 50: ATT-QMIX -14.53 ± 0.49 | 0 | 0.0015; ATT-VDN -16.73 ± 0.73 | 0 |
+  0.0017; VDN-k8 -84.2 ± 12.1 | 0 | 0.0097. No number has been entered in the paper (S-14).
+  Hypotheses: H4 holds (ATT-VDN better than VDN-k8 on return at n = 9, 20, 50, and on both safety metrics).
+  H5 holds (ATT-VDN -1.49 against GCN + VDN -3.03 at n = 9; larger gaps above). H6 holds on return at every
+  size and on conflict-free from n = 9 up; at n = 3 and 6 ATT-QMIX and ATT-VDN are within one standard
+  deviation. H7 holds for all joint runs (last-window loss at most 1.9 × the lowest window, n = 9 return within
+  1.0 of the best window); one QMIX run (n = 6, seed 2) lost 1.08 of return in its last window.
+  To state with the results: the 8-slot baselines are weaker than the 3-nearest VDN of 2026-11-27 was (n = 9:
+  -2.85 against -1.97; n = 50 fixed: -84 against -28), which D-035 excludes from the tables as a different
+  sensor; the attention methods end episodes sooner (n = 9: 117–119 steps against 131–150), which lowers
+  accumulated penalties, so read return together with the safety metrics (§5.3); at n = 50 in the fixed
+  airspace no method has a conflict-free episode.
+  Tests: T0 pass. No code changed.
+  IDs: GAP-33, GAP-34, GAP-35, GAP-26, D-033, D-034, D-035, Q-17, Q-19, G05.3, G05.4, G03.1, G06.3, G06.4, G06.7, S-14.
+  By author direction the results to be published were copied into `experiments/nova_2026-11-28_gap33/`:
+  `run_data/` (the 21 runs: `config.json`, `metrics.csv`, `eval_zero_shot.csv`, task logs), `results/` (the
+  compiled files above plus `tables.md`; `compile_tables.py` reproduces them from the copied data),
+  `reference_nov27_gcn/` (the six 2026-11-27 GCN runs behind the mean-aggregation comparison), `launch_record/`,
+  `runs_index.csv` and a README with the file schemas. Weights and TensorBoard files are not in git.
+  State: `main`, committed and pushed (see `git log`). Nothing running on Nova. The other 2026-11-27 folders
+  are only on Nova.
+  Next: authors decide Q-19 and GAP-35 and write the results section from
+  `experiments/nova_2026-11-28_gap33/results/` with run IDs (`runs_used.csv` per folder, `runs_index.csv`).

@@ -1,0 +1,4 @@
+run_id,algo,train_n,seed,method,config_sha,repo_commit,has_zero_shot
+G03.1_iql-k8_sector_cr_n3-6-9_s1_20261128-2024_nova,iql-k8,3-6-9,1,iql-k8 (n=3-6-9),33b0a6efef8b698698eb0b4886112529651e92c0d17db21cf23af0a2e6a7e96a,113f985ff082376cd6e71c31cb2c5d470aa551d8,True
+G03.1_iql-k8_sector_cr_n3-6-9_s2_20261128-2024_nova,iql-k8,3-6-9,2,iql-k8 (n=3-6-9),d1a042447e03849e8917c38ebf87ad1cebd45bed4dc4f117186257191e6cc049,113f985ff082376cd6e71c31cb2c5d470aa551d8,True
+G03.1_iql-k8_sector_cr_n3-6-9_s3_20261128-2024_nova,iql-k8,3-6-9,3,iql-k8 (n=3-6-9),b597532cad23a4e671ae25bb4e17b6e27b7c079f86a54384e104655c9a0d3f0d,113f985ff082376cd6e71c31cb2c5d470aa551d8,True

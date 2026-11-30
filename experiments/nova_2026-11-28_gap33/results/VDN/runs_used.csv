@@ -1,0 +1,4 @@
+run_id,algo,train_n,seed,method,config_sha,repo_commit,has_zero_shot
+G03.1_vdn-k8_sector_cr_n3-6-9_s1_20261128-2024_nova,vdn-k8,3-6-9,1,vdn-k8 (n=3-6-9),a365a0e701f906ad08a8074f3f09c1d1adfdb7dac15c04b973e595f8c46019c3,113f985ff082376cd6e71c31cb2c5d470aa551d8,True
+G03.1_vdn-k8_sector_cr_n3-6-9_s2_20261128-2024_nova,vdn-k8,3-6-9,2,vdn-k8 (n=3-6-9),67979e1210dab93c6aa67307c45cd45a94e2de016075e12af82749b76c6b19ad,113f985ff082376cd6e71c31cb2c5d470aa551d8,True
+G03.1_vdn-k8_sector_cr_n3-6-9_s3_20261128-2024_nova,vdn-k8,3-6-9,3,vdn-k8 (n=3-6-9),16cd030bb25b531060b912ff179e3e3efde39704d957871b1e6e41741db9f1a6,113f985ff082376cd6e71c31cb2c5d470aa551d8,True

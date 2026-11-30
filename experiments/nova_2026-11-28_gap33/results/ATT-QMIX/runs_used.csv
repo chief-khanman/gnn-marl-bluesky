@@ -1,0 +1,4 @@
+run_id,algo,train_n,seed,method,config_sha,repo_commit,has_zero_shot
+G05.3_gnn_qmix-attn_sector_cr_n3-6-9_s1_20261128-2024_nova,gnn_qmix-attn,3-6-9,1,gnn_qmix-attn (n=3-6-9),da958151c263acec1b144104fce032ad26c5b12b055de5ca092e683494ccf397,113f985ff082376cd6e71c31cb2c5d470aa551d8,True
+G05.3_gnn_qmix-attn_sector_cr_n3-6-9_s2_20261128-2024_nova,gnn_qmix-attn,3-6-9,2,gnn_qmix-attn (n=3-6-9),a6270ab62081e5bc918c9d23fe7dd8de84492817ebb09bcc9f65b358ef250841,113f985ff082376cd6e71c31cb2c5d470aa551d8,True
+G05.3_gnn_qmix-attn_sector_cr_n3-6-9_s3_20261128-2024_nova,gnn_qmix-attn,3-6-9,3,gnn_qmix-attn (n=3-6-9),583281f61cdb18b57fc4ce43665a799c5ce8f46dfd9c889ad87a7c4b735f3ee3,113f985ff082376cd6e71c31cb2c5d470aa551d8,True

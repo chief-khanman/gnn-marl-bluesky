@@ -1,0 +1,4 @@
+run_id,algo,train_n,seed,method,config_sha,repo_commit,has_zero_shot
+G03.1_vdn-gcn_sector_cr_n3-6-9_s1_20261127-1145_nova,vdn-gcn,3-6-9,1,vdn-gcn (n=3-6-9),207f56d50667ae3d0dd2544fa7fabaa048cb643ee71395f7b05eb5fa66772546,a01c148ca4ba8bff83b3d00fc12cf4515e367268,True
+G03.1_vdn-gcn_sector_cr_n3-6-9_s2_20261127-1145_nova,vdn-gcn,3-6-9,2,vdn-gcn (n=3-6-9),881aad1e644473acf4fec7fb9023e27f45702636becc662b583345737b87ff72,a01c148ca4ba8bff83b3d00fc12cf4515e367268,True
+G03.1_vdn-gcn_sector_cr_n3-6-9_s3_20261127-1145_nova,vdn-gcn,3-6-9,3,vdn-gcn (n=3-6-9),d8963cb84ddd047d7c243a9a03a9ba403829aa8b6571fc4596ae9d0183c80291,a01c148ca4ba8bff83b3d00fc12cf4515e367268,True
