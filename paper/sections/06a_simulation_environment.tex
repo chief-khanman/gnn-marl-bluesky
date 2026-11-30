@@ -55,7 +55,12 @@ use a local flat-earth frame ($x$ east, $y$ north). Positions and distances are 
 50~km and velocities by 150~m/s. The own features $(\cos\chi_i,\sin\chi_i,v_i)$ are taken
 from the environment's own observation, in which the airspeed is centered and scaled. The
 environment's native observation, which lists only the three nearest aircraft, is not used.
-With $r_{\text{detect}}=20$~NM the sensor radius is four times the separation minimum.
+With $r_{\text{detect}}=20$~NM the sensor radius is four times the separation minimum. The
+sensor limit is the same for every method: the relative features of an aircraft farther
+than $r_{\text{detect}}$ reach no agent network, proposed or baseline
+(Section~\ref{subsec:algorithms}). The centered airspeed has a much wider range than every
+other feature, so it is divided by a further factor of 10 wherever it enters a network (the
+own features of every agent and the state rows read by the QMIX and GAT mixers).
 
 \textbf{Reward.} The reward of aircraft $i$ at a control step is the sum of a drift penalty
 and an intrusion penalty,

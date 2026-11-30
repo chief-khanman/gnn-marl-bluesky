@@ -33,8 +33,8 @@ builds the first-layer mixing weights from the transformed agent embeddings, and
 the remaining mixing terms from recurrent tokens, so that the whole model is transferable
 across team sizes. We take from TransfQMix the entity-matrix representation, networks whose
 parameter count does not depend on the number of entities, mixing weights generated from
-per-agent embeddings, and decentralized execution. We differ in the network type (GCN and
-GAT instead of transformers), in the use of an explicit sensor-radius graph in the agent
+per-agent embeddings, and decentralized execution. We differ in the network type (graph
+attention networks instead of transformers), in the use of an explicit sensor-radius graph in the agent
 instead of learned attention over all entities, in the absence of recurrent tokens, in the
 application domain, and in training one model jointly over several fleet sizes.
 

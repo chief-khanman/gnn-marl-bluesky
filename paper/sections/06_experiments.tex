@@ -17,31 +17,55 @@ $n\in\{3,6,9\}$.
 
 \textbf{Baselines.} The baselines are QMIX~\cite{qmix}, VDN~\cite{vdn}, and IQL~\cite{iql},
 each with a multilayer perceptron agent. VDN sums the individual values. IQL has no mixer;
-each agent regresses on the team reward. For VDN and IQL the agent reads a \emph{fixed
-$k$-nearest observation}: the own features followed by the relative features of the $k=3$
-nearest other vehicles, nearest first, a vector of width $3+7k=24$ for every $n$ (with fewer
-than $k$ other vehicles the missing blocks are zero with a large distance entry). This is the
-observation design of the original environment. It has no layer that depends on $n$, so VDN
-and IQL are trained jointly at $n\in\{3,6,9\}$ exactly as GNN-QMIX is and can be evaluated
-zero-shot at unseen fleet sizes. They are therefore a direct test of whether the graph
-networks add anything over a fixed-width observation with parameter sharing. Unlike the
-observation graph of GNN-QMIX, the $k$-nearest observation is not limited by the sensor
-radius. QMIX uses the mixing network of Eq.~\eqref{eq:qmix} as implemented in
-CleanMARL~\cite{cleanmarl}, without modification, and an agent that reads the relative
-features of all other vehicles (width $3+7(n-1)$). Both networks are tied to $n$, so QMIX is
-trained separately at each training fleet size and cannot be evaluated at another size. The
-global state given to the QMIX mixer is the flattened entity state matrix of
-Section~\ref{subsec:entities}. All methods share parameters across agents, run in the same
-training loop, and use the same discrete action set and the same team reward.
-% NOTE: baseline observation decided by the authors on 2026-11-25 (D-027, answers Q-12).
+each agent regresses on the team reward. QMIX uses the mixing network of Eq.~\eqref{eq:qmix}
+as implemented in CleanMARL~\cite{cleanmarl}, with the flattened entity state matrix of
+Section~\ref{subsec:entities} as its global state.
+
+\textbf{One sensor for every method.} Every method, proposed or baseline, senses the same
+thing: the vehicles inside the sensor radius $r_{\text{detect}}$ of Eq.~\eqref{eq:neighbors}.
+The methods differ only in how a network can use what is sensed. The attention agent of
+GNN-QMIX takes all sensed vehicles, however many there are. A multilayer perceptron needs an
+input of fixed width, so the three baselines read a \emph{fixed-width sensor observation}:
+the own features followed by $k=8$ slots that hold the relative features of the sensed
+vehicles, nearest first, a vector of width $3+7k=59$ for every $n$. A slot with no sensed
+vehicle is filled with zeros and a large distance entry. The value $k=8$ is not tuned: it is
+the largest number of other vehicles that exist at the training fleet sizes
+($\max\mathcal{N}_{\text{train}}-1$), so at $n\in\{3,6,9\}$ the baselines observe every
+sensed vehicle and nothing is truncated. At larger fleets a baseline keeps the 8 nearest
+sensed vehicles when more are in range; this truncation is the limitation of a fixed-width
+input that the graph agent removes.
+
+The fixed-width observation has no layer that depends on $n$, so VDN and IQL are trained
+jointly at $n\in\{3,6,9\}$ exactly as GNN-QMIX is and are evaluated zero-shot at unseen fleet
+sizes. They are a direct test of whether the graph networks add anything over a fixed-width
+observation with parameter sharing. The QMIX mixing network has layers whose size depends on
+$n$, so QMIX cannot be trained jointly and is trained separately at each training fleet size.
+Its agents read the same fixed-width observation as VDN and IQL, and because execution is
+decentralized a trained QMIX agent can be run at another fleet size; the limitation of QMIX
+in this setting is therefore one of training, not of execution. All methods share parameters
+across agents, run in the same training loop, and use the same discrete action set, the same
+team reward, the same target rule, and the same optimizer settings.
+% NOTE: one sensor and one observation rule for all methods, baselines retrained, QMIX agents
+% on the fixed-width observation: author decisions 2026-11-28 (D-033, D-034, D-035; supersede
+% D-027). Earlier training rounds gave VDN and IQL the 3 nearest vehicles at any distance and
+% QMIX all vehicles at any distance; those results are not comparable with the present ones.
+% TODO(authors): GAP-35 -- earlier drafts said QMIX "cannot be evaluated at another n". With the
+% fixed-width observation only its mixer training is tied to n. Check that the abstract, the
+% introduction say this the way you want it said.
 % NOTE: MAPPO and GCBF are not baselines (decision 2026-11-25). QMIX-GNN is not compared
 % against. TransfQMix as a baseline is on hold until the results below exist (Q-13); it is
 % then to be added for a comparison of parameter efficiency and performance.
 
-\textbf{Hyperparameters.} Table~\ref{tab:hyper} lists the settings. The network sizes of
-GNN-QMIX follow the sizes reported for TransfQMix~\cite{transfqmix} (embedding dimension 32,
-two blocks, four attention heads), as does the length of the exploration schedule. No
-per-method tuning is reported in this version.
+\textbf{Hyperparameters.} Table~\ref{tab:hyper} lists the settings. The embedding dimension
+of GNN-QMIX is 64, equal to the hidden size of the baseline agents. The number of attention
+heads (four), the two blocks of the mixer, and the length of the exploration schedule follow
+TransfQMix~\cite{transfqmix}. The target rule, the target update rate, the learning-rate
+schedule, and the scaling of the airspeed feature are the same for every method.
+% TODO(authors): tuning disclosure. The proposed method went through several variants before
+% this configuration (three mixer variants and two agent networks); the baselines were not
+% tuned beyond the shared stabilizing settings. State the number of variants tried, and report
+% the parameter counts of agent and mixer for every method next to the results (plan GAP-33,
+% section 6).
 % TODO(authors): the sensor radius (Q-10) is a proposed value awaiting confirmation.
 
 \begin{table}[hbt!]
@@ -54,18 +78,20 @@ Setting & Value \\
 \hline
 Sensor radius $r_{\text{detect}}$ & 20 NM \\
 Minimum initial separation & 6 NM \\
-Embedding dimension $d_h$ & 32 \\
-GCN layers $L_{\text{GCN}}$ & 2 \\
-GAT layers $L_{\text{GAT}}$, attention heads & 2, 4 \\
+Embedding dimension $d_h$ & 64 \\
+Agent attention layers, heads $M$ & 1, 4 \\
+Mixer GAT layers $L_{\text{GAT}}$, attention heads & 2, 4 \\
 Mixing dimension $d_m$ & 32 \\
 Mixer graph, aggregation & fully connected, mean \\
+Agent embedding $h_i$ into the mixer & without gradient \\
 Baseline agent and QMIX mixer hidden size & 64 \\
-VDN and IQL observation & 3 nearest vehicles \\
+Baseline observation (QMIX, VDN, IQL) & up to 8 nearest vehicles inside $r_{\text{detect}}$ \\
 Team reward & mean over vehicles, Eq.~\eqref{eq:team-reward} \\
 Optimizer & Adam \\
-Learning rate & $5\times10^{-4}$ \\
+Learning rate & $5\times10^{-4}$, linear decay to $5\times10^{-5}$ \\
 Discount factor $\gamma$ & 0.99 \\
-Polyak coefficient $\tau$ & 0.01 \\
+Target & double Q-learning, Eq.~\eqref{eq:target} \\
+Polyak coefficient $\tau$ & 0.001 \\
 Batch size & 256 transitions per fleet size \\
 Replay buffer & 100,000 transitions per fleet size \\
 Update interval & every 8 environment steps per fleet size \\
@@ -75,7 +101,7 @@ Episode time limit & 150 control steps (750 s of simulated time) \\
 Training budget & 2,000,000 environment steps per training fleet size \\
 Evaluation during training & every 20,000 steps, 10 episodes per fleet size \\
 Final evaluation & 100 episodes per fleet size and airspace \\
-Seeds & 3 per configuration \\
+Seeds & 3 per configuration (1, 2, 3) \\
 \hline
 \end{tabular}
 \end{table}
@@ -100,8 +126,15 @@ when its separation is below 5~NM.
 \item \emph{Mean absolute drift}: the mean over steps and vehicles of the absolute track
       deviation from the bearing to the waypoint, in degrees.
 \end{itemize}
-The primary metrics are the conflict-free episode rate and the LoS rate. The mean absolute
-drift measures the cost of conflict resolution in terms of waypoint tracking. For the
+Two groups of metrics are primary and carry equal weight: the safety metrics (the
+conflict-free episode rate and the LoS rate) and the return per agent. We call one method
+better than another only when it is better on both; otherwise we state which metric favors
+which method. The return alone is not used as the single criterion because an episode ends
+when all aircraft have left the sector (Section~\ref{subsec:env}): a policy that leaves
+early collects fewer penalties without being safer. The mean absolute
+drift measures the cost of conflict resolution in terms of waypoint tracking.
+% NOTE: equal-weight headline metrics fixed by the authors before the final results were
+% seen (D-035, 2026-11-28). For the
 hybrid stage we additionally report the intervention count $I$ of
 Eq.~\eqref{eq:interventions}.
 % TODO(authors): mission-success definition (GAP-18). "Mission success rate" was the headline
@@ -139,14 +172,22 @@ $n\in\{3,6,9,10,20,50\}$ with greedy decentralized action selection and no furth
 training, for 100 episodes per fleet size, with the same scenario seeds for every run. The
 sizes $n\in\{10,20,50\}$ were not seen during training. Each fleet size is evaluated in both
 airspaces of Section~\ref{subsec:env}: the fixed airspace, in which density rises with $n$,
-and the constant-density airspace, in which the sector grows with $n$. A network that is tied
-to one fleet size (QMIX) is recorded as not evaluable at any other size. We report the mean
+and the constant-density airspace, in which the sector grows with $n$. Each of the three
+QMIX models (trained at $n=3$, $6$, and $9$) is evaluated at every size; the main tables
+report each QMIX model at its own training size and the model trained at $n=9$ at the unseen
+sizes, and the remaining QMIX numbers are given in the appendix. We report the mean
 and the standard deviation over the 3 seeds of the per-seed episode means.
+% TODO(authors): add the appendix table with all three QMIX models at every size (D-035).
 
 \textbf{Implementation.} The training code builds on CleanMARL~\cite{cleanmarl}. BlueSky
 holds global simulator state, so each environment instance runs in its own process. Each
-run stores its resolved configuration, the training and evaluation metrics, and the final
-checkpoint.
+run stores its resolved configuration, the training and evaluation metrics, a checkpoint at
+every in-training evaluation, and the final checkpoint. A run that is interrupted on the
+cluster is continued from its last saved training state (networks, target networks,
+optimizer, replay buffers, and counters); the simulator state cannot be saved, so a
+continued run starts new episodes at that point.
+% TODO(authors): list the runs that were resumed (resume_log.json of each run) in the
+% reproducibility statement, or state that none were.
 % TODO(authors): code and data availability statement.
 
 \subsection{Hypotheses}
@@ -154,36 +195,23 @@ checkpoint.
 The central hypothesis is that GNN-QMIX, trained jointly at $n\in\{3,6,9\}$, keeps a high
 conflict-free episode rate and a low LoS rate when it is executed at $n\in\{10,20,50\}$
 without retraining. The architectural part of this statement is established by
-Proposition~2: the model can be executed at these sizes, whereas QMIX cannot be evaluated at
-a fleet size other than the one it was trained on. Whether the executed policy performs well
-is the empirical part, and VDN and IQL on the $k$-nearest observation are the reference for
-it: we hypothesize that GNN-QMIX degrades less than they do as $n$ grows, in both airspaces.
+Proposition~2: one model can be trained on several fleet sizes and executed at any size,
+using every vehicle inside the sensor radius. Whether the executed policy performs well
+is the empirical part, and the baselines on the fixed-width sensor observation are the
+reference for it. At the training sizes the baselines observe exactly the vehicles that
+GNN-QMIX observes; at the unseen sizes more than 8 vehicles can be inside the sensor radius
+and the baselines keep only the nearest 8. We hypothesize that GNN-QMIX degrades less than
+the baselines as $n$ grows, in both airspaces.
+% TODO(authors): Q-19 -- in the earlier training rounds a plain VDN on a fixed-width
+% observation was the strongest method. Decide what the paper claims if GNN-QMIX matches the
+% baselines without beating them (the mixer's gain over the sum with the same agent; scaling
+% beyond the 8 slots; or a negative result on learned mixers for this reward).
 We further hypothesize that (i) at the training sizes GNN-QMIX performs at least as well as
 the baselines; (ii) the hybrid PID + GNN-QMIX reaches a given
 level of the primary metrics in fewer environment steps than the end-to-end GNN-QMIX
 (claim~2); and (iii) the PID controller alone, with no conflict-resolution policy, degrades
-as density grows, since it has no mechanism for coordination. Table~\ref{tab:expected}
-states these expectations qualitatively; the entries are hypotheses to be tested, not
-measured results.
-
-\begin{table}[hbt!]
-\caption{\label{tab:expected} Hypothesized performance on the primary metrics
-(conflict-free episode rate and LoS rate; ``High'' means few losses of separation) after
-training at $n\in\{3,6,9\}$. Entries are predicted outcomes to be tested, not measured
-results.}
-\centering
-\begin{tabular}{lcccc}
-\hline
-Method & $n\in\{3,6,9\}$ (training) & $n=10$ & $n=20$ & $n=50$ \\
-\hline
-GNN-QMIX (stage 1) & High & High & High & Moderate--High \\
-PID + GNN-QMIX (stage 2, hybrid) & High & High & High & Moderate--High \\
-VDN / IQL (3-nearest observation) & High & \multicolumn{3}{c}{Evaluable; hypothesized below GNN-QMIX} \\
-QMIX & High & \multicolumn{3}{c}{Not evaluable without retraining} \\
-PID only (no learned policy) & Moderate & Moderate & Low & Low \\
-\hline
-\end{tabular}
-\end{table}
-% TODO(authors): review the entries of Table~\ref{tab:expected}. The stage-1 row copies the
-% extended abstract's single "Proposed" row. The VDN / IQL row is new (the k-nearest baselines
-% are evaluable at unseen sizes, D-027) and its entry restates the central hypothesis only. The table does not distinguish the two airspaces.
+as density grows, since it has no mechanism for coordination. These are hypotheses to be
+tested; the measured outcomes are in Section~\ref{sec:results}.
+% NOTE: the table of hypothesized outcomes that stood here (extended abstract, "Table 1") was
+% removed by author decision on 2026-11-30, now that Section~\ref{sec:results} reports measured
+% values.

@@ -1,0 +1,98 @@
+\section*{Appendix}
+% Numbers, tables and the figure of this appendix come from the same source as
+% Section~\ref{sec:results}: experiments/nova_2026-11-28_gap33 through tools/make_paper_figures.py.
+
+\subsection*{A. Limits of the Reported Comparison}
+\textbf{Episode length and the return.} An episode ends when every aircraft has left the
+sector or after 150 control steps (Section~\ref{subsec:env}), and the return sums penalties
+over the steps of the episode. Table~\ref{tab:episode} shows that the episodes of the two
+attention-based methods are shorter than those of the baselines (117 steps for GNN-QMIX at
+$n=9$ against 131 to 150), and that they have the smallest deviation from the track to the
+waypoint. The aircraft leave the sector sooner because they fly more directly, and a shorter
+episode accumulates fewer penalties. Part of the difference in return is therefore a
+difference in episode length. For this reason the return is not used alone: the LoS rate is
+normalized by the number of pair-steps of the episode and the number of LoS events per agent
+does not depend on the episode length, and both favor GNN-QMIX at $n\ge 9$
+(Tables~\ref{tab:zeroshot} and~\ref{tab:zeroshot-density}).
+
+\begin{table}[hbt!]
+\caption{\label{tab:episode} Episode length and mean absolute drift of the final checkpoints
+in the fixed airspace (mean $\pm$ standard deviation over 3 seeds). The time limit is 150
+steps. QMIX as in Table~\ref{tab:zeroshot}.}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\input{tables/tab_episode}
+\end{table}
+
+\textbf{Saturation of the conflict-free rate.} In the fixed airspace at $n=50$ no method
+completes an episode without a loss of separation, and at $n=20$ the conflict-free rate is
+below $0.15$ for every method. At these densities the conflict-free rate cannot rank the
+methods; the LoS rate, the LoS events per agent, and the constant-density airspace carry the
+comparison.
+
+\textbf{Small fleets.} At $n=3$ and $n=6$ in the fixed airspace the differences between
+GNN-QMIX and the attention agent with a VDN sum are within one standard deviation over seeds, and
+GNN-QMIX and VDN cannot be separated on the safety metrics. The advantages reported in
+Section~\ref{sec:results} are established for $n\ge 9$.
+
+\textbf{Strength of the fixed-width baselines.} The baselines read 8 slots for the vehicles
+inside the sensor radius. At small fleets most slots are empty, and at large fleets vehicles
+beyond the eighth are dropped. In an earlier training round with the same training settings,
+VDN with an observation of the 3 nearest vehicles \emph{at any distance} obtained a better
+return at $n=9$ and at $n=50$ than the 8-slot VDN reported here. That configuration is not
+included in the tables because it does not have the sensor limit that every method in this
+paper shares; it shows, however, that the result of a fixed-width baseline depends on how
+its slots are defined, and that the 8-slot observation is not the strongest fixed-width
+design for this task.
+% TODO(authors): the numbers of the 3-nearest VDN (round of 2026-11-27, folder Nov27_GAP31_VDN
+% on Nova) are in the project record only as an ad-hoc aggregation; the run data are not in
+% the repository. Add the numbers here with their run IDs once the data are copied (S-14).
+
+\textbf{Number of seeds.} Every configuration has 3 seeds. Standard deviations over 3 seeds
+are themselves uncertain, and no statistical test is reported. Differences smaller than the
+reported spread should not be read as findings.
+
+\textbf{History of the configuration.} The configuration of GNN-QMIX reported here was
+reached after earlier training rounds in which a GCN agent and three variants of the mixer
+were trained. The shared training settings (double Q-learning, the slow target update,
+the learning-rate decay, and the scaling of the airspeed feature) were introduced after value
+estimates drifted late in training for several methods, and were then applied to every
+method. The baselines received no further tuning. The GCN rows of Table~\ref{tab:ablation}
+come from the last of those earlier rounds.
+
+\textbf{Model size.} The baseline agent has 8,975 parameters and the attention agent 26,511.
+The GAT mixer adds 27,553 parameters, for a total of 54,064 in GNN-QMIX at every fleet size.
+QMIX has 17,488, 33,808, and 58,192 parameters in total when trained at $n=3$, $6$, and $9$,
+because its mixing network grows with $n$.
+
+\subsection*{B. All QMIX Models at Every Fleet Size}
+Table~\ref{tab:qmix-all} reports each of the three QMIX models at every evaluation size. The
+main tables use the diagonal entries at $n\in\{3,6,9\}$ and the model trained at $n=9$ at the
+unseen sizes.
+
+\begin{table}[hbt!]
+\caption{\label{tab:qmix-all} The three QMIX models at every evaluation fleet size in the
+fixed airspace (mean $\pm$ standard deviation over 3 seeds). The LoS rate is given in units
+of $10^{-3}$.}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\input{tables/tab_qmix_all}
+\end{table}
+
+\subsection*{C. Training Loss}
+Figure~\ref{fig:loss} shows the temporal-difference loss during training. For every jointly
+trained run the mean loss over the last 250,000 steps is at most 1.95 times the lowest
+250,000-step mean of that run, and the return at $n=9$ in the last window is within 0.1 of
+the best window. Of the nine QMIX runs, one (trained at $n=6$, seed 2) lost 1.08 of return
+per agent between its best and its last window. The loss values of different methods are not
+on a common scale, because the quantity that is regressed differs between methods.
+
+\begin{figure}[hbt!]
+\centering
+\includegraphics[width=0.7\textwidth]{training_loss}
+\caption{\label{fig:loss} Temporal-difference loss during training (moving average over
+50,000 steps; line: mean over 3 seeds; band: minimum to maximum over seeds). QMIX is the
+model trained at $n=9$.}
+\end{figure}

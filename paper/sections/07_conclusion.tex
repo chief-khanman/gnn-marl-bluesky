@@ -3,7 +3,8 @@
 We have presented GNN-QMIX, a value-decomposition method for cooperative conflict
 resolution whose parameters do not depend on the number of vehicles. Following the
 entity-graph principle of TransfQMix, observations and the state are entity matrices. A
-GCN shared by all vehicles encodes each vehicle's sensor-radius observation graph into an
+graph attention network shared by all vehicles encodes each vehicle's sensor-radius
+observation graph, with as many nodes as there are vehicles in range, into an
 embedding and its individual action values, and a GAT over the agent graph generates the
 weights of a monotonic mixer from those embeddings and the global state. The mixer
 satisfies the QMIX monotonicity condition at every fleet size and is used only in training;
@@ -13,12 +14,16 @@ places the learned policy in a hybrid controller, in which a PID waypoint-tracki
 issues the heading and speed commands and the learned policy overrides it for a vehicle
 only while another vehicle is inside that vehicle's sensor radius.
 
-The evaluation protocol uses the BlueSky simulator with joint training at $n\in\{3,6,9\}$,
-zero-shot evaluation at $n\in\{10,20,50\}$, and QMIX, VDN, and IQL as baselines. The results
-are not yet available; the expectations stated in this paper are hypotheses.
-% TODO(results): replace the previous sentence with a summary of the measured outcomes
-% (summary_training.csv, summary_zero_shot.csv) and state which hypotheses of
-% Section~\ref{subsec:hypotheses} were supported.
+The first stage was evaluated in the BlueSky simulator with joint training at
+$n\in\{3,6,9\}$, zero-shot evaluation at $n\in\{10,20,50\}$, and QMIX, VDN, and IQL as
+baselines that share the sensor of the proposed method. With three seeds per method, one
+GNN-QMIX model was at least as good as the baselines at the training sizes and degraded
+least at the unseen sizes, in the original sector and in a sector scaled to constant
+density. At $n=50$ in the original sector its loss-of-separation rate was six to eight times
+lower than that of the baselines. The ablations attribute most of this advantage to the
+attention agent, which uses every sensed vehicle with learned weights, and a smaller,
+consistent part to the monotonic GAT mixer. The hybrid second stage was not evaluated.
+% Numbers from paper/tables (tools/make_paper_figures.py, experiments/nova_2026-11-28_gap33).
 
 \textbf{Limitations and future work.} The present method and experiments leave out several
 elements of the original problem statement. (i) Communication: there is no broadcast
@@ -40,8 +45,11 @@ considered.
 flight level with a 5~NM separation minimum. The method is motivated by UAS and AAM
 operations, but no UAS dynamics, separation standards, or vertical maneuvers are evaluated.
 % TODO(authors): confirm UAS vs ATM framing (Q-01).
-(v) Density: the zero-shot tests keep the sector size fixed, so fleet size and traffic
-density change together and their effects are not separated. (vi) Safety: the method does
+(v) Density: in the original sector no method keeps an episode free of losses of
+separation at $n=50$, so at that density the methods are compared by the rate of losses of
+separation only; training used the original sector alone, and training at constant density
+was not studied. The results rest on three seeds per configuration, and their further limits
+are listed in the appendix. (vi) Safety: the method does
 not provide a formal safety certificate, and the activation rule of the hybrid controller
 is a distance threshold. A possible extension is to replace the radius trigger by a learned
 safety score computed from each vehicle's node embedding, with a threshold calibrated
@@ -50,6 +58,7 @@ connect the switching logic to certificate-based control.
 % NOTE (confirmed by the authors 2026-11-25, D-031): that the learned safety score s^i / CBF-calibrated threshold \theta
 % should be presented as a possible extension (it was the switching rule of the extended
 % abstract).
-(vii) The details of training in the hybrid stage, the PID law, and the definition of a
-per-vehicle mission-success metric for this environment remain to be fixed.
+(vii) The hybrid stage has not been implemented or evaluated: the details of its training, the
+PID law, and the definition of a per-vehicle mission-success metric for this environment remain
+to be fixed.
 % TODO(authors): mission-success definition (GAP-18).

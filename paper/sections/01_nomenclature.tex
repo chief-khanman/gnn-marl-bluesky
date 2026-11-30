@@ -19,10 +19,10 @@ $r_{\text{detect}}$        & sensor (detection) radius of a vehicle \\
 $\mathcal{N}_i$            & set of vehicles inside the sensor radius of vehicle $i$ \\
 $G_i=(V_i,E_i)$            & observation graph of vehicle $i$ \\
 $\mathbf{A}$, $\mathbf{D}$ & adjacency matrix and degree matrix of a graph \\
-$L$                        & number of message-passing layers ($L_{\text{GCN}}$ in the agent, $L_{\text{GAT}}$ in the mixer) \\
+$L$                        & number of message-passing layers ($L_{\text{GAT}}$ in the mixer; one attention layer in the agent) \\
 $Q_i$                      & individual action-value function of vehicle $i$ \\
 $Q_{\text{tot}}$           & joint action-value function produced by the mixer \\
-$h_i$                      & embedding of vehicle $i$'s observation graph (GCN agent output) \\
+$h_i$                      & embedding of vehicle $i$'s observation graph (attention agent output) \\
 $g_i$                      & node embedding of vehicle $i$ in the mixer (GAT output) \\
 $\mathbf{W}_1$, $\mathbf{W}_2$ & non-negative mixing weights; row $i$ of $\mathbf{W}_1$ is generated from $g_i$ \\
 $\mathbf{b}_1$, $b_2$      & mixing biases \\

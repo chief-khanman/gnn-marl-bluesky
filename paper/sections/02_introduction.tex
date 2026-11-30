@@ -50,11 +50,11 @@ evaluation covers the Spread and StarCraft~II benchmarks.
 This work adopts the TransfQMix principle and adapts it to cooperative air traffic conflict
 resolution. The proposed method, GNN-QMIX, keeps the entity-matrix inputs, the decentralized
 execution, and the generation of mixing weights from per-agent embeddings, and differs in
-five respects. (i) The transformers are replaced by two graph neural networks: a graph
-convolutional network (GCN)~\cite{gcn} in each agent and a graph attention network
-(GAT)~\cite{gat} in the mixer. (ii) The agent does not learn a fully connected graph over
+five respects. (i) The transformers are replaced by two graph attention networks
+(GAT)~\cite{gat}: a single attention layer in each agent and a multi-layer GAT in the
+mixer. (ii) The agent does not learn a fully connected graph over
 all entities; it operates on an explicit graph that contains only the vehicles inside its
-sensor radius $r_{\text{detect}}$. (iii) There are no recurrent tokens in the agent or the
+sensor radius $r_{\text{detect}}$, all of them, whatever their number. (iii) There are no recurrent tokens in the agent or the
 mixer; the bias and output-layer terms of the mixer are generated from fixed-size mean and
 max readouts. (iv) The domain is horizontal conflict resolution between aircraft in the
 BlueSky simulator~\cite{bluesky,bluesky-gym}. (v) One model is trained jointly on several
@@ -74,7 +74,7 @@ policy.
 \item \emph{Fleet-size independence with monotonic mixing.} GNN-QMIX can be evaluated and
       trained at any fleet size with one set of parameters, and its mixer satisfies the
       QMIX monotonicity condition at every fleet size. This follows from three mechanisms:
-      parameter sharing over graph nodes in the GCN agent and the GAT mixer, a first-layer
+      parameter sharing over graph nodes in the attention agent and the GAT mixer, a first-layer
       mixing weight row that is generated separately for each agent from that agent's node
       embedding, and fixed-size mean and max readouts for the remaining mixing terms. The
       claim is stated and justified as Propositions~1 and~2 in Section~\ref{subsec:properties}.
@@ -94,7 +94,7 @@ policy.
 \item A formulation of multi-aircraft conflict resolution in which each vehicle's
       observation and the global state are entity matrices, and the observation is a graph
       whose membership is set by a sensor radius (Section~\ref{subsec:entities}).
-\item GNN-QMIX, a value-decomposition architecture with a GCN agent network and a monotonic
+\item GNN-QMIX, a value-decomposition architecture with a graph attention agent network and a monotonic
       GAT mixer, in which no parameter dimension depends on the number of vehicles
       (Sections~\ref{subsec:agent} and~\ref{subsec:mixer}).
 \item A joint training scheme over several fleet sizes with one replay buffer per size and
@@ -104,7 +104,8 @@ policy.
       intervention count that measures how often the learned policy acts
       (Section~\ref{subsec:hybrid}).
 \item An experimental protocol in BlueSky with joint training at $n\in\{3,6,9\}$, zero-shot
-      evaluation at $n\in\{10,20,50\}$, QMIX, VDN, and IQL baselines, and separation metrics
+      evaluation at $n\in\{10,20,50\}$, QMIX, VDN, and IQL baselines that are given the same
+      sensor as the proposed method, and separation metrics
       that are comparable across fleet sizes (Section~\ref{sec:setup}).
 \end{enumerate}
 % TODO(results): add one contribution item (or one closing paragraph) summarizing the measured
