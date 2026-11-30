@@ -31,6 +31,10 @@ before any code is written (PLAN.md §6.2).
 - **Depends on:** G05.1. **Feeds:** G05.3, G05.6, G02.1.
 - **Status:** in-progress (2026-11-25): `GCNAgent`; the readout is the self-node embedding h_i plus the
   mixer's mean‖max readout (D-019). Property tests pass. GAP-20 resolved.
+  Update 2026-11-28 (D-033, D-034): the proposed agent becomes a one-layer attention agent on a star
+  observation graph with every aircraft inside `r_detect` (plan `docs/plans/GAP-33_shared_sensor_attention_agent.md`
+  §3.2); the paper's §05 describes it; `AttentionAgent` is not implemented yet. `GCNAgent` stays as the
+  mean-aggregation ablation.
 
 ### G05.3: n-agnostic centralized Q-network / mixer conditioned on z ★ core
 - **Paper basis:** "The latent vector z is passed directly into the centralized Q-network …

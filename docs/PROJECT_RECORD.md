@@ -617,6 +617,28 @@ touched, then `State:` (branch, last commit, running jobs) and `Next:` (concrete
   three tasks of the 2026-11-27 rerun were still running at the time of the summary.
   Next: the Nova session pulls `main`, implements §3, runs §5.1–5.2 (kill test included) and launches §4.3
   the same evening. Authors answer Q-19 and GAP-35 before the results section is written.
+- **2026-11-28 (paper edits)** · Aadit-Farhan Khan with Claude (Claude Fable 5.2, Claude app) · aadit-mbp · branch `main` ·
+  By author direction, updated the paper sections to the decisions D-033, D-034, D-035 and the two approved
+  plans. `05_methodology`: star observation graph with all aircraft inside the sensor radius (no fixed size,
+  no neighbor-to-neighbor edges), graph attention agent (equations from plan GAP-33 §3.2) in place of the GCN
+  agent, agent embedding enters the mixer without gradient, double-Q target and learning-rate decay,
+  Proposition 2 proof sketch adapted. `06_experiments`: one sensor for every method, 8-slot fixed-width
+  observation for QMIX, VDN and IQL, hyperparameter table (embedding 64, tau 0.001, decay, double Q), safety
+  and return as equal primary metrics, QMIX reporting rule, checkpoints and resume, hypotheses and Table 1
+  rows. `06a`: shared sensor limit and airspeed scaling. `06b` (still a skeleton, no numbers): return rows,
+  QMIX cells no longer "n/e", mixer and aggregation ablations. Abstract, nomenclature, introduction,
+  background and conclusion: GCN agent → attention agent, baseline observation, QMIX wording.
+  Open items were marked `% TODO(authors)` and not decided: QMIX "cannot be evaluated at another n" (GAP-35),
+  what is claimed if the method ties the baselines (Q-19), tuning disclosure, the reference for the
+  attention score form (S-15: none added), ablations that have no runs, conclusion item (v) on density.
+  **Not verified:** the agent equations describe the approved design; the code does not exist yet and must be
+  checked against them. The paper was not compiled (the TeX install reachable here lacks `newtxtext`);
+  a static check found no undefined reference, duplicate label, missing citation key or unbalanced environment.
+  Tests: T0 pass before; T0 pass after. T1/T2 not run (no code change).
+  IDs: D-033, D-034, D-035, GAP-33, GAP-34, GAP-35, GAP-31, GAP-30, Q-19, G05.1, G05.2, G05.3, G05.4, G03.1, G06.4, G06.7, S-04, S-14, S-15.
+  State: paper, goal-file and record edits uncommitted in the working tree on `aadit-mbp` (`main` = `b6f21aa`).
+  Next: author runs `paper/render.sh` and reviews the diff; after the Nova implementation, check Eqs. of
+  §05 "Graph Attention Agent" against `AttentionAgent`; resolve the `TODO(authors)` items above.
 - **2026-11-28 (2)** · Aadit-Farhan Khan with Claude Code (Claude Fable 5.2) · nova · branch `feat/GAP-33-shared-sensor-attention`, merged to `main` ·
   Executed `docs/plans/GAP-33_shared_sensor_attention_agent.md`. Status of the 2026-11-27 rerun first: 29 of 30
   tasks COMPLETED; task 7 (GNN-QMIX arm B, seed 1) was still training at the time of this entry; its clone
@@ -701,3 +723,53 @@ touched, then `State:` (branch, last commit, running jobs) and `Next:` (concrete
   are only on Nova.
   Next: authors decide Q-19 and GAP-35 and write the results section from
   `experiments/nova_2026-11-28_gap33/results/` with run IDs (`runs_used.csv` per folder, `runs_index.csv`).
+- **2026-11-30 (2)** · Aadit-Farhan Khan with Claude (Claude Fable 5.2, Claude app) · aadit-mbp · branch `main` ·
+  Local clone brought from `b6f21aa` to `c6f434e` in place (uncommitted paper edits kept; this record merged
+  by hand: both sides had appended work-log entries; a copy of the uncommitted files is in
+  `~/Dev/gnn-marl-bluesky_stash_20261128/_uncommitted_20261130/`).
+  By author direction, wrote the results into the paper from `experiments/nova_2026-11-28_gap33/`.
+  New `tools/make_paper_figures.py` (G06.3, G06.5, G06.9) reads the committed run data and writes
+  `paper/figures/{learning_curves,zero_shot_scaling,training_loss}.pdf` and six table bodies in
+  `paper/tables/`; no number in a table is typed by hand. `06b_results` is no longer a skeleton: training
+  curves, final checkpoints at the training sizes, zero-shot tables for both airspaces, mixer and
+  aggregation ablations (GCN rows from `reference_nov27_gcn`, commit `a01c148`), discussion. New
+  `09_appendix`: the caveats (episode length and return, saturation of the conflict-free rate, small
+  fleets, strength of the 8-slot baselines, seeds, configuration history, parameter counts), all three QMIX
+  models at every size, training loss. Abstract and conclusion state the measured outcome; conclusion
+  items (v) and (vii) corrected.
+  **Checked:** all 756 rows of `results/combined_zero_shot.csv` reproduce from the per-episode files; the
+  implemented `AttentionAgent` matches Eqs. (agent-embed)–(agent-q) of §05; run configs match Table "Training
+  settings" (embedding 64, tau 0.001, decay to 0.1, double Q, detached embedding).
+  **Stated as found:** at n = 3 and 6 GNN-QMIX is better on return only and is not separable from VDN on the
+  safety metrics; hypothesis (i) is worded accordingly. Stage 2 has no runs: the unrun ablations were taken
+  out of the list and the table (kept as a comment), and the abstract says the stage is not evaluated.
+  **Not done / open:** the 3-nearest VDN numbers of 2026-11-27 are not in the appendix (data only on Nova,
+  S-14); Table "hypotheses" and Fig. architecture (placeholder) untouched; `TODO(authors)` items of
+  2026-11-28 remain except tuning disclosure and conclusion (v). The paper compiled to 23 pages with stand-in
+  fonts (`newtxtext`/`newtxmath` are not installed where this ran): no error, no undefined reference; build
+  with `paper/render.sh` on a machine with the real fonts before submission.
+  Tests: T0 pass before; T0 pass after. T1/T2 not run (no simulator environment in this session; the only
+  code added is the stand-alone figure script, which ran end to end).
+  IDs: G06.3, G06.5, G06.7, G06.9, G05.3, G03.1, D-033, D-034, D-035, GAP-33, GAP-34, GAP-35, Q-17, Q-19, S-14.
+  State: paper, tool, goal-file and record edits uncommitted on `aadit-mbp` (`main` = `c6f434e`); awaiting
+  the author's review and OK to commit.
+  Next: author reviews the PDF; decide stage 2 in the abstract, Table "hypotheses", the architecture figure
+  and the remaining `TODO(authors)` items; then commit and push.
+- **2026-11-30 (3)** · Aadit-Farhan Khan with Claude (Claude Fable 5.2, Claude app) · aadit-mbp · branch `main` ·
+  Author decisions on the open paper items: the choices of entry (2) are approved (unrun ablations out of the
+  results, stage 2 "specified but not evaluated" in the abstract, 3-nearest VDN caveat in words only); the
+  architecture figure is to be drawn from the code; the table of hypothesized outcomes is removed; the
+  remaining `TODO(authors)` comments stay for the authors. Done: `tools/make_paper_figures.py` now also draws
+  `paper/figures/architecture.pdf` (agent: star observation graph with every vehicle in range → attention →
+  `h_i` → `Q_i`; mixer, training only: GAT over `[S_i ‖ h_i]` → per-vehicle weight rows and fixed-size
+  readout → monotonic `Q_tot`; `h_i` enters the mixer without gradient), which replaces the placeholder in
+  `05_methodology`; the hypotheses table and its references are removed from `06_experiments` (the
+  hypotheses paragraph stays). The figure says the mixer is used in training only: at execution each vehicle
+  acts on its own `Q_i` and no mixer runs (D-018), so the mixer's independence of n matters for training one
+  model on several fleet sizes, not for evaluation.
+  Compiled again with stand-in fonts: 23 pages, no error, no undefined reference.
+  Tests: T0 pass before; T0 pass after. T1/T2 not run (as entry (2)).
+  IDs: G05.2, G05.3, G06.9, D-018, D-035, GAP-35, Q-19, S-04.
+  State: all paper, tool, goal-file and record edits uncommitted on `aadit-mbp` (`main` = `c6f434e`).
+  Next: author builds with `paper/render.sh`, reviews, gives the OK to commit, pushes; then resolves the
+  `TODO(authors)` comments.
