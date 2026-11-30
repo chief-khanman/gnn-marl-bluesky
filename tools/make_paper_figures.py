@@ -239,14 +239,12 @@ def architecture(out: Path):
         ax.add_patch(FancyArrowPatch(p0, p1, arrowstyle="-|>", mutation_scale=7, linewidth=0.9, color=color,
                                      linestyle=ls, connectionstyle=f"arc3,rad={rad}", shrinkA=0, shrinkB=0))
 
-    # panel backgrounds
-    ax.add_patch(FancyBboxPatch((1, 41), 128, 32, boxstyle="round,pad=0.2,rounding_size=1.5", linewidth=0,
-                                facecolor=soft))
-    ax.add_patch(FancyBboxPatch((1, 1), 128, 35, boxstyle="round,pad=0.2,rounding_size=1.5", linewidth=0,
+    # one common background for both panels
+    ax.add_patch(FancyBboxPatch((1, 1), 128, 72, boxstyle="round,pad=0.2,rounding_size=1.5", linewidth=0,
                                 facecolor=soft))
     ax.text(3, 70.3, "(a) Agent network: shared by all vehicles, runs on each vehicle's own observation graph",
             fontsize=7, fontweight="bold", color=INK, va="center")
-    ax.text(3, 33.2, "(b) Mixer: used in training only; no layer depends on the number of vehicles $n$",
+    ax.text(3, 2.6, "(b) Mixer: used in training only; no layer depends on the number of vehicles $n$",
             fontsize=7, fontweight="bold", color=INK, va="center")
 
     # (a) observation graph
@@ -274,7 +272,8 @@ def architecture(out: Path):
     arrow((108, 55), (113, 55))
     ax.text(119.5, 66.3, "$Q_i(o_i,\\cdot)$", fontsize=7, color=INK, ha="center")
     arrow((119.5, 59.2), (119.5, 64.6))
-    ax.text(117, 44.6, "execution: $a_i=\\mathrm{argmax}_a\\, Q_i(o_i,a)$", fontsize=6, color=edge, ha="right")
+    # centered above the Combine box (x 88..108, top 61)
+    ax.text(98, 63.4, "execution: $a_i=\\mathrm{argmax}_a\\, Q_i(o_i,a)$", fontsize=6, color=edge, ha="center")
 
     # (b) mixer
     box(3, 18.5, 19.5, 8, "State $\\mathbf{S}$\none row per vehicle", fc="white")

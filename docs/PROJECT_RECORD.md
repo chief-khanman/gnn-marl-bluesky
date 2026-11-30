@@ -844,3 +844,14 @@ touched, then `State:` (branch, last commit, running jobs) and `Next:` (concrete
   State: `main`, committed locally, **not pushed** (7 commits ahead of `origin/main`). Nothing running.
   Next: author reads the PDF and pushes. If the simulator's presentation is citable, add it as the source
   of the A320 stand-in statement.
+- **2026-11-30 (8)** · Aadit-Farhan Khan with Claude Code (Claude Fable 5.2) · aadit-mbp · branch `main` ·
+  Architecture figure (G05.2, G05.3), three layout changes asked for by the author: one common grey
+  background for panels (a) and (b); the "(b) Mixer" label moved below the mixer boxes so the dashed
+  `h_i` line crosses no text; the "execution: ..." line moved above the Combine box and centred on it.
+  Changed `architecture` in `tools/make_paper_figures.py` and regenerated `paper/figures/architecture.pdf`
+  only (other figures and tables not regenerated). No content of the figure changed. Author inspected the
+  rendered paper and approved. Paper renders: 20 pages, no undefined reference.
+  Tests: T0 pass before and after. T1/T2 not run (figure script only; no test covers it).
+  IDs: G05.2, G05.3.
+  State: `main`, committed and pushed to `origin` (see `git log`). Nothing running.
+  Next: unchanged from entry (7).
