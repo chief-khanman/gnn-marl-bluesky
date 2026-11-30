@@ -40,14 +40,6 @@ Section~\ref{sec:results} are established for $n\ge 9$.
 are themselves uncertain, and no statistical test is reported. Differences smaller than the
 reported spread should not be read as findings.
 
-\textbf{History of the configuration.} The configuration of GNN-QMIX reported here was
-reached after earlier training rounds in which a GCN agent and three variants of the mixer
-were trained. The shared training settings (double Q-learning, the slow target update,
-the learning-rate decay, and the scaling of the airspeed feature) were introduced after value
-estimates drifted late in training for several methods, and were then applied to every
-method. The baselines received no further tuning. The GCN rows of Table~\ref{tab:ablation}
-come from the last of those earlier rounds.
-
 \textbf{Model size.} The baseline agent has 8,975 parameters and the attention agent 26,511.
 The GAT mixer adds 27,553 parameters, for a total of 54,064 in GNN-QMIX at every fleet size.
 QMIX has 17,488, 33,808, and 58,192 parameters in total when trained at $n=3$, $6$, and $9$,

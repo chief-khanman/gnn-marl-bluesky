@@ -32,9 +32,10 @@ cooperating agent, and there are no static obstacles.
 (iii) Actions: the learned policy selects among 15 discrete heading and speed changes;
 continuous actions, and the continuous-action baselines they would permit, are not
 considered.
-(iv) Vehicle model: the experiments use a point-mass transport aircraft model at a single
-altitude with a 5~NM separation minimum. The method is motivated by UAS and AAM
-operations, but no UAS dynamics, separation standards, or vertical maneuvers are evaluated.
+(iv) Vehicle model: the experiments use a point-mass transport aircraft model, as a stand-in
+for a large passenger-carrying uncrewed aircraft, at a single low altitude with a 5~NM
+separation minimum. No UAS-specific dynamics, separation standards, or vertical maneuvers
+are evaluated.
 (v) Density: in the original sector no method keeps an episode free of losses of
 separation at $n=50$, so at that density the methods are compared by the rate of losses of
 separation only; training used the original sector alone, and training at constant density

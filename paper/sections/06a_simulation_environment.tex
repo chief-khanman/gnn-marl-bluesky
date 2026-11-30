@@ -22,7 +22,14 @@ initialized with its heading toward that waypoint. All aircraft use BlueSky's po
 performance model of an Airbus A320, are created at the same altitude (350~m) and with
 the same initial calibrated airspeed (150~m/s, about 292~kt), and remain at that altitude,
 so conflicts are resolved in the horizontal plane. The fleet size $n$ is fixed within an
-episode.
+episode. BlueSky-Gym is intended for reinforcement learning research on U-space and UAS
+traffic management tasks as well as on conventional air traffic control~\cite{bluesky-gym},
+and we use it in the former sense: the low altitude places the traffic in the airspace of
+urban air mobility operations, and the A320 model stands in for a large passenger-carrying
+uncrewed aircraft.
+% NOTE: the first half of that sentence is from the BlueSky-Gym paper (abstract: "different ATC
+% and U-Space / Urban Aircraft System Traffic Management (UTM) tasks"). The paper does not
+% mention the A320 or its use as a stand-in for a UAV; that reading is the authors' (D-038).
 % NOTE: measured in the running environment on 2026-11-30 (bs.traf.alt = 350 m, bs.traf.cas =
 % 150 m/s after reset). The env source comments ALTITUDE = 350 as "In FL", but bs.traf.cre()
 % takes SI units, so the aircraft fly at 350 m, not at FL350.
