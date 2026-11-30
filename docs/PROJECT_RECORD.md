@@ -269,7 +269,7 @@ Severity: **H** blocks a core claim or goal · **M** affects an experiment or it
 | GAP-13 | H | Baseline fairness: VDN/IQL and parameter-shared IPPO/MAPPO-with-local-critic *are* n-transferable. The "QMIX/MAPPO not transferable" row may be challenged, and InforMARL/GraphMIX/QMIX-GNN are discussed but not compared against. | G03.1, G03.2, G06.4, G06.9 | **resolved** (D-024, D-027): baselines QMIX, VDN, IQL; VDN and IQL on the fixed k-nearest observation are evaluated zero-shot |
 | GAP-14 | M | Emergence metrics (heading-direction entropy, trajectory MI, deadlock) have no operational definitions yet. | G06.2, G06.8 | deferred (D-025): concepts removed from the paper |
 | GAP-15 | M | C2 needs a defined "end-to-end MARL" comparator and a rule for transitions where no agent is overridden (do they train the Q-net?). | G05.11, G06.7, T2 | half resolved: the end-to-end comparator is GNN-QMIX without the PID layer (D-022). The rule for transitions with no active vehicle is open (PID + GNN-QMIX plan) |
-| GAP-16 | L | Bibliography TODO-VERIFY: `qmix-gnn`, `gnn_marl` (placeholders), GCBF author list, GraphMIX year/venue. | paper | open (authors) |
+| GAP-16 | L | Bibliography TODO-VERIFY: `qmix-gnn`, `gnn_marl` (placeholders), GCBF author list, GraphMIX year/venue. | paper | **resolved** 2026-11-30: every entry checked online, see work log 2026-11-30 (4). Authors to confirm the three entries marked `CHOSEN` (`qmix-gnn`, `gnn_marl`, `iql`) |
 | GAP-17 | L | Missing nomenclature symbols: $L$ (GNN layers), $h^{ij}$, $\alpha$, $d$ readout composition. | G01.1 | open: the paper's nomenclature was rewritten on 2026-11-25; `docs/goals/01_nomenclature.md` still has to follow |
 | GAP-18 | M | "Mission success" per env: `merge` ends for everyone when any aircraft finishes; `sector_cr` truncates when all have left. Per-agent success needs a definition. | G04.2, G06.2 | open → Q-02. No mission-success rate for now; safety metrics per D-028 |
 | GAP-19 | M | Scaling rule for zero-shot tests: does airspace size grow with n (constant density) or stay fixed (rising density)? This changes what "generalization" means. | G06.1, G04.1, D1 | **resolved** (D-029): both rules are evaluated |
@@ -773,3 +773,23 @@ touched, then `State:` (branch, last commit, running jobs) and `Next:` (concrete
   State: all paper, tool, goal-file and record edits uncommitted on `aadit-mbp` (`main` = `c6f434e`).
   Next: author builds with `paper/render.sh`, reviews, gives the OK to commit, pushes; then resolves the
   `TODO(authors)` comments.
+- **2026-11-30 (4)** · Aadit-Farhan Khan with Claude Code (Claude Opus 5.5) · aadit-mbp · branch `main` ·
+  GAP-16: checked every entry of `paper/references.bib` online (PMLR, NeurIPS, ICLR and AAMAS proceedings
+  pages, Crossref, arXiv API, publisher pages; no detail taken from memory, S-15). Each entry now has a DOI or
+  URL and a comment naming its source; all 27 links returned HTTP 200. Corrected: UPDeT year 2020 → 2021
+  (ICLR 2021); BlueSky-Gym fourth author "Moec, A." → "Mo\"ec, A. A. G." and venue 14th SESAR Innovation Days;
+  PettingZoo author order and list (13 authors, as on the NeurIPS page); VDN and DQN author lists completed
+  (no "others"); Watkins issue 3 → 3--4; TransfQMix pages 1679--1687 added; GraphMIX stays an arXiv preprint
+  (no peer-reviewed version found), year 2020; CleanMARL year 2026 (pinned commit date). Removed unverified
+  details: PettingZoo pages and VDN volume (not on the publisher pages). Added PMLR volume/pages for QMIX,
+  InforMARL, GCBF, QTRAN; DOIs for MAPPO, Mnih, Kraemer, COMA, Dec-POMDP book. Filled the placeholders:
+  `gcn` (Kipf and Welling, ICLR 2017), `gat` (Veli\v{c}kovi\'c et al., ICLR 2018), and, as the checker's
+  choice for the authors to confirm (`% CHOSEN` in the file): `qmix-gnn` (Zhao, Chen, Zhang, Applied
+  Sciences 15(7) 3794, 2025, the MDPI paper named in D-024), `gnn_marl` (DGN, the example the placeholder
+  gave), `iql` (Tan, ICML 1993). Added an uncited `gatv2` entry (Brody et al., ICLR 2022) for the TODO in
+  `05_methodology.tex`. No paper section was changed. Paper renders: 22 pages, no undefined citation; BibTeX
+  now warns only about empty `pages` in 10 entries (conference papers without page numbers).
+  Tests: T0 pass before and after. T1/T2 not run (no code changed).
+  IDs: GAP-16, D-024, S-15.
+  State: `paper/references.bib` and this record uncommitted on `aadit-mbp`. Nothing running.
+  Next: authors confirm the three `CHOSEN` entries and whether to cite `gatv2` at the GATv2 TODO; commit.

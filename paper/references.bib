@@ -1,133 +1,175 @@
-% Keys match the \cite{} calls in the extended abstract.
-% Entries marked TODO-VERIFY must be checked against the publisher page before submission.
+% Keys match the \cite{} calls in the paper.
+% Every entry below was checked online on 2026-11-30 against the source named in its comment
+% (publisher page, PMLR / NeurIPS / ICLR / AAMAS proceedings, Crossref, or the arXiv record).
+% Each entry carries a DOI or a URL so the reference can be opened. Entries whose choice of
+% paper was made by the checker, not by the authors, say so in a "% CHOSEN" comment.
 
+% PMLR page proceedings.mlr.press/v80/rashid18a; arXiv 1803.11485 (author list)
 @inproceedings{qmix,
   author    = {Rashid, Tabish and Samvelyan, Mikayel and de Witt, Christian Schroeder and Farquhar, Gregory and Foerster, Jakob and Whiteson, Shimon},
   title     = {{QMIX}: Monotonic Value Function Factorisation for Deep Multi-Agent Reinforcement Learning},
   booktitle = {Proceedings of the 35th International Conference on Machine Learning (ICML)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {80},
+  pages     = {4295--4304},
   year      = {2018},
-  note      = {arXiv:1803.11485}
+  url       = {https://proceedings.mlr.press/v80/rashid18a.html}
 }
 
+% NeurIPS proceedings page (Datasets and Benchmarks track); pages and DOI from Crossref
 @inproceedings{mappo,
   author    = {Yu, Chao and Velu, Akash and Vinitsky, Eugene and Gao, Jiaxuan and Wang, Yu and Bayen, Alexandre and Wu, Yi},
   title     = {The Surprising Effectiveness of {PPO} in Cooperative Multi-Agent Games},
-  booktitle = {Advances in Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track},
+  booktitle = {Advances in Neural Information Processing Systems 35 (NeurIPS 2022), Datasets and Benchmarks Track},
+  pages     = {24611--24624},
   year      = {2022},
-  note      = {arXiv:2103.01955}
+  doi       = {10.52202/068431-1787}
 }
 
+% PMLR page proceedings.mlr.press/v202/nayak23a
 @inproceedings{nayak2023scalable,
   author    = {Nayak, Siddharth and Choi, Kenneth and Ding, Wenqi and Dolan, Sydney and Gopalakrishnan, Karthik and Balakrishnan, Hamsa},
   title     = {Scalable Multi-Agent Reinforcement Learning through Intelligent Information Aggregation},
   booktitle = {Proceedings of the 40th International Conference on Machine Learning (ICML)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {202},
+  pages     = {25817--25833},
   year      = {2023},
-  note      = {arXiv:2211.02127}
+  url       = {https://proceedings.mlr.press/v202/nayak23a.html}
 }
 
+% arXiv 2010.04740 (v1 2020-10-09, v2 2021-02-10). No peer-reviewed version found; DBLP lists it
+% as CoRR 2020. The key says 2021 but is only a label.
 @misc{naderializadeh2021graphconvolutionalvaluedecomposition,
   author = {Naderializadeh, Navid and Hung, Fan H. and Soleyman, Sean and Khosla, Deepak},
   title  = {Graph Convolutional Value Decomposition in Multi-Agent Reinforcement Learning},
   year   = {2020},
-  note   = {arXiv:2010.04740. TODO-VERIFY year/venue used in your citation}
+  note   = {arXiv preprint arXiv:2010.04740},
+  url    = {https://arxiv.org/abs/2010.04740}
 }
 
+% PMLR page proceedings.mlr.press/v229/zhang23h (author list confirmed)
 @inproceedings{gcbf,
   author    = {Zhang, Songyuan and Garg, Kunal and Fan, Chuchu},
-  title     = {Neural Graph Control Barrier Functions Guided Distributed Collision-Avoidance Multi-Agent Control},
-  booktitle = {Conference on Robot Learning (CoRL)},
+  title     = {Neural Graph Control Barrier Functions Guided Distributed Collision-avoidance Multi-agent Control},
+  booktitle = {Proceedings of the 7th Conference on Robot Learning (CoRL)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {229},
+  pages     = {2373--2392},
   year      = {2023},
-  note      = {TODO-VERIFY author list}
+  url       = {https://proceedings.mlr.press/v229/zhang23h.html}
 }
 
-@misc{qmix-gnn,
-  title = {TODO-VERIFY: QMIX-GNN (GAT-enriched observations into the QMIX mixer)},
-  note  = {Fill in the exact paper the abstract refers to}
+% Publisher page mdpi.com/2076-3417/15/7/3794. CHOSEN: the record (D-024) names "QMIX-GNN (MDPI)";
+% this is the MDPI paper of that name. It runs a GAT over a k-nearest-neighbour graph and feeds a
+% team-level vector to the agents and to the QMIX mixer. Authors: confirm it is the paper meant.
+@article{qmix-gnn,
+  author  = {Zhao, Taiyin and Chen, Tian and Zhang, Bing},
+  title   = {{QMIX-GNN}: A Graph Neural Network-Based Heterogeneous Multi-Agent Reinforcement Learning Model for Improved Collaboration and Decision-Making},
+  journal = {Applied Sciences},
+  volume  = {15},
+  number  = {7},
+  pages   = {3794},
+  year    = {2025},
+  doi     = {10.3390/app15073794}
 }
 
-@misc{gnn_marl,
-  title = {TODO-VERIFY: graph-based MARL reference (e.g., DGN, Jiang et al., ICLR 2020)},
-  note  = {Fill in the exact paper the abstract refers to}
+% arXiv 1810.09202 ("ICLR'20"); ICLR 2020 poster page. CHOSEN: DGN is the example the earlier
+% placeholder named ("e.g., DGN, Jiang et al., ICLR 2020"). Authors: confirm.
+@inproceedings{gnn_marl,
+  author    = {Jiang, Jiechuan and Dun, Chen and Huang, Tiejun and Lu, Zongqing},
+  title     = {Graph Convolutional Reinforcement Learning},
+  booktitle = {8th International Conference on Learning Representations (ICLR 2020)},
+  year      = {2020},
+  url       = {https://arxiv.org/abs/1810.09202}
 }
 
+% TU Delft repository record uuid:d1131a90-f0ea-4489-a217-ad29987689a1; ICRAT 2016, Philadelphia
 @inproceedings{bluesky,
   author    = {Hoekstra, Jacco M. and Ellerbroek, Joost},
   title     = {{BlueSky} {ATC} Simulator Project: an Open Data and Open Source Approach},
   booktitle = {Proceedings of the 7th International Conference on Research in Air Transportation (ICRAT)},
-  year      = {2016}
+  address   = {Philadelphia, PA, USA},
+  year      = {2016},
+  url       = {https://repository.tudelft.nl/record/uuid:d1131a90-f0ea-4489-a217-ad29987689a1}
 }
 
+% TU Delft research portal; SESAR JU paper PDF (SIDs 2024 paper 021). Fixed: 4th author is Mo\"ec, A. A. G.
 @inproceedings{bluesky-gym,
-  author    = {Groot, D. J. and Leto, G. and Vlaskin, A. and Moec, A. and Ellerbroek, J.},
+  author    = {Groot, D. J. and Leto, G. and Vlaskin, A. and Mo{\"e}c, A. A. G. and Ellerbroek, J.},
   title     = {{BlueSky-Gym}: Reinforcement Learning Environments for Air Traffic Applications},
-  booktitle = {SESAR Innovation Days},
-  year      = {2024}
+  booktitle = {Proceedings of the 14th SESAR Innovation Days},
+  address   = {Rome, Italy},
+  year      = {2024},
+  url       = {https://research.tudelft.nl/en/publications/bluesky-gym-reinforcement-learning-environments-for-air-traffic-a/}
 }
 
+% GitHub repository AmineAndam04/cleanmarl (MIT licence); pinned commit 5cf837e dated 2026-09-01.
 @misc{cleanmarl,
-  author = {Andam, Amine},
-  title  = {{CleanMARL}: Single-File Implementations of Deep Multi-Agent Reinforcement Learning},
-  howpublished = {\url{https://github.com/AmineAndam04/cleanmarl}},
-  note   = {Commit 5cf837e}
+  author       = {Andam, Amine},
+  title        = {{CleanMARL}: Single-File Implementations of Deep Multi-Agent Reinforcement Learning},
+  howpublished = {GitHub repository},
+  year         = {2026},
+  note         = {Commit 5cf837e},
+  url          = {https://github.com/AmineAndam04/cleanmarl}
 }
 
-% ---------------------------------------------------------------------------------------
-% Entries added 2026-11-25 for the full paper.
-% Source of every detail in the block below: arXiv:2301.05334v1 (TransfQMix). The transfqmix
-% entry is taken from that paper's first page; the others are transcribed from its reference
-% list (reference number given in each note). Verify against the publisher pages before
-% submission; page numbers and venue strings are as printed in that list.
-% ---------------------------------------------------------------------------------------
-
+% Crossref (pages 1679--1687); arXiv 2301.05334 ("Accepted at AAMAS 2023")
 @inproceedings{transfqmix,
   author    = {Gallici, Matteo and Martin, Mario and Masmitja, Ivan},
   title     = {{TransfQMix}: Transformers for Leveraging the Graph Structure of Multi-Agent Reinforcement Learning Problems},
   booktitle = {Proceedings of the 22nd International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2023)},
   address   = {London, United Kingdom},
+  pages     = {1679--1687},
   year      = {2023},
-  note      = {Preprint, arXiv:2301.05334v1. Details from the preprint's first page; page numbers of the proceedings version not known}
+  url       = {https://arxiv.org/abs/2301.05334}
 }
 
+% Crossref (full author list, pages); IFAAMAS proceedings PDF
 @inproceedings{vdn,
-  author    = {Sunehag, Peter and Lever, Guy and Gruslys, Audrunas and Czarnecki, Wojciech Marian and Zambaldi, Vinicius and Jaderberg, Max and Lanctot, Marc and Sonnerat, Nicolas and Leibo, Joel Z. and Tuyls, Karl and others},
+  author    = {Sunehag, Peter and Lever, Guy and Gruslys, Audrunas and Czarnecki, Wojciech Marian and Zambaldi, Vinicius and Jaderberg, Max and Lanctot, Marc and Sonnerat, Nicolas and Leibo, Joel Z. and Tuyls, Karl and Graepel, Thore},
   title     = {Value-Decomposition Networks For Cooperative Multi-Agent Learning Based On Team Reward},
   booktitle = {Proceedings of the 17th International Conference on Autonomous Agents and MultiAgent Systems (AAMAS 2018)},
-  volume    = {3},
   pages     = {2085--2087},
   year      = {2018},
-  note      = {From TransfQMix ref. [21]; author list truncated there with ``et al.''}
+  url       = {https://ifaamas.org/Proceedings/aamas2018/pdfs/p2085.pdf}
 }
 
+% Crossref (Springer book DOI)
 @book{decpomdp,
   author    = {Oliehoek, Frans A. and Amato, Christopher},
   title     = {A Concise Introduction to Decentralized {POMDPs}},
+  series    = {SpringerBriefs in Intelligent Systems},
   publisher = {Springer},
   year      = {2016},
-  note      = {From TransfQMix ref. [13]}
+  doi       = {10.1007/978-3-319-28929-8}
 }
 
+% Crossref. Fixed: issue is 3--4
 @article{watkins1992,
   author  = {Watkins, Christopher J. C. H. and Dayan, Peter},
   title   = {Q-learning},
   journal = {Machine Learning},
   volume  = {8},
-  number  = {3},
+  number  = {3--4},
   pages   = {279--292},
   year    = {1992},
-  note    = {From TransfQMix ref. [28]}
+  doi     = {10.1007/BF00992698}
 }
 
+% Crossref (full author list)
 @article{mnih2015,
-  author  = {Mnih, Volodymyr and Kavukcuoglu, Koray and Silver, David and Rusu, Andrei A. and Veness, Joel and Bellemare, Marc G. and Graves, Alex and Riedmiller, Martin and Fidjeland, Andreas K. and Ostrovski, Georg and others},
+  author  = {Mnih, Volodymyr and Kavukcuoglu, Koray and Silver, David and Rusu, Andrei A. and Veness, Joel and Bellemare, Marc G. and Graves, Alex and Riedmiller, Martin and Fidjeland, Andreas K. and Ostrovski, Georg and Petersen, Stig and Beattie, Charles and Sadik, Amir and Antonoglou, Ioannis and King, Helen and Kumaran, Dharshan and Wierstra, Daan and Legg, Shane and Hassabis, Demis},
   title   = {Human-level control through deep reinforcement learning},
   journal = {Nature},
   volume  = {518},
   number  = {7540},
   pages   = {529--533},
   year    = {2015},
-  note    = {From TransfQMix ref. [12]; author list truncated there with ``et al.''}
+  doi     = {10.1038/nature14236}
 }
 
+% Crossref
 @article{kraemer2016,
   author  = {Kraemer, Landon and Banerjee, Bikramjit},
   title   = {Multi-agent reinforcement learning as a rehearsal for decentralized planning},
@@ -135,88 +177,115 @@
   volume  = {190},
   pages   = {82--94},
   year    = {2016},
-  note    = {From TransfQMix ref. [7]}
+  doi     = {10.1016/j.neucom.2016.01.031}
 }
 
+% Crossref; arXiv 1705.08926
 @inproceedings{foerster2018coma,
   author    = {Foerster, Jakob and Farquhar, Gregory and Afouras, Triantafyllos and Nardelli, Nantas and Whiteson, Shimon},
-  title     = {Counterfactual multi-agent policy gradients},
+  title     = {Counterfactual Multi-Agent Policy Gradients},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
   volume    = {32},
   year      = {2018},
-  note      = {From TransfQMix ref. [4]}
+  doi       = {10.1609/aaai.v32i1.11794}
 }
 
-@article{vaswani2017,
-  author  = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, {\L}ukasz and Polosukhin, Illia},
-  title   = {Attention is all you need},
-  journal = {Advances in Neural Information Processing Systems},
-  volume  = {30},
-  year    = {2017},
-  note    = {From TransfQMix ref. [24]}
+% NeurIPS proceedings page (authors, volume). Page numbers differ between secondary sources and
+% are not on the proceedings page, so none are given.
+@inproceedings{vaswani2017,
+  author    = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, {\L}ukasz and Polosukhin, Illia},
+  title     = {Attention is All you Need},
+  booktitle = {Advances in Neural Information Processing Systems 30 (NIPS 2017)},
+  year      = {2017},
+  url       = {https://proceedings.neurips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html}
 }
 
+% ICLR 2021 virtual site (spotlight); arXiv 2101.08001. Fixed: year 2021 (was 2020)
 @inproceedings{updet,
   author    = {Hu, Siyi and Zhu, Fengda and Chang, Xiaojun and Liang, Xiaodan},
   title     = {{UPDeT}: Universal Multi-agent {RL} via Policy Decoupling with Transformers},
-  booktitle = {International Conference on Learning Representations},
-  year      = {2020},
-  note      = {From TransfQMix ref. [5]; year as printed there}
+  booktitle = {9th International Conference on Learning Representations (ICLR 2021)},
+  year      = {2021},
+  url       = {https://arxiv.org/abs/2101.08001}
 }
 
+% PMLR v97 (son19a); arXiv 1905.05408 ("Accepted to ICML 2019")
 @inproceedings{qtran,
   author    = {Son, Kyunghwan and Kim, Daewoo and Kang, Wan Ju and Hostallero, David Earl and Yi, Yung},
-  title     = {{QTRAN}: Learning to factorize with transformation for cooperative multi-agent reinforcement learning},
-  booktitle = {International Conference on Machine Learning},
-  publisher = {PMLR},
+  title     = {{QTRAN}: Learning to Factorize with Transformation for Cooperative Multi-Agent Reinforcement Learning},
+  booktitle = {Proceedings of the 36th International Conference on Machine Learning (ICML)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {97},
   pages     = {5887--5896},
   year      = {2019},
-  note      = {From TransfQMix ref. [20]}
+  url       = {https://proceedings.mlr.press/v97/son19a.html}
 }
 
+% ICLR 2021 virtual site; arXiv 2008.01062
 @inproceedings{qplex,
   author    = {Wang, Jianhao and Ren, Zhizhou and Liu, Terry and Yu, Yang and Zhang, Chongjie},
   title     = {{QPLEX}: Duplex Dueling Multi-Agent {Q}-Learning},
   booktitle = {9th International Conference on Learning Representations (ICLR 2021)},
   year      = {2021},
-  note      = {From TransfQMix ref. [26]}
+  url       = {https://arxiv.org/abs/2008.01062}
 }
 
+% Crossref (4 authors, pages); arXiv 1906.01202 is an earlier 3-author version
 @inproceedings{agarwal2020,
   author    = {Agarwal, Akshat and Kumar, Sumit and Sycara, Katia and Lewis, Michael},
   title     = {Learning Transferable Cooperative Behavior in Multi-Agent Teams},
-  booktitle = {Proceedings of the 19th International Conference on Autonomous Agents and MultiAgent Systems (AAMAS '20)},
+  booktitle = {Proceedings of the 19th International Conference on Autonomous Agents and MultiAgent Systems (AAMAS 2020)},
   pages     = {1741--1743},
   year      = {2020},
-  note      = {From TransfQMix ref. [1]}
+  url       = {https://arxiv.org/abs/1906.01202}
 }
 
-@article{pettingzoo,
-  author  = {Terry, J. and Black, Benjamin and Grammel, Nathaniel and Jayakumar, Mario and Hari, Ananth and Sullivan, Ryan and Santos, Luis S. and Dieffendahl, Clemens and Horsch, Caroline and Perez-Vicente, Rodrigo and others},
-  title   = {{PettingZoo}: Gym for multi-agent reinforcement learning},
-  journal = {Advances in Neural Information Processing Systems},
-  volume  = {34},
-  pages   = {15032--15043},
-  year    = {2021},
-  note    = {From TransfQMix ref. [22]; author list truncated there with ``et al.''}
+% NeurIPS proceedings page (13 authors in this order). Fixed: author order. Page numbers are not
+% on the proceedings page, so none are given.
+@inproceedings{pettingzoo,
+  author    = {Terry, J. K. and Black, Benjamin and Grammel, Nathaniel and Jayakumar, Mario and Hari, Ananth and Sullivan, Ryan and Santos, Luis S. and Dieffendahl, Clemens and Horsch, Caroline and Perez-Vicente, Rodrigo and Williams, Niall and Lokesh, Yashas and Ravi, Praveen},
+  title     = {{PettingZoo}: Gym for Multi-Agent Reinforcement Learning},
+  booktitle = {Advances in Neural Information Processing Systems 34 (NeurIPS 2021)},
+  year      = {2021},
+  url       = {https://proceedings.neurips.cc/paper/2021/hash/803f7c4c3ff61b71be53a0c803bfb57f-Abstract.html}
 }
 
-% ---------------------------------------------------------------------------------------
-% Placeholders: not present in any source readable on this machine. Do NOT fill from memory;
-% check the publisher page.
-% ---------------------------------------------------------------------------------------
-
-@misc{gcn,
-  title = {TODO-VERIFY: graph convolutional network (GCN) reference for the symmetric-normalized graph convolution layer},
-  note  = {Fill in authors, title, venue and year of the paper that introduced this graph convolutional layer}
+% arXiv 1609.02907 ("Published as a conference paper at ICLR 2017"). The symmetric-normalized
+% graph convolution of Section 3 is the layer of this paper.
+@inproceedings{gcn,
+  author    = {Kipf, Thomas N. and Welling, Max},
+  title     = {Semi-Supervised Classification with Graph Convolutional Networks},
+  booktitle = {5th International Conference on Learning Representations (ICLR 2017)},
+  year      = {2017},
+  url       = {https://arxiv.org/abs/1609.02907}
 }
 
-@misc{gat,
-  title = {TODO-VERIFY: graph attention network (GAT) reference},
-  note  = {Fill in authors, title, venue and year (the implementation comment in algorithms/gnn\_qmix/networks.py names the ``Velickovic et al. form'')}
+% arXiv 1710.10903 ("To appear at ICLR 2018"); named in algorithms/gnn_qmix/networks.py
+@inproceedings{gat,
+  author    = {Veli{\v{c}}kovi{\'c}, Petar and Cucurull, Guillem and Casanova, Arantxa and Romero, Adriana and Li{\`o}, Pietro and Bengio, Yoshua},
+  title     = {Graph Attention Networks},
+  booktitle = {6th International Conference on Learning Representations (ICLR 2018)},
+  year      = {2018},
+  url       = {https://arxiv.org/abs/1710.10903}
 }
 
-@misc{iql,
-  title = {TODO-VERIFY: independent Q-learning (IQL) reference},
-  note  = {Fill in authors, title, venue and year of the independent Q-learning reference the authors want to cite, and of its deep-RL variant if cited separately}
+% arXiv 2105.14491 ("Published in ICLR 2022"). Not cited yet: for the TODO at the GATv2 score in
+% sections/05_methodology.tex.
+@inproceedings{gatv2,
+  author    = {Brody, Shaked and Alon, Uri and Yahav, Eran},
+  title     = {How Attentive are Graph Attention Networks?},
+  booktitle = {10th International Conference on Learning Representations (ICLR 2022)},
+  year      = {2022},
+  url       = {https://arxiv.org/abs/2105.14491}
+}
+
+% Crossref (Machine Learning Proceedings 1993). CHOSEN: the original independent-learner paper;
+% authors may also want the deep-RL variant (Tampuu et al., arXiv 1511.08779).
+@inproceedings{iql,
+  author    = {Tan, Ming},
+  title     = {Multi-Agent Reinforcement Learning: Independent vs. Cooperative Agents},
+  booktitle = {Proceedings of the Tenth International Conference on Machine Learning (ICML)},
+  pages     = {330--337},
+  year      = {1993},
+  doi       = {10.1016/B978-1-55860-307-3.50049-6}
 }
