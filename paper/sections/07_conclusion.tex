@@ -27,21 +27,14 @@ elements of the original problem statement. (i) Communication: there is no broad
 channel, no communication latency, and no recurrent belief state; each vehicle acts on its
 current sensor data only, and the characterization of performance against latency is
 future work.
-% TODO(authors): deferred per decision 2026-11-25 (GAP-07/GAP-09/GAP-12) -- latency \delta,
-% broadcast channel, GRU belief, and theoretical claim 3.
 (ii) Non-cooperative traffic and obstacles: every aircraft in the experiments is a
 cooperating agent, and there are no static obstacles.
-% TODO(authors): deferred per decision 2026-11-25 (GAP-07/GAP-09/GAP-12) -- intruders and
-% static obstacles.
 (iii) Actions: the learned policy selects among 15 discrete heading and speed changes;
 continuous actions, and the continuous-action baselines they would permit, are not
 considered.
-% TODO(authors): deferred per decision 2026-11-25 (GAP-07/GAP-09/GAP-12) -- continuous
-% actions, MAPPO and GCBF baselines.
 (iv) Vehicle model: the experiments use a point-mass transport aircraft model at a single
-flight level with a 5~NM separation minimum. The method is motivated by UAS and AAM
+altitude with a 5~NM separation minimum. The method is motivated by UAS and AAM
 operations, but no UAS dynamics, separation standards, or vertical maneuvers are evaluated.
-% TODO(authors): confirm UAS vs ATM framing (Q-01).
 (v) Density: in the original sector no method keeps an episode free of losses of
 separation at $n=50$, so at that density the methods are compared by the rate of losses of
 separation only; training used the original sector alone, and training at constant density
@@ -50,8 +43,5 @@ are listed in the appendix. (vi) Safety: the method does
 not provide a formal safety certificate. A possible extension is to combine the learned
 policy with certificate-based control, for example a control barrier function condition
 such as that of GCBF~\cite{gcbf}.
-% TODO(authors): confirm this future-work sentence. It replaces the safety-score / CBF-threshold
-% extension, which was tied to the switching rule of the hybrid controller (removed 2026-11-30).
 (vii) Metrics: a per-vehicle mission-success metric is not defined for this environment and
 is not reported.
-% TODO(authors): mission-success definition (GAP-18).

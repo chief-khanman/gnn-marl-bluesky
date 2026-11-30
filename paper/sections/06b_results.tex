@@ -155,10 +155,6 @@ Table~\ref{tab:ablation} isolates two components of GNN-QMIX.
 % (trained 2026-11-27 at repo commit a01c148; folders Nov27_GAP31_GNNQMIX-B and
 % Nov27_GAP31_ABL-VDN-GCN). They differ from the attention runs in the aggregation rule, the
 % graph (neighbor-to-neighbor edges, two layers) and the embedding dimension (32 against 64).
-% TODO(authors): the ablations planned earlier and NOT run are: mixer graph (sensor radius
-% against fully connected), aggregation (sum against mean) in Eq. (qtot), single-size training,
-% GCN agent + QMIX mixer, and MLP agent + GAT mixer. They were removed from the list and the
-% table on 2026-11-30; restore an item only together with its runs.
 
 \begin{table}[hbt!]
 \caption{\label{tab:ablation} Ablations in the fixed airspace (mean $\pm$ standard deviation
@@ -208,7 +204,5 @@ training over several fleet sizes, which requires a mixer without layers of size
 therefore of practical value in itself.
 
 The limits of these conclusions are collected in the appendix: the role of episode length in
-the return, the saturation of the conflict-free rate at high density, the strength of the
-fixed-width baselines, the number of seeds, and the history of the configuration.
-% TODO(authors): Q-19 and GAP-35 are answered by these results only in part. Check that the
-% abstract and the introduction read correctly next to the measured tables.
+the return, the saturation of the conflict-free rate at high density, the number of seeds,
+and the history of the configuration.

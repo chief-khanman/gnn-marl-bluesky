@@ -19,9 +19,13 @@ under the policy being evaluated. Each aircraft is
 assigned its own exit waypoint: a point is sampled on the sector boundary and moved outward
 along the ray from the sector center to ten times its distance, and the aircraft is
 initialized with its heading toward that waypoint. All aircraft use BlueSky's point-mass
-performance model of an Airbus A320, are created at the same flight level (FL350) and with
-the same initial speed, and remain at that level, so conflicts are resolved in the
-horizontal plane. The fleet size $n$ is fixed within an episode.
+performance model of an Airbus A320, are created at the same altitude (350~m) and with
+the same initial calibrated airspeed (150~m/s, about 292~kt), and remain at that altitude,
+so conflicts are resolved in the horizontal plane. The fleet size $n$ is fixed within an
+episode.
+% NOTE: measured in the running environment on 2026-11-30 (bs.traf.alt = 350 m, bs.traf.cas =
+% 150 m/s after reset). The env source comments ALTITUDE = 350 as "In FL", but bs.traf.cre()
+% takes SI units, so the aircraft fly at 350 m, not at FL350.
 
 \textbf{Airspace scaling.} We use two rules for the sector size. In the \emph{fixed} airspace
 the sector area range is the original one for every $n$, so the traffic density grows in
@@ -31,23 +35,16 @@ equals that of the fixed airspace at $n=9$ for every $n$. Training uses the fixe
 the zero-shot evaluation is run in both (Section~\ref{subsec:protocol}). The two rules
 separate two effects that the fixed airspace confounds: more vehicles, and more vehicles per
 unit area.
-% TODO(authors): verify altitude and speed units. The source defines ALTITUDE = 350 ("In FL")
-% and AC_SPD = 150 and passes both directly to bs.traf.cre(); whether that call interprets
-% them as FL/kt or m/(m/s) should be checked before the paper states an initial speed value.
-% TODO(authors): deferred per decision 2026-11-25 (GAP-07/GAP-09/GAP-12) -- no static obstacles
-% and no non-cooperative intruders are present; all aircraft are cooperating agents.
 
 \textbf{Actions.} The environment applies an action as a change of the current heading and
 of the current speed and sends the result to the simulator as BlueSky \texttt{HDG} and
 \texttt{SPD} commands. The learned policy uses 15 discrete actions, the product of five
 heading changes, $\{-22.5^\circ,\,-11.25^\circ,\,0^\circ,\,+11.25^\circ,\,+22.5^\circ\}$, and
-three speed changes, $\{-\Delta v,\,0,\,+\Delta v\}$, where $\Delta v$ is the environment's
-speed increment. One control step applies the commands and advances the simulation by five
-steps of 1~s, that is, 5~s of simulated time.
-% TODO(authors): state the value and unit of \Delta v. The source sets D_VELOCITY = 20/3 with
-% the comment "kts", but adds it to bs.traf.cas before multiplying by the m/s-to-kt factor.
-% TODO(authors): deferred per decision 2026-11-25 (GAP-07/GAP-09/GAP-12) -- continuous actions
-% and thrust/pitch/roll/yaw-rate (six-degree-of-freedom) control are not used.
+three speed changes, $\{-\Delta v,\,0,\,+\Delta v\}$ of the calibrated airspeed, with
+$\Delta v = 6.67$~m/s (about 13~kt). One control step applies the commands and advances the
+simulation by five steps of 1~s, that is, 5~s of simulated time.
+% NOTE: measured in the running environment on 2026-11-30 (selected speed minus current CAS =
+% +-6.67 m/s). The env source comments D_VELOCITY = 20/3 as "kts" but adds it to the CAS in m/s.
 
 \textbf{Observations and state.} The quantities of Section~\ref{subsec:entities} are computed
 from the simulator's aircraft positions and ground-velocity components. Relative positions

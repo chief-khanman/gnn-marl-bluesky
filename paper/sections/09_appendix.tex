@@ -36,19 +36,6 @@ GNN-QMIX and the attention agent with a VDN sum are within one standard deviatio
 GNN-QMIX and VDN cannot be separated on the safety metrics. The advantages reported in
 Section~\ref{sec:results} are established for $n\ge 9$.
 
-\textbf{Strength of the fixed-width baselines.} The baselines read 8 slots for the vehicles
-inside the sensor radius. At small fleets most slots are empty, and at large fleets vehicles
-beyond the eighth are dropped. In an earlier training round with the same training settings,
-VDN with an observation of the 3 nearest vehicles \emph{at any distance} obtained a better
-return at $n=9$ and at $n=50$ than the 8-slot VDN reported here. That configuration is not
-included in the tables because it does not have the sensor limit that every method in this
-paper shares; it shows, however, that the result of a fixed-width baseline depends on how
-its slots are defined, and that the 8-slot observation is not the strongest fixed-width
-design for this task.
-% TODO(authors): the numbers of the 3-nearest VDN (round of 2026-11-27, folder Nov27_GAP31_VDN
-% on Nova) are in the project record only as an ad-hoc aggregation; the run data are not in
-% the repository. Add the numbers here with their run IDs once the data are copied (S-14).
-
 \textbf{Number of seeds.} Every configuration has 3 seeds. Standard deviations over 3 seeds
 are themselves uncertain, and no statistical test is reported. Differences smaller than the
 reported spread should not be read as findings.

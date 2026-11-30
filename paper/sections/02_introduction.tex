@@ -1,14 +1,10 @@
 \section{Introduction}
 \label{sec:intro}
-% TODO(authors): confirm UAS vs ATM framing (Q-01). The motivation below is unchanged (UAS/AAM);
-% the experiments use BlueSky transport aircraft and the text says so explicitly.
 \lettrine{C}{ollision} avoidance among uncrewed aircraft systems (UAS) is a central problem
 for the safe scaling of low-altitude airspace operations, including package delivery,
 infrastructure inspection, and emerging UAS traffic management concepts. As operational
 density increases, a fleet of cooperating vehicles must keep its members separated from one
 another while each vehicle still completes its own mission.
-% TODO(authors): deferred per decision 2026-11-25 (GAP-07/GAP-09/GAP-12) -- the original
-% sentence also listed separation from static obstacles and non-cooperative intruders.
 Advanced Air Mobility (AAM) operations impose a further constraint: the number of vehicles
 sharing an airspace volume at any moment is not fixed at design time. Vehicles rotate out
 for battery swaps, return to base for maintenance, are added as demand increases, or are
@@ -71,9 +67,6 @@ every vehicle at every control step.
       mixing weight row that is generated separately for each agent from that agent's node
       embedding, and fixed-size mean and max readouts for the remaining mixing terms. The
       claim is stated and justified as Propositions~1 and~2 in Section~\ref{subsec:properties}.
-% TODO(authors): deferred per decision 2026-11-25 (GAP-07/GAP-09/GAP-12) -- the theoretical claim
-% on graceful degradation of coordination quality with communication latency \delta (mutual
-% information bound) was removed with the latency model. Restore here when GAP-07 is resumed.
 % NOTE: the "hybrid decomposition" claim was removed with the PID stage (author decision 2026-11-30).
 
 \textbf{Contributions.}
@@ -91,9 +84,6 @@ every vehicle at every control step.
       sensor as the proposed method, and separation metrics
       that are comparable across fleet sizes (Section~\ref{sec:setup}).
 \end{enumerate}
-% TODO(results): add one contribution item (or one closing paragraph) summarizing the measured
-% outcome once Section~\ref{sec:results} is filled from summary_training.csv and
-% summary_zero_shot.csv.
 % NOTE: constructions of the extended abstract that are no longer in scope and were removed
 % from this list: (a) GNN + GRU modeling of the broadcast channel (deferred per decision
 % 2026-11-25, GAP-07/GAP-09/GAP-12); (b) the hybrid PID + GNN-QMIX controller and everything

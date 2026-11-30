@@ -8,9 +8,6 @@ command and a speed command. Two vehicles $i$ and $j$ are in loss of separation 
 control step when their horizontal distance satisfies $d_{ij} < d_{\text{sep}}$, with
 $d_{\text{sep}} = 5$~NM. Each vehicle must fly toward its waypoint while the fleet avoids
 losses of separation.
-% TODO(authors): deferred per decision 2026-11-25 (GAP-07/GAP-09/GAP-12) -- the extended
-% abstract's problem also contained static obstacles and m non-cooperative intruders with
-% unknown trajectories. They are not part of the present formulation.
 
 The problem is a Dec-POMDP as defined in Section~\ref{subsec:decpomdp}. The state $s$
 contains the position, velocity, and waypoint-tracking error of every vehicle. Vehicle $i$
@@ -26,10 +23,6 @@ r = \frac{1}{n}\sum_{i=1}^{n} r_i .
 \end{equation}
 The mean is used instead of the sum so that the scale of the return does not grow with the
 fleet size. The number of vehicles is constant within an episode.
-% TODO(authors): mission-success definition (GAP-18). The extended abstract's objective named
-% a mission-completion rate and path length/time terms. The environment used here has no
-% per-vehicle completion event, so the objective is stated through the reward above and the
-% evaluation uses the conflict-free episode rate and the LoS rate as primary metrics.
 
 \subsection{Generalization Across Fleet Size}
 \label{subsec:generalization}
@@ -48,8 +41,3 @@ networks meet neither requirement (Section~\ref{subsec:monotonic}).
 \label{subsec:communication}
 Execution uses no communication between vehicles: each vehicle acts on what its own sensor
 measures inside $r_{\text{detect}}$.
-% TODO(authors): deferred per decision 2026-11-25 (GAP-07/GAP-09/GAP-12) -- the decentralized
-% broadcast channel with latency \delta and the GRU belief update
-%   h^i_t = GRU(h^i_{t-1}, [o^i_t, m^i_t])
-% (former Eq. (1), label eq:gru) were removed from the formulation. Note for restoration: one
-% control step of the environment is 5 s of simulated time (GAP-07).

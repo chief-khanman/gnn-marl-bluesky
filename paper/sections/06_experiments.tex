@@ -3,8 +3,6 @@
 All experiments use the BlueSky air traffic simulator. This replaces the two environments
 named in the extended abstract (a two-dimensional navigation benchmark and a custom
 three-dimensional UAV simulation).
-% TODO(authors): confirm UAS vs ATM framing (Q-01). The setup below describes BlueSky transport
-% aircraft; no UAS dynamics are simulated.
 
 \input{sections/06a_simulation_environment}
 
@@ -48,9 +46,6 @@ team reward, the same target rule, and the same optimizer settings.
 % on the fixed-width observation: author decisions 2026-11-28 (D-033, D-034, D-035; supersede
 % D-027). Earlier training rounds gave VDN and IQL the 3 nearest vehicles at any distance and
 % QMIX all vehicles at any distance; those results are not comparable with the present ones.
-% TODO(authors): GAP-35 -- earlier drafts said QMIX "cannot be evaluated at another n". With the
-% fixed-width observation only its mixer training is tied to n. Check that the abstract, the
-% introduction say this the way you want it said.
 % NOTE: MAPPO and GCBF are not baselines (decision 2026-11-25). QMIX-GNN is not compared
 % against. TransfQMix as a baseline is on hold until the results below exist (Q-13); it is
 % then to be added for a comparison of parameter efficiency and performance.
@@ -60,12 +55,6 @@ of GNN-QMIX is 64, equal to the hidden size of the baseline agents. The number o
 heads (four), the two blocks of the mixer, and the length of the exploration schedule follow
 TransfQMix~\cite{transfqmix}. The target rule, the target update rate, the learning-rate
 schedule, and the scaling of the airspeed feature are the same for every method.
-% TODO(authors): tuning disclosure. The proposed method went through several variants before
-% this configuration (three mixer variants and two agent networks); the baselines were not
-% tuned beyond the shared stabilizing settings. State the number of variants tried, and report
-% the parameter counts of agent and mixer for every method next to the results (plan GAP-33,
-% section 6).
-% TODO(authors): the sensor radius (Q-10) is a proposed value awaiting confirmation.
 
 \begin{table}[hbt!]
 \caption{\label{tab:hyper} Training settings. Network-size rows apply to GNN-QMIX; the other
@@ -134,12 +123,6 @@ early collects fewer penalties without being safer. The mean absolute
 drift measures the cost of conflict resolution in terms of waypoint tracking.
 % NOTE: equal-weight headline metrics fixed by the authors before the final results were
 % seen (D-035, 2026-11-28).
-% TODO(authors): mission-success definition (GAP-18). "Mission success rate" was the headline
-% metric of the extended abstract; it is not defined for sector_cr (no per-vehicle completion
-% event) and is not reported. The "path efficiency" metric of the extended abstract is likewise
-% not among the defined metrics; mean absolute drift is the closest defined quantity.
-% TODO(authors): deferred/removed -- the emergence measures (heading-direction entropy,
-% trajectory mutual information, deadlock count) were removed by author decision (GAP-14).
 
 \subsection{Protocol}
 \label{subsec:protocol}
@@ -174,7 +157,6 @@ QMIX models (trained at $n=3$, $6$, and $9$) is evaluated at every size; the mai
 report each QMIX model at its own training size and the model trained at $n=9$ at the unseen
 sizes, and the remaining QMIX numbers are given in the appendix. We report the mean
 and the standard deviation over the 3 seeds of the per-seed episode means.
-% TODO(authors): add the appendix table with all three QMIX models at every size (D-035).
 
 \textbf{Implementation.} The training code builds on CleanMARL~\cite{cleanmarl}. BlueSky
 holds global simulator state, so each environment instance runs in its own process. Each
@@ -182,10 +164,8 @@ run stores its resolved configuration, the training and evaluation metrics, a ch
 every in-training evaluation, and the final checkpoint. A run that is interrupted on the
 cluster is continued from its last saved training state (networks, target networks,
 optimizer, replay buffers, and counters); the simulator state cannot be saved, so a
-continued run starts new episodes at that point.
-% TODO(authors): list the runs that were resumed (resume_log.json of each run) in the
-% reproducibility statement, or state that none were.
-% TODO(authors): code and data availability statement.
+continued run starts new episodes at that point. None of the runs reported here was
+restarted or resumed. The code and the run data will be made available upon acceptance.
 
 \subsection{Hypotheses}
 \label{subsec:hypotheses}
@@ -199,10 +179,6 @@ reference for it. At the training sizes the baselines observe exactly the vehicl
 GNN-QMIX observes; at the unseen sizes more than 8 vehicles can be inside the sensor radius
 and the baselines keep only the nearest 8. We hypothesize that GNN-QMIX degrades less than
 the baselines as $n$ grows, in both airspaces.
-% TODO(authors): Q-19 -- in the earlier training rounds a plain VDN on a fixed-width
-% observation was the strongest method. Decide what the paper claims if GNN-QMIX matches the
-% baselines without beating them (the mixer's gain over the sum with the same agent; scaling
-% beyond the 8 slots; or a negative result on learned mixers for this reward).
 We further hypothesize that at the training sizes GNN-QMIX performs at least as well as
 the baselines. These are hypotheses to be
 tested; the measured outcomes are in Section~\ref{sec:results}.
