@@ -60,34 +60,21 @@ max readouts. (iv) The domain is horizontal conflict resolution between aircraft
 BlueSky simulator~\cite{bluesky,bluesky-gym}. (v) One model is trained jointly on several
 fleet sizes and evaluated zero-shot on larger ones.
 
-The work is presented in two stages. Stage~1, GNN-QMIX, is learned end to end: the learned
-policy issues the heading and speed command of every vehicle at every control step.
-Stage~2, PID + GNN-QMIX, is a hybrid controller. A fixed proportional--integral--derivative
-(PID) controller tracks each vehicle's waypoint through the same heading and speed commands,
-and the learned conflict-resolution policy overrides it for a vehicle only while at least
-one other vehicle is inside that vehicle's sensor radius. The same radius rule therefore
-defines both the membership of the observation graph and the activation of the learned
-policy.
+GNN-QMIX is learned end to end: the learned policy issues the heading and speed command of
+every vehicle at every control step.
 
-\textbf{Theoretical claims.}
-\begin{enumerate}
-\item \emph{Fleet-size independence with monotonic mixing.} GNN-QMIX can be evaluated and
+\textbf{Theoretical claim.}
+\emph{Fleet-size independence with monotonic mixing.} GNN-QMIX can be evaluated and
       trained at any fleet size with one set of parameters, and its mixer satisfies the
       QMIX monotonicity condition at every fleet size. This follows from three mechanisms:
       parameter sharing over graph nodes in the attention agent and the GAT mixer, a first-layer
       mixing weight row that is generated separately for each agent from that agent's node
       embedding, and fixed-size mean and max readouts for the remaining mixing terms. The
       claim is stated and justified as Propositions~1 and~2 in Section~\ref{subsec:properties}.
-\item \emph{Hybrid decomposition.} In the hybrid controller the waypoint-tracking layer is
-      fixed, so the learner has to produce actions only for the vehicle-steps in which the
-      radius trigger is active. We hypothesize that this reduces the effective
-      state--action space that must be explored and improves sample efficiency relative to
-      the end-to-end stage. This claim is tested empirically in the ablations of
-      Section~\ref{subsec:results-ablations}; it is not proven here.
-% TODO(authors): deferred per decision 2026-11-25 (GAP-07/GAP-09/GAP-12) -- theoretical claim 3
-% (graceful degradation of coordination quality with communication latency \delta, mutual
+% TODO(authors): deferred per decision 2026-11-25 (GAP-07/GAP-09/GAP-12) -- the theoretical claim
+% on graceful degradation of coordination quality with communication latency \delta (mutual
 % information bound) was removed with the latency model. Restore here when GAP-07 is resumed.
-\end{enumerate}
+% NOTE: the "hybrid decomposition" claim was removed with the PID stage (author decision 2026-11-30).
 
 \textbf{Contributions.}
 \begin{enumerate}
@@ -99,10 +86,6 @@ policy.
       (Sections~\ref{subsec:agent} and~\ref{subsec:mixer}).
 \item A joint training scheme over several fleet sizes with one replay buffer per size and
       a summed loss, which needs no padding (Section~\ref{subsec:training}).
-\item A hybrid PID + GNN-QMIX controller in which the sensor-radius rule switches control
-      between a fixed waypoint-tracking law and the learned policy, together with an
-      intervention count that measures how often the learned policy acts
-      (Section~\ref{subsec:hybrid}).
 \item An experimental protocol in BlueSky with joint training at $n\in\{3,6,9\}$, zero-shot
       evaluation at $n\in\{10,20,50\}$, QMIX, VDN, and IQL baselines that are given the same
       sensor as the proposed method, and separation metrics
@@ -111,8 +94,8 @@ policy.
 % TODO(results): add one contribution item (or one closing paragraph) summarizing the measured
 % outcome once Section~\ref{sec:results} is filled from summary_training.csv and
 % summary_zero_shot.csv.
-% TODO(authors): the extended abstract listed two further constructions that are no longer in
-% scope and were removed from this list: (a) GNN + GRU modeling of the broadcast channel
-% (deferred per decision 2026-11-25, GAP-07/GAP-09/GAP-12), and (b) supplying the PID action as
-% an input to the learned policy (not decided for stage 2; see the TODO in
-% Section~\ref{subsec:hybrid}). The emergence analysis was removed by author decision.
+% NOTE: constructions of the extended abstract that are no longer in scope and were removed
+% from this list: (a) GNN + GRU modeling of the broadcast channel (deferred per decision
+% 2026-11-25, GAP-07/GAP-09/GAP-12); (b) the hybrid PID + GNN-QMIX controller and everything
+% attached to it (removed by author decision 2026-11-30); (c) the emergence analysis (removed
+% by author decision).

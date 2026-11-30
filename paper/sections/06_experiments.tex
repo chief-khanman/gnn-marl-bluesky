@@ -10,9 +10,8 @@ three-dimensional UAV simulation).
 
 \subsection{Algorithms and Hyperparameters}
 \label{subsec:algorithms}
-\textbf{Proposed methods.} GNN-QMIX (stage~1) is the method of
-Sections~\ref{subsec:entities}--\ref{subsec:training}. PID + GNN-QMIX (stage~2) adds the
-hybrid layer of Section~\ref{subsec:hybrid}. In both, one model is trained jointly at
+\textbf{Proposed method.} GNN-QMIX is the method of
+Sections~\ref{subsec:entities}--\ref{subsec:training}. One model is trained jointly at
 $n\in\{3,6,9\}$.
 
 \textbf{Baselines.} The baselines are QMIX~\cite{qmix}, VDN~\cite{vdn}, and IQL~\cite{iql},
@@ -134,9 +133,7 @@ when all aircraft have left the sector (Section~\ref{subsec:env}): a policy that
 early collects fewer penalties without being safer. The mean absolute
 drift measures the cost of conflict resolution in terms of waypoint tracking.
 % NOTE: equal-weight headline metrics fixed by the authors before the final results were
-% seen (D-035, 2026-11-28). For the
-hybrid stage we additionally report the intervention count $I$ of
-Eq.~\eqref{eq:interventions}.
+% seen (D-035, 2026-11-28).
 % TODO(authors): mission-success definition (GAP-18). "Mission success rate" was the headline
 % metric of the extended abstract; it is not defined for sector_cr (no per-vehicle completion
 % event) and is not reported. The "path efficiency" metric of the extended abstract is likewise
@@ -146,7 +143,7 @@ Eq.~\eqref{eq:interventions}.
 
 \subsection{Protocol}
 \label{subsec:protocol}
-\textbf{Training.} GNN-QMIX, PID + GNN-QMIX, VDN, and IQL are each trained once per seed,
+\textbf{Training.} GNN-QMIX, VDN, and IQL are each trained once per seed,
 jointly at $n\in\{3,6,9\}$, with one environment process per fleet size. QMIX is trained
 once per seed at each of $n=3$, $n=6$, and $n=9$. Every configuration is run with 3 seeds.
 
@@ -206,11 +203,8 @@ the baselines as $n$ grows, in both airspaces.
 % observation was the strongest method. Decide what the paper claims if GNN-QMIX matches the
 % baselines without beating them (the mixer's gain over the sum with the same agent; scaling
 % beyond the 8 slots; or a negative result on learned mixers for this reward).
-We further hypothesize that (i) at the training sizes GNN-QMIX performs at least as well as
-the baselines; (ii) the hybrid PID + GNN-QMIX reaches a given
-level of the primary metrics in fewer environment steps than the end-to-end GNN-QMIX
-(claim~2); and (iii) the PID controller alone, with no conflict-resolution policy, degrades
-as density grows, since it has no mechanism for coordination. These are hypotheses to be
+We further hypothesize that at the training sizes GNN-QMIX performs at least as well as
+the baselines. These are hypotheses to be
 tested; the measured outcomes are in Section~\ref{sec:results}.
 % NOTE: the table of hypothesized outcomes that stood here (extended abstract, "Table 1") was
 % removed by author decision on 2026-11-30, now that Section~\ref{sec:results} reports measured

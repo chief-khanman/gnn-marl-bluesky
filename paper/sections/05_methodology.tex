@@ -8,9 +8,8 @@ and generates the weights of a monotonic mixing function. The GAT makes the mixe
 independent of the number of agents; the attention agent turns a sensed set of vehicles of
 any size into an embedding of fixed size. Execution is decentralized: vehicle $i$ selects
 $a_i = \arg\max_{a} Q_i(o_i,a)$ from its own observation graph, and no network ever selects
-a joint action. Sections~\ref{subsec:entities}--\ref{subsec:training} specify stage~1 of
-the work (GNN-QMIX, learned end to end). Section~\ref{subsec:hybrid} describes stage~2
-(PID + GNN-QMIX).
+a joint action. The method is learned end to end: the learned policy issues the heading and
+speed command of every vehicle at every control step.
 
 \begin{figure}[hbt!]
 \centering
@@ -203,7 +202,7 @@ option.
 \subsection{Properties}
 \label{subsec:properties}
 The two properties below follow directly from Eqs.~\eqref{eq:agent-embed}--\eqref{eq:qtot}.
-They restate theoretical claim~1 of Section~\ref{sec:intro}.
+They restate the theoretical claim of Section~\ref{sec:intro}.
 
 \textbf{Proposition 1 (monotonicity and IGM).}
 For every fleet size $n\ge 1$, every state, and every joint observation, the mixer of
@@ -301,77 +300,3 @@ way (Section~\ref{subsec:algorithms}).
 
 TransfQMix reports zero-shot transfer from models trained at one team size and a curriculum
 over team sizes; the scheme above instead mixes the fleet sizes within every update.
-
-\subsection{Hybrid Control: PID + GNN-QMIX}
-\label{subsec:hybrid}
-Stage~2 places the learned policy inside a hybrid controller. A nominal controller tracks
-the waypoint of each vehicle, and the learned conflict-resolution policy takes over a
-vehicle only while that vehicle has traffic inside its sensor radius. Both act through the
-same interface: a heading command and a speed command to the simulator (\texttt{HDG} and
-\texttt{SPD} in BlueSky).
-
-\textbf{Nominal controller.} Each vehicle runs a PID controller $\pi_{\text{PID}}$ that
-tracks its waypoint. At every control step the controller proposes a command
-$a_i^{\text{PID}}$ consisting of a heading that turns the vehicle toward its waypoint and a
-speed.
-% TODO(authors): the PID law is not yet specified (next plan, "PID + GNN-QMIX", goals
-% G05.5--G05.9). To decide: the error signal (the drift angle \chi_i of Eq. (eq:own) is the
-% natural candidate); the gains K_P, K_I, K_D; the speed law (hold the nominal speed?);
-% and whether the PID output is a continuous HDG/SPD command or is quantized to the same 15
-% discrete actions as the learned policy (GAP-12).
-
-\textbf{Activation rule.} The learned policy is active for vehicle $i$ when the observation
-graph of that vehicle contains at least one neighbor,
-\begin{equation}
-\label{eq:activation}
-c_i = \mathbf{1}\big[\,|\mathcal{N}_i| \ge 1\,\big],
-\end{equation}
-with $\mathcal{N}_i$ from Eq.~\eqref{eq:neighbors}. The command applied to the vehicle is
-\begin{equation}
-\label{eq:switching}
-a^{\text{final}}_i =
-\begin{cases}
-\arg\max_{a} Q_i(o_i,a), & c_i = 1,\\[2pt]
-a^{\text{PID}}_i, & c_i = 0.
-\end{cases}
-\end{equation}
-The rule that adds a vehicle to an observation graph is therefore also the trigger of the
-learned policy: the policy acts exactly when its input graph is non-trivial. The rule is
-evaluated per vehicle from that vehicle's own sensor data, so the hybrid controller remains
-decentralized and needs no communication. When the last neighbor leaves the sensor radius,
-$c_i$ returns to zero and control returns to the PID controller.
-% NOTE (confirmed by the authors 2026-11-25, D-031): the extended abstract switched on a learned safety score
-% s^i < \theta with \theta calibrated from a control barrier function. By the 2026-11-25
-% decision the switching rule is the sensor radius; the safety score is mentioned only as a
-% possible extension in the conclusion.
-% TODO(authors): the extended abstract supplied the vector of PID proposals a_PID to the
-% learned policy as an input (so that it learns corrections relative to the PID). Whether the
-% stage-2 policy receives a_i^PID (for example as an extra node feature) is not decided; the
-% text above does not assume it.
-
-\textbf{Intervention count.} The number of interventions in an episode of $T$ control steps
-is the number of vehicle-steps in which the learned policy is active,
-\begin{equation}
-\label{eq:interventions}
-I = \sum_{t=1}^{T}\sum_{i=1}^{n} c_i^{\,t},
-\qquad 0 \le I \le nT ,
-\end{equation}
-and $I/(nT)$ is the intervention frequency.
-% TODO(authors): confirm this definition of I (vehicle-steps with c_i = 1). The plan (G05.3
-% section 3.5) lists intervention frequency as "not defined here: needs the PID layer".
-The learner produces actions only for these $I$ vehicle-steps, while the remaining
-$nT - I$ are handled by the fixed controller. Theoretical claim~2 of
-Section~\ref{sec:intro} is the hypothesis that this restriction makes the learning problem
-easier than in stage~1, where the policy must also learn waypoint tracking.
-
-\textbf{Training in the hybrid setting.} The networks, the mixer, and the loss are those of
-stage~1. Several details of how the hybrid controller interacts with the TD update are not
-yet decided and are not assumed here.
-% TODO(authors): decide how transitions with no active vehicle (c_i = 0 for all i) are used
-% in training: discarded, or stored with the PID actions (GAP-15).
-% TODO(authors): decide how Q_tot is formed when only some vehicles are active: mix over all
-% vehicles with the PID action treated as the taken action, or over the active subset only.
-% TODO(authors): decide whether an intervention cost is added to the reward (the extended
-% abstract stated a cost per intervention) and its value.
-% TODO(authors): the extended abstract planned to characterize the continuity of the handoff
-% between learned commands and PID commands; decide whether this stays in scope.

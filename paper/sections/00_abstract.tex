@@ -19,13 +19,8 @@ and the global entity state and generates the weights of a monotonic mixer, one 
 per agent, with fixed-size mean and max readouts for the remaining terms. No parameter has
 a dimension that depends on $n$, and the mixer is monotonic in every $Q_i$ for every $n$, so
 each vehicle acts greedily on its own $Q_i$ at execution time and the same parameters can
-be trained jointly at several fleet sizes. A second stage adds a hybrid layer in which a
-PID waypoint-tracking controller issues the heading and speed commands of a vehicle and the
-learned policy overrides it only while another vehicle is inside the sensor radius; this
-stage is specified but not evaluated here.
-% TODO(authors): stage 2 (PID + GNN-QMIX) has no results. Decide whether it stays in the
-% abstract and in Section~\ref{subsec:hybrid}, or moves to future work.
-We evaluate the first stage in the BlueSky air traffic simulator with joint training at
+be trained jointly at several fleet sizes.
+We evaluate the method in the BlueSky air traffic simulator with joint training at
 $n\in\{3,6,9\}$, zero-shot evaluation at $n\in\{10,20,50\}$, and QMIX, VDN, and IQL as
 baselines. Every method has the same sensor. The baselines read a fixed-width observation with
 slots for the eight nearest aircraft inside the sensor radius, which covers every sensed

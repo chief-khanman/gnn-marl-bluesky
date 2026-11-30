@@ -17,8 +17,7 @@
 All results are from the final checkpoints of the runs described in
 Section~\ref{subsec:protocol}. Every entry is the mean and the standard deviation over the
 3 seeds of the per-seed mean over 100 evaluation episodes. All 21 training runs completed
-the full budget; none was restarted or resumed. Stage~2 (PID + GNN-QMIX) was not run, so
-hypotheses~(ii) and~(iii) of Section~\ref{subsec:hypotheses} are not tested here.
+the full budget; none was restarted or resumed.
 
 \subsection{Training}
 \label{subsec:results-main}
@@ -51,7 +50,7 @@ $0.75\pm0.06$ for VDN) and the lowest LoS rate. At $n=3$ and $n=6$ the conflict-
 GNN-QMIX and VDN are within one standard deviation of each other, and VDN has the lower mean
 LoS rate. By the criterion of Section~\ref{subsec:metrics}, GNN-QMIX is therefore better than
 every baseline at $n=9$, and at $n=3$ and $n=6$ it is better on return and not
-distinguishable from VDN on safety. Hypothesis~(i), that one jointly trained GNN-QMIX model
+distinguishable from VDN on safety. The hypothesis that one jointly trained GNN-QMIX model
 performs at least as well as the baselines at the training sizes, is supported. GNN-QMIX
 also deviates least from the track to the waypoint (mean absolute drift of $4.9^\circ$ at
 $n=9$ against $7.9^\circ$ to $9.6^\circ$), so its separation is not obtained by larger
@@ -158,9 +157,8 @@ Table~\ref{tab:ablation} isolates two components of GNN-QMIX.
 % graph (neighbor-to-neighbor edges, two layers) and the embedding dimension (32 against 64).
 % TODO(authors): the ablations planned earlier and NOT run are: mixer graph (sensor radius
 % against fully connected), aggregation (sum against mean) in Eq. (qtot), single-size training,
-% GCN agent + QMIX mixer, MLP agent + GAT mixer, and everything of stage 2 (PID + GNN-QMIX,
-% PID only, intervention count). They were removed from the list and the table on 2026-11-30;
-% restore an item only together with its runs.
+% GCN agent + QMIX mixer, and MLP agent + GAT mixer. They were removed from the list and the
+% table on 2026-11-30; restore an item only together with its runs.
 
 \begin{table}[hbt!]
 \caption{\label{tab:ablation} Ablations in the fixed airspace (mean $\pm$ standard deviation

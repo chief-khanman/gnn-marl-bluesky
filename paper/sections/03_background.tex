@@ -41,13 +41,12 @@ application domain, and in training one model jointly over several fleet sizes.
 \textbf{Safety-critical multi-agent control.} Neural graph control barrier functions
 (GCBF)~\cite{gcbf} provide distributed collision avoidance with a formal safety
 certificate by encoding inter-agent safety constraints in a graph-structured control law.
-GCBF is not used as a baseline or as a component in this paper. Its possible role in the
-switching rule of the hybrid controller is discussed as future work in
+GCBF is not used as a baseline or as a component in this paper. Combining the learned
+policy with certificate-based control is discussed as future work in
 Section~\ref{sec:conclusion}.
-% NOTE (confirmed by the authors 2026-11-25, D-031): the extended abstract used GCBF both as a baseline and as the
-% mechanism that calibrates the intervention threshold \theta on a learned safety score s^i.
-% By the 2026-11-25 decision the switching rule is the sensor radius, GCBF is not a baseline,
-% and the safety-score/CBF idea is mentioned only as a possible extension in the conclusion.
+% NOTE: the extended abstract used GCBF both as a baseline and as the mechanism that
+% calibrates the intervention threshold of a hybrid PID controller. GCBF is not a baseline
+% (D-031, 2026-11-25) and the hybrid controller was removed (author decision 2026-11-30).
 
 \subsection{Decentralized Partially Observable Markov Decision Processes}
 \label{subsec:decpomdp}

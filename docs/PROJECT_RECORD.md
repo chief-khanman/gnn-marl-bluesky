@@ -241,6 +241,7 @@ Format: **D-xxx** · date · status (`adopted` / `proposed` / `superseded by D-y
 | D-033 | 2026-11-28 | adopted (author decision in the planning session; amends D-027) | Every method gets the **same sensor and the same observation**: `r_detect_nm` = 20 NM as a physical limit, and the agent input is its own features plus at most the 3 nearest aircraft inside that radius. VDN, IQL **and QMIX** are retrained under it (QMIX agents now read the 3-nearest observation too). The proposed method's agent uses **attention** instead of mean aggregation, embedding width 64. All runs keep the GAP-31 stabilizers. | GAP-33, GAP-34. Plan `docs/plans/GAP-33_shared_sensor_attention_agent.md`. A secondary arm lets the attention agent use all aircraft inside the radius. Consequence: GAP-35 |
 | D-034 | 2026-11-28 | adopted (author decision; amends D-033) | (1) Agents observe **all aircraft inside the 20 NM sensor radius**, not "the 3 nearest inside it": a fixed 3 is a designer choice. The proposed method's attention agent reads all of them. (2) **Seeds are 1, 2, 3 for every method**; no additional seeds are run or aggregated. Final evaluation keeps scenario seed 20 000, 100 episodes, n ∈ {3, 6, 9, 10, 20, 50}, both airspaces, as in all earlier rounds. | GAP-33. How fixed-width baselines realize (1) is Q-20; the plan implements k = 8 nearest inside the radius (the most that can occur at the training sizes) unless the author chooses otherwise |
 | D-035 | 2026-11-28 | adopted (author decisions in the plan review) | For the GAP-33 round, which is the last training round before the paper: (1) headline metrics are safety (`los_rate`, `conflict_free`) **and** return per agent with equal weight; a method is "better" only if better on both. (2) QMIX in the main table: each model at its own training size, the n = 9 model at the unseen sizes; the rest in an appendix. (3) No 3-nearest VDN reference is trained; the fixed-width baselines use the 8-slot radius observation only (answers Q-20: option 1). (4) No cut-off rule: results are taken from the completed 2M-step runs, final checkpoint. | Plan `docs/plans/GAP-33_shared_sensor_attention_agent.md` §4.3, §5.3. Q-17 remains open only for an optional rule-chosen-checkpoint column |
+| D-036 | 2026-11-30 | adopted (author decision) | The **PID stage is removed from the paper**: no hybrid PID + GNN-QMIX controller, no activation rule, no intervention count, no "hybrid decomposition" claim (C2), no PID-related hypotheses or future-work item. The paper presents GNN-QMIX only. Goals G05.5–G05.9 and the PID parts of G02.x, G06.4, G06.7 are **dropped**; GAP-04, GAP-05, GAP-12 (PID part) and GAP-15 no longer apply. Supersedes the stage-2 part of D-022 | author instruction in session 2026-11-30: "remove everything related with PID - we will not have it as part of the paper anymore" |
 
 ---
 
@@ -793,3 +794,21 @@ touched, then `State:` (branch, last commit, running jobs) and `Next:` (concrete
   IDs: GAP-16, D-024, S-15.
   State: `paper/references.bib` and this record uncommitted on `aadit-mbp`. Nothing running.
   Next: authors confirm the three `CHOSEN` entries and whether to cite `gatv2` at the GATv2 TODO; commit.
+- **2026-11-30 (5)** · Aadit-Farhan Khan with Claude Code (Claude Fable 5.2) · aadit-mbp · branch `main` ·
+  D-036: removed the PID stage from the paper on the author's instruction. Abstract, introduction
+  (two-stage paragraph, claim 2, contribution item), nomenclature (5 symbols), background (GCBF sentence),
+  method (intro sentence; whole subsection "Hybrid Control: PID + GNN-QMIX" with Eqs. activation, switching,
+  interventions), experimental setup (proposed methods, intervention metric, training list, hypotheses (ii)
+  and (iii)), results (one sentence) and conclusion (summary, limitations (vi) and (vii)). The single
+  remaining theoretical claim is no longer numbered. One sentence is new and needs author confirmation:
+  limitation (vi) now names "combining the learned policy with certificate-based control" as the possible
+  extension, since the safety-score threshold belonged to the removed switching rule. Eleven
+  `TODO(authors)` comments went away with the text. Paper renders: 21 pages, no undefined reference.
+  **Not updated** (S-18, logged here instead): `docs/goals/*` still describe G05.5–G05.9 and PID symbols
+  (adds to GAP-27); the status board rows of the dropped goals; line "Order of work" in §3.
+  Tests: T0 pass before and after. T1/T2 not run (no code changed).
+  IDs: D-036, D-022, GAP-04, GAP-05, GAP-12, GAP-15, GAP-27, G05.5, G05.6, G05.7, G05.8, G05.9.
+  State: `main`, committed locally, **not pushed** (author pushes after the TODOs are resolved); 5 commits
+  ahead of `origin/main`. Nothing running.
+  Next: author answers the open paper TODOs (list given in the session); then goal files are brought in
+  line with the paper (GAP-27).
